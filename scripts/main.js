@@ -1,6 +1,11 @@
+import { Note } from './classes/Note.js'
+
 let lastTime = 0;
 let isPlaying = false;
+let isInted = false;
 let map = null;
+
+let notePool
 
 const track_1 = 'KeyD';
 const track_2 = 'KeyF';
@@ -14,11 +19,46 @@ let track_1_circleData = {
   speed: 250
 };
 
+//UI
 const startButton = document.getElementById('start-btn');
 startButton.addEventListener('click', startGame)
 
 const stopButton = document.getElementById('stop-btn');
-stopButton.addEventListener('click', deathOrPause)
+stopButton.addEventListener('click', pause)
+
+const resumeButton = document.getElementById('resume-btn');
+resumeButton.addEventListener('click', resume)
+
+const testButton = document.getElementById('test-btn');
+testButton.addEventListener('click', debug)
+
+//
+
+function debug() {
+  console.log(notePool)
+}
+
+function initialization() {
+  notePool = intObjectPool(50, Note)
+  //slidePool = intObjectPool(30, SlideNote)
+}
+
+//pool logic
+
+/**
+  * @param {Class} obj
+  * @param {number} count
+  */
+
+function intObjectPool(count, obj) {
+  let newPool = [];
+
+  for (let i = 0; i <= count; i++) {
+     newPool.push(new obj());
+  }
+
+  return newPool;
+}
 
 //logic
 function update(deltaTime) {
@@ -30,6 +70,7 @@ function update(deltaTime) {
   window.addEventListener('keydown', (event) => {
     if (event.code === track_1) {
       console.log('fisrt track')
+      console.log(dictionaryPool)
     }
   })
   window.addEventListener('keydown', (event) => {
@@ -64,11 +105,20 @@ function render() {
 function startGame() {
     isPlaying = true;
     lastTime = 0;
+    initialization()
     requestAnimationFrame(gameLoop)
 }
 
-function deathOrPause() {
+function pause() {
     isPlaying = false;
+}
+
+function death() {
+    isPlaying = false;
+}
+
+function resume() {
+    isPlaying = true;
 }
 
 function gameLoop(currentTime) {

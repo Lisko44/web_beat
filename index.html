@@ -15,16 +15,19 @@
   <h1>Web:Rhythm</h1>
     <section id="start-screen" class="screen">
         <button id="start-btn" class="btn">Start game</button>
-        <button id="stop-btn" class="btn">Quit</button>
+        <button id="stop-btn" class="btn">Pause</button>
+        <button id="resume-btn" class="btn">Resume</button>
+        <button id="test-btn" class="btn">test</button>
     </section>
   
   <section id="game-canvas">
+    <!--track 1 note circle-->
     <svg id="game-field" width="400" height="600" style="background: #111;">
       <circle id="track1-note-circle" cx="100" cy="0" r="20" fill="#00ffcc" />
     </svg>
   </section>
 
-  <script src="./scripts/main.js"></script>
+  <script type="module" src="./scripts/main.js"></script>
 </body>
 
 </html>
