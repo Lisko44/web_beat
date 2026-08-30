@@ -8,7 +8,7 @@
   <meta name="description" content="" />
   <link rel="icon" type="./image/png" href="favicon.png">
 
-  <link rel="stylesheet" href="./styles/style.css">
+  <!-- <link rel="stylesheet" href="./styles/style.css"> -->
 </head>
 
 <body>
@@ -17,14 +17,18 @@
         <button id="start-btn" class="btn">Start game</button>
         <button id="stop-btn" class="btn">Pause</button>
         <button id="resume-btn" class="btn">Resume</button>
-        <button id="test-btn" class="btn">test</button>
+        <button id="test-btn" class="btn">Debug</button>
     </section>
   
+  
+
   <section id="game-canvas">
-    <!--track 1 note circle-->
-    <svg id="game-field" width="400" height="600" style="background: #111;">
-      <circle id="track1-note-circle" cx="100" cy="0" r="20" fill="#00ffcc" />
-    </svg>
+  <svg id="game-field" width="500" height="600" style="background: #111;">
+    <circle id="track-1-circle" r="24" cy="500" cx="100" stroke="white"></circle>
+    <circle id="track-2-circle" r="24" cy="500" cx="200" stroke="white"></circle>
+    <circle id="track-3-circle" r="24" cy="500" cx="300" stroke="white"></circle>
+    <circle id="track-4-circle" r="24" cy="500" cx="400" stroke="white"></circle>
+  </svg> 
   </section>
 
   <script type="module" src="./scripts/main.js"></script>

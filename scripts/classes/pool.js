@@ -8,11 +8,11 @@ export class Pool {
     }
 
     get() {
-        this.pool.find(item => !item.isActive);
+        const item = this.pool.find(item => !item.isActive);
 
-        if (note) {
-            note.isActive = true;
-            return note;
+        if (item) {
+            item.isActive = true;
+            return item;
         }
 
         console.log('Pool is full!')
@@ -21,6 +21,13 @@ export class Pool {
 
     release(obj) {
         obj.isActive = false;
+        obj.svgElement.setAttribute('cy', '-1000');
+    }
+
+    debug() {
+        for (let i = 0; i < this.pool.length; i++) {
+            console.log(this.pool[i], i)    
+        }
     }
 }
 

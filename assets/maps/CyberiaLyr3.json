@@ -2,6 +2,7 @@
   "title": "Cyberia Lyr 3",
   "artist": "Sewerslvt",
   "bpm": 140,
+  "length": 10,
   "notes": 
   [
     { "time": 1.2, "track": "KeyD" },

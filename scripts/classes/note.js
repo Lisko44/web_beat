@@ -4,6 +4,15 @@ export class Note {
         this.y = 0;
         this.lane = 0;
         this.isActive = false;
-        this.svgElement = null;
+
+        this.svgElement = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        this.svgElement.setAttribute('r', '24');
+        this.svgElement.setAttribute('fill', '#00ffcc');
+        this.svgElement.setAttribute('cy', '-1000');
+        this.svgElement.setAttribute('cx', '-1000');      
+          
+        const gameField = document.getElementById('game-field');   
+
+        gameField.appendChild(this.svgElement);
     }
 }
