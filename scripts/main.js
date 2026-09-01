@@ -1,5 +1,6 @@
 import { Note } from './classes/Note.js'
 import { Pool } from './classes/pool.js'
+import { BeatLine } from './classes/BeatLine.js'
 
 let lastTime = 0;
 let isPlaying = false;
@@ -10,6 +11,11 @@ let songTime = 0.0;
 let currentNoteIndex = 0;
 let scrollSpeed = 300;
 
+let beatInterval = 0;
+let barInterval = 0;
+let timingGrid = [];
+let songOffset = 0;
+
 let hp = 0;
 let score = 0;
 
@@ -19,6 +25,7 @@ const cyberiaLyr3PATH = './assets/maps/CyberiaLyr3.json'
 
 let notePool
 let slidePool
+let beatLinePool
 
 const HIT_WINDOWS = [
   { name: 'Perfect', threshold: 15, score: 300 },
@@ -41,14 +48,6 @@ const track_2 = 'KeyF';
 const track_3 = 'KeyJ';
 const track_4 = 'KeyK';
 
-// const track_1_cricle = document.getElementById('track1-note-circle')
-// let track_1_circleData = {
-//   x: 100,      // center on track
-//   y: 0,        // start pos on top
-//   speed: 250
-// };
-
-
 //UI
 const startButton = document.getElementById('start-btn');
 startButton.addEventListener('click', startGame)
@@ -62,14 +61,12 @@ resumeButton.addEventListener('click', resume)
 const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
 
-//key listeners
-window.addEventListener('keydown', (event) => {
-  if (event.code === track_1) {
-    if (event.repeat) {
-      return;
-    }
+function slidePress(track) {
 
-    const note = notePool.pool.find(note => note.isActive && note.x === trackPositions.KeyD);
+}
+
+function notePress(track) {
+    const note = notePool.pool.find(note => note.isActive && note.x === track);
 
     if (!note) {
       return;
@@ -84,9 +81,18 @@ window.addEventListener('keydown', (event) => {
       score += judgment.score;
       notePool.release(note);
     } else {
-      console.log('Слишком далеко / Мимо');
+      console.log('Мимо');
       notePool.release(note);
     }
+  }
+
+//key listeners
+window.addEventListener('keydown', (event) => {
+  if (event.code === track_1) {
+    if (event.repeat) {
+      return;
+    }
+    notePress(trackPositions.KeyD)
   }
 });
 
@@ -95,25 +101,7 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
-
-    const note = notePool.pool.find(note => note.isActive && note.x === trackPositions.KeyF);
-
-    if (!note) {
-      return;
-    }
-
-    const diff = note.y - target_Y;
-    const distance = Math.abs(diff);
-    const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
-
-    if (judgment) {
-      console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
-      score += judgment.score;
-      notePool.release(note);
-    } else {
-      console.log('Слишком далеко / Мимо');
-      notePool.release(note);
-    }
+    notePress(trackPositions.KeyF)
   }
 });
 
@@ -122,25 +110,7 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
-
-    const note = notePool.pool.find(note => note.isActive && note.x === trackPositions.KeyJ);
-
-    if (!note) {
-      return;
-    }
-
-    const diff = note.y - target_Y;
-    const distance = Math.abs(diff);
-    const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
-
-    if (judgment) {
-      console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
-      score += judgment.score;
-      notePool.release(note);
-    } else {
-      console.log('Слишком далеко / Мимо');
-      notePool.release(note);
-    }
+    notePress(trackPositions.KeyJ)
   }
 })
 
@@ -149,25 +119,7 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
-
-    const note = notePool.pool.find(note => note.isActive && note.x === trackPositions.KeyK);
-
-    if (!note) {
-      return;
-    }
-
-    const diff = note.y - target_Y;
-    const distance = Math.abs(diff);
-    const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
-
-    if (judgment) {
-      console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
-      score += judgment.score;
-      notePool.release(note);
-    } else {
-      console.log('Слишком далеко / Мимо');
-      notePool.release(note);
-    }
+    notePress(trackPositions.KeyK)
   }
 })
 
@@ -192,12 +144,33 @@ async function loadMap(path) {
 
 async function initialization() {
   hp = 100;
+
   currentMap = await loadMap(cyberiaLyr3PATH);
+
   notePool = new Pool(50, Note)
+  beatLinePool = new Pool(20, BeatLine)
+  
   currentBPM = currentMap.bpm
   songTime = 0.0;
   currentNoteIndex = 0;
-  //slidePool = intObjectPool(30, SlideNote)
+  
+  beatInterval = 60000 / currentBPM
+
+  let timer = songOffset
+  let beatCounter = 0
+  let beatType
+  while (timer <= currentMap.length * 1000) {
+    if (beatCounter % 4 === 0) {
+      beatType = 'Bar'
+      timingGrid.push({time: timer, type: beatType})
+      beatCounter++
+    } else {
+      beatType = 'Beat'
+      timingGrid.push({time: timer, type: beatType})
+      beatCounter++
+    }
+    timer += beatInterval
+  }
 }
 
 //logic
@@ -206,8 +179,6 @@ function update(deltaTime) {
     return;
   }
   songTime += deltaTime
-
-  // console.log('Текущее время:', songTime, 'Время следующей ноты:', currentMap.notes[currentNoteIndex]?.time);
 
   while (
     currentNoteIndex < currentMap.notes.length &&
