@@ -15,6 +15,7 @@ let beatInterval = 0;
 let barInterval = 0;
 let timingGrid = [];
 let songOffset = 0;
+let currentBeatIndex = 0;
 
 let hp = 0;
 let score = 0;
@@ -79,9 +80,11 @@ function notePress(track) {
     if (judgment) {
       console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
       score += judgment.score;
+      hp += currentMap.restore
       notePool.release(note);
     } else {
       console.log('Мимо');
+      hp -= currentMap.damage
       notePool.release(note);
     }
   }
@@ -126,7 +129,9 @@ window.addEventListener('keydown', (event) => {
 //
 
 function debug() {
-  notePool.debug()
+  //notePool.debug()
+  //console.log(timingGrid)
+  beatLinePool.debug()
 }
 
 async function loadMap(path) {
@@ -173,13 +178,54 @@ async function initialization() {
   }
 }
 
-//logic
 function update(deltaTime) {
   if (!isPlaying || !currentMap) {
     return;
   }
+
+  if (hp <= 0) {
+    death()
+  }
+
   songTime += deltaTime
 
+  //time signature move
+  while (
+    currentBeatIndex < timingGrid.length &&
+    songTime >= (timingGrid[currentBeatIndex].time - beatInterval)
+  ) {
+    const beatData = timingGrid[currentBeatIndex]
+    const beat = beatLinePool.get()
+    if (beat) {
+      beat.time = beatData.time;
+      beat.x1 = 50
+      beat.x2 = 450
+      beat.y1 = 0
+      beat.y2 = 0
+
+      if (beatData.type === 'Bar') {
+            beat.svgElement.setAttribute('stroke', '#dfdfdf');
+          } else {
+            beat.svgElement.setAttribute('stroke', '#a0a0a0');
+          }
+    }
+    currentBeatIndex++
+  }
+
+  //time signature despawn
+  beatLinePool.pool.forEach(beat => {
+    if (beat.isActive) {
+
+      beat.y1 += scrollSpeed * deltaTime;
+      beat.y2 = beat.y1;
+
+      if (beat.y1 > 650) {
+        beatLinePool.release(beat);
+      }
+    }
+  });
+
+  //note spawn
   while (
     currentNoteIndex < currentMap.notes.length &&
     songTime >= currentMap.notes[currentNoteIndex].time
@@ -199,13 +245,15 @@ function update(deltaTime) {
     currentNoteIndex++
   }
 
+  //note move and despawn
   notePool.pool.forEach(note => {
     if (note.isActive === true) {
       note.y += scrollSpeed * deltaTime;
- 
     }
     if (note.y > 650) {
-        notePool.release(note);       
+      hp -= currentMap.damage 
+      note.y = -1000
+      notePool.release(note);      
     }
   });
 }
@@ -220,6 +268,15 @@ function render() {
     if (note.isActive === true) {
       note.svgElement.setAttribute('cx', note.x);
       note.svgElement.setAttribute('cy', note.y); 
+    }
+  });
+
+  beatLinePool.pool.forEach(beat => {
+    if (beat.isActive) {
+      beat.svgElement.setAttribute('x1', beat.x1);
+      beat.svgElement.setAttribute('x2', beat.x2);
+      beat.svgElement.setAttribute('y1', beat.y1);
+      beat.svgElement.setAttribute('y2', beat.y2);
     }
   });
 }

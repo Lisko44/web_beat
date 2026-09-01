@@ -3,6 +3,8 @@
   "artist": "Sewerslvt",
   "bpm": 140,
   "length": 10,
+  "damage" : 10,
+  "restore": 2,
   "notes": 
   [
     { "time": 1.2, "track": "KeyD" },
