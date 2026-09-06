@@ -5,10 +5,12 @@
   "length": 10,
   "damage" : 10,
   "restore": 2,
+  "slide_reward": 1,
   "notes": 
   [
-    { "time": 1.2, "track": "KeyD" },
-    { "time": 1.8, "track": "KeyJ" },
-    { "time": 2.4, "track": "KeyF" }
+    { "time": 1.2, "track": "KeyD", "duration": 0.0 },
+    { "time": 1.8, "track": "KeyJ", "duration": 0.0 },
+    { "time": 2.4, "track": "KeyF", "duration": 0.0 },
+    { "time": 2.8, "track": "KeyK", "duration": 1.0 }
   ]
 }

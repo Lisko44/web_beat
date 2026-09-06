@@ -22,6 +22,8 @@ export class Pool {
     release(obj) {
         obj.isActive = false;
         obj.svgElement.setAttribute('cy', '-1000');
+        obj.svgElement.setAttribute('y', '-1000');
+        obj.svgElement.setAttribute('x', '-1000');
     }
 
     debug() {

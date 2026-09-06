@@ -1,6 +1,7 @@
 import { Note } from './classes/Note.js'
 import { Pool } from './classes/pool.js'
 import { BeatLine } from './classes/BeatLine.js'
+import { SlideNote } from './classes/slide_note.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -62,7 +63,60 @@ resumeButton.addEventListener('click', resume)
 const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
 
+// игрок нажал клавишу
+// проверить наличие ноты на нажатом треке 
+// если есть взять близжайшую к target_Y и высчитать джаджмент
+// иначе вернуть
+// если джаджмент - стейт = миссед
+// иначе - стейт = холд
+// если игрок отпустил во время стейт = холд
+// высчитать разницу между дистанцией хвоста и target_Y
+// джаджмент по той же аналогии 
+
+
+function slideRelease(track) {
+    const slide = slidePool.pool.find(slide => slide.isActive && slide.x === track && slide.state === 'HOLD')
+
+    if (!slide) {
+      return;
+    }
+
+    const diff = slide.tailY - target_Y;
+    const distance = Math.abs(diff);
+    const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
+
+    if (slide.state === 'HOLD' && judgment) {
+      score += judgment.score
+      hp += currentMap.restore
+      slide.state = 'COMPLETED'
+    } else {
+      hp -= currentMap.damage
+      slide.state = 'MISS'
+      slidePool.release(slide);
+    }
+}
+
 function slidePress(track) {
+    const slide = slidePool.pool.find(
+      slide => slide.isActive && slide.x === track && slide.state === 'WAIT'
+    );
+
+    if (!slide) {
+      return;
+    }
+
+    if (slide.headY < 300) {
+      return;
+    }
+
+    const diff = slide.headY - target_Y;
+    const distance = Math.abs(diff);
+    const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
+
+    if (judgment) {
+      slide.state = 'HOLD'
+      score += judgment.score
+    }
 
 }
 
@@ -96,8 +150,20 @@ window.addEventListener('keydown', (event) => {
       return;
     }
     notePress(trackPositions.KeyD)
+    slidePress(trackPositions.KeyD)
   }
 });
+
+window.addEventListener('keyup', (event) => {
+    if (event.code === track_1) {
+      if (event.repeat) {
+        return;
+      }
+      console.log('up!')
+    }
+});
+
+/////////////////////
 
 window.addEventListener('keydown', (event) => {
   if (event.code === track_2) {
@@ -108,6 +174,17 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
+window.addEventListener('keyup', (event) => {
+    if (event.code === track_2) {
+      if (event.repeat) {
+        return;
+      }
+      console.log('up!')
+    }
+});
+
+/////////////////////
+
 window.addEventListener('keydown', (event) => {
   if (event.code === track_3) {
     if (event.repeat) {
@@ -117,16 +194,37 @@ window.addEventListener('keydown', (event) => {
   }
 })
 
+window.addEventListener('keyup', (event) => {
+    if (event.code === track_3) {
+      if (event.repeat) {
+        return;
+      }
+      console.log('up!')
+    }
+});
+
+/////////////////////
+
 window.addEventListener('keydown', (event) => {
   if (event.code === track_4) {
     if (event.repeat) {
       return;
     }
     notePress(trackPositions.KeyK)
+    slidePress(trackPositions.KeyK)
   }
 })
 
-//
+window.addEventListener('keyup', (event) => {
+    if (event.code === track_4) {
+      if (event.repeat) {
+        return;
+      }
+      slideRelease(trackPositions.KeyK)
+    }
+});
+
+/////////////////////
 
 function debug() {
   //notePool.debug()
@@ -154,6 +252,7 @@ async function initialization() {
 
   notePool = new Pool(50, Note)
   beatLinePool = new Pool(20, BeatLine)
+  slidePool = new Pool(30, SlideNote)
   
   currentBPM = currentMap.bpm
   songTime = 0.0;
@@ -185,6 +284,10 @@ function update(deltaTime) {
 
   if (hp <= 0) {
     death()
+  }
+
+  if (hp > 100) {
+    hp = 100
   }
 
   songTime += deltaTime
@@ -225,25 +328,81 @@ function update(deltaTime) {
     }
   });
 
-  //note spawn
+  //notes spawn
+  const spawnLeadTime = (target_Y / scrollSpeed);
+
   while (
     currentNoteIndex < currentMap.notes.length &&
-    songTime >= currentMap.notes[currentNoteIndex].time
+    songTime >= currentMap.notes[currentNoteIndex].time - spawnLeadTime
   ) {
-
-    if (songTime >= currentMap.length) {
-      return;
-    }
+    if (songTime >= currentMap.length) return;
 
     const noteData = currentMap.notes[currentNoteIndex];
-    const note = notePool.get();
 
-    if (note) {
-    note.x = trackPositions[noteData.track];
-    note.y = 0;
+    if (noteData.duration && noteData.duration > 0) {
+      const slide = slidePool.get();
+      if (slide) {
+        const slideLength = noteData.duration * scrollSpeed;
+        slide.x = trackPositions[noteData.track];
+        slide.headY = 0;
+        slide.tailY = 0 - slideLength;
+        slide.state = 'WAIT';
+        slide.isActive = true;
+      }
+    } 
+    
+    else {
+      const note = notePool.get();
+      if (note) {
+        note.x = trackPositions[noteData.track];
+        note.y = 0;
+        note.isActive = true;
+      }
     }
-    currentNoteIndex++
+
+    currentNoteIndex++;
   }
+  
+  //slide move
+  slidePool.pool.forEach(slide => {
+    if (!slide.isActive) return;
+    switch(slide.state) {
+      case 'WAIT':
+        slide.headY += scrollSpeed * deltaTime;
+        slide.tailY += scrollSpeed * deltaTime;
+
+        if (slide.headY > target_Y + HIT_WINDOWS[HIT_WINDOWS.length - 1].threshold) {
+          slide.state = 'MISS';
+        }
+        break;
+      
+      case 'HOLD' :
+        slide.headY = target_Y;
+
+        slide.tailY += scrollSpeed * deltaTime;
+
+        score += currentMap.slide_reward * deltaTime;
+
+        if (slide.tailY >= target_Y) {
+          slide.state = 'COMPLETED';
+        }
+        break;
+
+      case 'MISS' :
+        hp -= currentMap.damage
+        console.log('Мимо');
+        slidePool.release(slide);
+        slide.headY = -1000
+        slide.tailY = -1000
+        break;
+
+      case 'COMPLETED' :
+          slidePool.release(slide);
+          slide.headY = -1000
+          slide.tailY = -1000
+          break;
+    }    
+  });
 
   //note move and despawn
   notePool.pool.forEach(note => {
@@ -277,6 +436,14 @@ function render() {
       beat.svgElement.setAttribute('x2', beat.x2);
       beat.svgElement.setAttribute('y1', beat.y1);
       beat.svgElement.setAttribute('y2', beat.y2);
+    }
+  });
+
+  slidePool.pool.forEach(slide => {
+    if (slide.isActive) {
+      slide.svgElement.setAttribute('x', slide.x - 24)
+      slide.svgElement.setAttribute('y', slide.tailY)
+      slide.svgElement.setAttribute('height', Math.max(0, slide.headY - slide.tailY));
     }
   });
 }
