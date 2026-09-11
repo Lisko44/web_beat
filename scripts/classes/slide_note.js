@@ -15,6 +15,8 @@ export class SlideNote {
         this.svgElement.setAttribute('height', '100');
         this.svgElement.setAttribute('rx', '24');
         this.svgElement.setAttribute('ry', '24');
+        this.svgElement.setAttribute('stroke', '#effffc');   
+        this.svgElement.setAttribute('stroke-width', '2'); 
 
         const gameField = document.getElementById('game-field');   
 

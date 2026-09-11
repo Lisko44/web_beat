@@ -21,7 +21,7 @@ let currentBeatIndex = 0;
 let hp = 0;
 let score = 0;
 
-//paths for default maps
+//paths for maps
 
 const cyberiaLyr3PATH = './assets/maps/CyberiaLyr3.json'
 
@@ -35,6 +35,13 @@ const HIT_WINDOWS = [
   { name: 'Good',    threshold: 60, score: 50  },
   { name: 'Bad',     threshold: 80, score: 20  }
 ];
+
+const targetElements = {
+  'KeyD': document.getElementById('track-1-circle'),
+  'KeyF': document.getElementById('track-2-circle'),
+  'KeyJ': document.getElementById('track-3-circle'),
+  'KeyK': document.getElementById('track-4-circle'),
+};
 
 const trackPositions = {
   'KeyD': 100,
@@ -62,17 +69,6 @@ resumeButton.addEventListener('click', resume)
 
 const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
-
-// игрок нажал клавишу
-// проверить наличие ноты на нажатом треке 
-// если есть взять близжайшую к target_Y и высчитать джаджмент
-// иначе вернуть
-// если джаджмент - стейт = миссед
-// иначе - стейт = холд
-// если игрок отпустил во время стейт = холд
-// высчитать разницу между дистанцией хвоста и target_Y
-// джаджмент по той же аналогии 
-
 
 function slideRelease(track) {
     const slide = slidePool.pool.find(slide => slide.isActive && slide.x === track && slide.state === 'HOLD')
@@ -143,6 +139,20 @@ function notePress(track) {
     }
   }
 
+function keyFlash(track) {
+  const target = targetElements[track];
+  if (target) {
+    target.classList.add('pressed');
+  }
+}
+
+function keyFlashOut(track) {
+  const target = targetElements[track];
+  if (target) {
+    target.classList.remove('pressed');
+  }
+}
+
 //key listeners
 window.addEventListener('keydown', (event) => {
   if (event.code === track_1) {
@@ -151,6 +161,7 @@ window.addEventListener('keydown', (event) => {
     }
     notePress(trackPositions.KeyD)
     slidePress(trackPositions.KeyD)
+    keyFlash(track_1)
   }
 });
 
@@ -159,7 +170,8 @@ window.addEventListener('keyup', (event) => {
       if (event.repeat) {
         return;
       }
-      console.log('up!')
+      slideRelease(trackPositions.KeyD)
+      keyFlashOut(track_1)
     }
 });
 
@@ -171,6 +183,8 @@ window.addEventListener('keydown', (event) => {
       return;
     }
     notePress(trackPositions.KeyF)
+    slidePress(trackPositions.KeyF)
+    keyFlash(track_2)
   }
 });
 
@@ -179,7 +193,8 @@ window.addEventListener('keyup', (event) => {
       if (event.repeat) {
         return;
       }
-      console.log('up!')
+      slideRelease(trackPositions.KeyF)
+      keyFlashOut(track_2)
     }
 });
 
@@ -191,6 +206,8 @@ window.addEventListener('keydown', (event) => {
       return;
     }
     notePress(trackPositions.KeyJ)
+    slidePress(trackPositions.KeyJ)
+    keyFlash(track_3)
   }
 })
 
@@ -199,7 +216,8 @@ window.addEventListener('keyup', (event) => {
       if (event.repeat) {
         return;
       }
-      console.log('up!')
+      slideRelease(trackPositions.KeyJ)
+      keyFlashOut(track_3)
     }
 });
 
@@ -212,6 +230,7 @@ window.addEventListener('keydown', (event) => {
     }
     notePress(trackPositions.KeyK)
     slidePress(trackPositions.KeyK)
+    keyFlash(track_4)
   }
 })
 
@@ -221,6 +240,7 @@ window.addEventListener('keyup', (event) => {
         return;
       }
       slideRelease(trackPositions.KeyK)
+      keyFlashOut(track_4)
     }
 });
 
@@ -245,19 +265,7 @@ async function loadMap(path) {
   }
 }
 
-async function initialization() {
-  hp = 100;
-
-  currentMap = await loadMap(cyberiaLyr3PATH);
-
-  notePool = new Pool(50, Note)
-  beatLinePool = new Pool(20, BeatLine)
-  slidePool = new Pool(30, SlideNote)
-  
-  currentBPM = currentMap.bpm
-  songTime = 0.0;
-  currentNoteIndex = 0;
-  
+function genBeatGrid() {
   beatInterval = 60000 / currentBPM
 
   let timer = songOffset
@@ -274,7 +282,23 @@ async function initialization() {
       beatCounter++
     }
     timer += beatInterval
-  }
+  }  
+}
+
+async function initialization() {
+  hp = 100;
+
+  currentMap = await loadMap(cyberiaLyr3PATH);
+
+  notePool = new Pool(50, Note)
+  beatLinePool = new Pool(20, BeatLine)
+  slidePool = new Pool(30, SlideNote)
+  
+  currentBPM = currentMap.bpm
+  songTime = 0.0;
+  currentNoteIndex = 0;
+  
+  genBeatGrid()
 }
 
 function update(deltaTime) {

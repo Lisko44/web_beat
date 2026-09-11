@@ -9,8 +9,10 @@ export class Note {
         this.svgElement.setAttribute('r', '24');
         this.svgElement.setAttribute('fill', '#00ffcc');
         this.svgElement.setAttribute('cy', '-1000');
-        this.svgElement.setAttribute('cx', '-1000');      
-          
+        this.svgElement.setAttribute('cx', '-1000');    
+        this.svgElement.setAttribute('stroke', '#effffc');   
+        this.svgElement.setAttribute('stroke-width', '2'); 
+
         const gameField = document.getElementById('game-field');   
 
         gameField.appendChild(this.svgElement);
