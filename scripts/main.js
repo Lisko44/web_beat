@@ -29,6 +29,9 @@ let notePool
 let slidePool
 let beatLinePool
 
+const gridLayer = document.getElementById('grid-layer');
+const notesLayer = document.getElementById('notes-layer');
+
 const HIT_WINDOWS = [
   { name: 'Perfect', threshold: 15, score: 300 },
   { name: 'Great',   threshold: 35, score: 100 },

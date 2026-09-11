@@ -18,8 +18,9 @@ export class SlideNote {
         this.svgElement.setAttribute('stroke', '#effffc');   
         this.svgElement.setAttribute('stroke-width', '2'); 
 
-        const gameField = document.getElementById('game-field');   
+        const gridLayer = document.getElementById('grid-layer');
+        const notesLayer = document.getElementById('notes-layer');  
 
-        gameField.appendChild(this.svgElement);
+        notesLayer.appendChild(this.svgElement);
     }
 }

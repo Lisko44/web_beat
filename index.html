@@ -25,10 +25,14 @@
 
   <div class="game-canvas">  
     <svg id="game-field" width="500" height="600" viewBox="0 0 500 650" preserveAspectRatio="xMidYMin meet" style="background: #111;">
-      <circle id="track-1-circle" class="target-circle" r="24" cy="500" cx="100"></circle>
-      <circle id="track-2-circle" class="target-circle" r="24" cy="500" cx="200"></circle>
-      <circle id="track-3-circle" class="target-circle" r="24" cy="500" cx="300"></circle>
-      <circle id="track-4-circle" class="target-circle" r="24" cy="500" cx="400" ></circle>
+      <g id="grid-layer"></g>
+      <g id="target-layer">
+        <circle id="track-1-circle" class="target-circle" r="24" cy="500" cx="100"></circle>
+        <circle id="track-2-circle" class="target-circle" r="24" cy="500" cx="200"></circle>
+        <circle id="track-3-circle" class="target-circle" r="24" cy="500" cx="300"></circle>
+        <circle id="track-4-circle" class="target-circle" r="24" cy="500" cx="400" ></circle>
+      </g>
+      <g id="notes-layer"></g>
     </svg> 
   </div>
 
