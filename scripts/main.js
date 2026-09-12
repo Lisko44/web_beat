@@ -31,6 +31,17 @@ let beatLinePool
 
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
+const gameField = document.getElementById('game-field');
+
+const GameState = {
+  MENU: 'MENU',
+  SONG_SELECT: 'SONG_SELECT',
+  PLAYING: 'PLAYING',
+  PAUSED: 'PAUSED',
+  RESULTS: 'RESULTS'
+};
+
+let currentGameState = GameState.SONG_SELECT
 
 const HIT_WINDOWS = [
   { name: 'Perfect', threshold: 15, score: 300 },
@@ -304,7 +315,57 @@ async function initialization() {
   genBeatGrid()
 }
 
+function hideAllExclude(excludeId) {
+  //find all div in body
+  //for each classList.remove('active')
+  //if for each = exclude classLisk.add('active')
+
+  const screens = document.querySelectorAll('.screen');
+
+  screens.forEach(screen => {
+    if (screen.id === excludeId) {
+      screen.classList.add('active');
+    } else {
+      screen.classList.remove('active');
+    }
+  });
+
+}
+
+function setGameState(newState) {
+  currentGameState = newState;
+
+  switch (currentGameState) {
+    case GameState.SONG_SELECT:
+      gameField.style.display = 'none';
+      hideAllExclude('song-select-screen');
+      break;
+
+    case GameState.PLAYING:
+      gameField.style.display = 'block';
+      hideAllExclude(null);
+      break;
+
+    case GameState.PAUSED:
+      hideAllExclude('pause-screen');
+      break;
+
+    case GameState.RESULTS:
+      gameField.style.display = 'none';
+      hideAllExclude('results-screen');
+      break;
+  }
+}
+
 function update(deltaTime) {
+  switch (currentGameState) {
+    case GameState.MENU :
+      document.getElementById('song-select-screen').classList.add('active');
+      break;
+    case GameState.PAUSED :
+      document.getElementById('pause-screen').classList.add('active');
+    }
+
   if (!isPlaying || !currentMap) {
     return;
   }

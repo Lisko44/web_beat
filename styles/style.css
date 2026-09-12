@@ -20,6 +20,14 @@ body {
   padding-bottom: 0px;
 }
 
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+}
+
 #game-field {
   height: 100vh;
   
@@ -37,6 +45,11 @@ body {
   stroke: #fafafa;
 
   transition: none; 
+}
+
+#song-select-screen {
+  display: flex;
+  justify-content: center;
 }
 
 .target-circle {
