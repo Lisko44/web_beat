@@ -28,6 +28,12 @@ body {
   display: flex;
 }
 
+#start-screen {
+  display: flex;
+  justify-content: center;  
+  padding: 0px;
+}
+
 #game-field {
   height: 100vh;
   

@@ -360,11 +360,19 @@ function setGameState(newState) {
 function update(deltaTime) {
   switch (currentGameState) {
     case GameState.MENU :
-      document.getElementById('song-select-screen').classList.add('active');
+      hideAllExclude('song-select-screen');
       break;
     case GameState.PAUSED :
       document.getElementById('pause-screen').classList.add('active');
+      break;
+    case GameState.SONG_SELECT :
+      document.getElementById('song-select-screen').classList.add('active');
+      break;      
+    case GameState.PLAYING :
+      hideAllExclude(null);
+      break;
     }
+
 
   if (!isPlaying || !currentMap) {
     return;
@@ -465,7 +473,8 @@ function update(deltaTime) {
         break;
       
       case 'HOLD' :
-        slide.headY = target_Y;
+        let slide_target_Y = slide.headY
+        slide.headY = slide_target_Y;
 
         slide.tailY += scrollSpeed * deltaTime;
 
@@ -485,10 +494,10 @@ function update(deltaTime) {
         break;
 
       case 'COMPLETED' :
-          slidePool.release(slide);
-          slide.headY = -1000
-          slide.tailY = -1000
-          break;
+        slidePool.release(slide);
+        slide.headY = -1000
+        slide.tailY = -1000
+        break;
     }    
   });
 
