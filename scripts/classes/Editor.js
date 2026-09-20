@@ -22,6 +22,7 @@ export class Editor {
         
     update(deltaTime) {
         if (!this.isActive) return;
+        console.log('editor!')
     }
 
     render() {
@@ -65,17 +66,17 @@ export class Editor {
     }
 
     handleWheel(e) {
-        const direction = Math.sign(e.deltaY) * user_acceleration;
+        const direction = Math.sign(e.deltaY) * this.user_acceleration;
         this.audio.currentTime += direction * 0.1;
     }
 
     handleMouseDown(e) {
         if (e.button === 0) {
             // лкм
-            console.log("ЛКМ: поставить ноту в координатах", e.clientX, e.clientY);
+            console.log("note in cord", e.clientX, e.clientY);
         } else if (e.button === 2) {
             // пкм
-            console.log("ПКМ: удалить ноту");
+            console.log("delete note");
         }
     }
 }

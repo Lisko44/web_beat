@@ -6,6 +6,7 @@
   "damage" : 10,
   "restore": 2,
   "slide_reward": 1,
+  "audioPath": "./assets/music/Sewerslvt-CyberiaLyr3.mp3",
   "notes": 
   [
     { "time": 1.2, "track": "KeyD", "duration": 0.0 },

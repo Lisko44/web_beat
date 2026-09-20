@@ -1,7 +1,8 @@
-import { Note } from './classes/Note.js'
-import { Pool } from './classes/pool.js'
-import { BeatLine } from './classes/BeatLine.js'
+import { Note } from './classes/Note.js';
+import { Pool } from './classes/pool.js';
+import { BeatLine } from './classes/BeatLine.js';
 import { SlideNote } from './classes/slide_note.js';
+import { Editor } from './classes/Editor.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -11,6 +12,7 @@ let currentBPM = 0;
 let songTime = 0.0;
 let currentNoteIndex = 0;
 let scrollSpeed = 300;
+let isEditing = false;
 
 let beatInterval = 0;
 let barInterval = 0;
@@ -29,9 +31,12 @@ let notePool
 let slidePool
 let beatLinePool
 
+const audioElement = document.getElementById('game-audio') || new Audio();
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
 const gameField = document.getElementById('game-field');
+
+const editor = new Editor(audioElement);
 
 const GameState = {
   MENU: 'MENU',
@@ -168,6 +173,24 @@ function keyFlashOut(track) {
 }
 
 //key listeners
+
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'BracketRight') {
+    if (event.repeat) {
+      return;
+    }
+    if (isEditing === true) {
+      return;
+    } else {
+      isEditing = true;
+      startEditorMode()
+      console.log('isEditing', isEditing)
+    }
+  }
+});
+
+/////////////////////
+
 window.addEventListener('keydown', (event) => {
   if (event.code === track_1) {
     if (event.repeat) {
@@ -271,6 +294,9 @@ async function loadMap(path) {
     const response = await fetch(path);
 
     const mapData = await response.json();
+
+    audioElement.src = mapData.audioPath;
+    audioElement.currentTime = 0;
 
     console.log('map loaded');
     return mapData; 
@@ -549,7 +575,32 @@ async function startGame() {
     isPlaying = true;
     lastTime = 0;
     await initialization()
-    requestAnimationFrame(gameLoop)
+    
+    audioElement.play().then(() => {
+      console.log("Music is playing");
+      requestAnimationFrame(gameLoop)
+    }).catch(error => {
+      console.warn("Music won't play:", error);
+    });
+}
+
+async function startEditorMode() {
+  try {
+      const response = await fetch(cyberiaLyr3PATH);
+      const mapData = await response.json();
+
+      audioElement.src = mapData.audioPath;
+      audioElement.currentTime = 0;
+      editor.notes = mapData.notes;
+
+      editor.enter();
+      
+      // Запускаем цикл
+      lastTime = 0;
+      requestAnimationFrame(gameLoop);
+    } catch (e) {
+      console.error("Error", e);
+    }
 }
 
 function pause() {
@@ -570,9 +621,6 @@ function resume() {
 }
 
 function gameLoop(currentTime) {
-  if (isPlaying == false) {
-    return;
-  }
   if (!lastTime) {
     lastTime = currentTime;
   }
@@ -583,9 +631,19 @@ function gameLoop(currentTime) {
   }
   lastTime = currentTime;
 
-  update(deltaTime);
+  if (isEditing) {
+    editor.update(deltaTime);
+    editor.render();
+    requestAnimationFrame(gameLoop);
+    return;
+  }
 
+  if (!isPlaying) {
+    return;
+  }
+
+  update(deltaTime);
   render();
 
   requestAnimationFrame(gameLoop);
-  }
+}
