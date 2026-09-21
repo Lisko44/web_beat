@@ -1,9 +1,27 @@
+import { Note } from './Note.js';
+import { Pool } from './pool.js';
+import { BeatLine } from './BeatLine.js';
+import { SlideNote } from './slide_note.js';
+
 export class Editor {
     constructor(audioElement) {
         this.audio = audioElement
         this.isActive = false;  
         this.user_acceleration = 1;
         this.notes = [];
+
+        this.target_Y = 500;
+        this.scrollSpeed = 300;
+
+        this.notePool = new Pool(50, Note) 
+        this.slidePool = new Pool(50, SlideNote) 
+
+        this.trackPositions = {
+        'KeyD': 100,
+        'KeyF': 200,
+        'KeyJ': 300,
+        'KeyK': 400
+        };
 
         this.onKeyDown = this.handleKeyDown.bind(this);
         this.onWheel = this.handleWheel.bind(this);
@@ -22,11 +40,56 @@ export class Editor {
         
     update(deltaTime) {
         if (!this.isActive) return;
-        console.log('editor!')
+
+        this.notePool.pool.forEach(note => {
+            note.isActive = false
+        });
+        this.slidePool.pool.forEach(slide => {
+            slide.isActive = false
+        });
+
+        this.notes.forEach(note => {
+            const noteTimeDiff = note.time - this.audio.currentTime;
+
+            if (noteTimeDiff < 4.0 && noteTimeDiff > -0.5) {
+                const noteY = this.target_Y - (noteTimeDiff * this.scrollSpeed);
+                const noteX = this.trackPositions[note.track];
+
+                const newNote = this.notePool.get()
+                if (newNote) {
+                    newNote.x = noteX;
+                    newNote.y = noteY;
+                    newNote.isActive = true;
+                }
+            }
+        });
+
+
+
+        // take note data from notes
+        // take note from pool
+        // calculate it track by note track property
+        // calculate it Y by
+        // note.time - this.audio.currentTime = noteTimeDiff
+        // noteTimeDiff * scrollSpeed = noteApproach
+
+        
     }
 
     render() {
         if (!this.isActive) return;
+
+        this.notePool.pool.forEach(note => {
+            if (note.isActive === true) {
+                note.svgElement.setAttribute('cx', note.x);
+                note.svgElement.setAttribute('cy', note.y); 
+            } else {
+            note.svgElement.setAttribute('cx', '-1000');
+            note.svgElement.setAttribute('cy', '-1000');
+            }
+        });
+
+        // get calculated Y and X from update
     }
 
     exit() {

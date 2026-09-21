@@ -595,7 +595,6 @@ async function startEditorMode() {
 
       editor.enter();
       
-      // Запускаем цикл
       lastTime = 0;
       requestAnimationFrame(gameLoop);
     } catch (e) {
