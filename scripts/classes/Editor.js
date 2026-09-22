@@ -150,9 +150,38 @@ export class Editor {
     handleMouseDown(e) {
         if (e.button === 0) {
             // лкм
-            console.log("note in cord", e.clientX, e.clientY);
+            if (e.repeat) return;
+
+            const svg = document.getElementById('game-field');
+
+            const point = svg.createSVGPoint();
+            point.x = e.clientX;
+            point.y = e.clientY;
+            const svgCoords = point.matrixTransform(svg.getScreenCTM().inverse());
+
+            const clickX = svgCoords.x;
+            const clickY = svgCoords.y;
+
+            const lanes = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
+            const laneIndex = Math.floor((clickX - 50) / 100);
+            const track = lanes[laneIndex];
+            
+            if (!track) return;
+
+            const diff = (this.target_Y - clickY) / this.scrollSpeed
+            const noteTime = diff + this.audio.currentTime
+
+            this.notes.push({
+                time: noteTime,
+                track: track,
+                duration: 0.0
+            });
+
+            this.notes.sort((a, b) => a.time - b.time);
         } else if (e.button === 2) {
             // пкм
+            if (e.repeat) return;
+
             console.log("delete note");
         }
     }
