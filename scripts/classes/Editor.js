@@ -50,8 +50,9 @@ export class Editor {
 
         this.notes.forEach(note => {
             const noteTimeDiff = note.time - this.audio.currentTime;
+            const noteTimeDiffSlide = note.time - this.audio.currentTime + note.duration;
 
-            if (noteTimeDiff < 4.0 && noteTimeDiff > -0.5) {
+            if (noteTimeDiff < 4.0 && noteTimeDiff > -0.5 && note.duration == 0.0) {
                 const noteY = this.target_Y - (noteTimeDiff * this.scrollSpeed);
                 const noteX = this.trackPositions[note.track];
 
@@ -62,18 +63,22 @@ export class Editor {
                     newNote.isActive = true;
                 }
             }
-        });
+            if (noteTimeDiff < 4.0 && noteTimeDiffSlide > -0.5 && note.duration != 0.0) {
+                const noteY = this.target_Y - (noteTimeDiffSlide * this.scrollSpeed);
+                const noteX = this.trackPositions[note.track];
+                const headY = this.target_Y - (noteTimeDiff * this.scrollSpeed);
+                const tailY = this.target_Y - (noteTimeDiffSlide * this.scrollSpeed);
 
-
-
-        // take note data from notes
-        // take note from pool
-        // calculate it track by note track property
-        // calculate it Y by
-        // note.time - this.audio.currentTime = noteTimeDiff
-        // noteTimeDiff * scrollSpeed = noteApproach
-
-        
+                const newNote = this.slidePool.get()
+                if (newNote) {
+                    newNote.x = noteX;
+                    newNote.y = noteY;
+                    newNote.headY = headY;
+                    newNote.tailY = tailY;
+                    newNote.isActive = true;
+                }
+            }
+        });     
     }
 
     render() {
@@ -89,7 +94,16 @@ export class Editor {
             }
         });
 
-        // get calculated Y and X from update
+        this.slidePool.pool.forEach(note => {
+            if (note.isActive === true) {
+                note.svgElement.setAttribute('x', note.x - 24);
+                note.svgElement.setAttribute('y', note.tailY);
+                note.svgElement.setAttribute('height', Math.max(0, note.headY - note.tailY));
+            } else {
+            note.svgElement.setAttribute('x', '-1000');
+            note.svgElement.setAttribute('y', '-1000');
+            }
+        });
     }
 
     exit() {
