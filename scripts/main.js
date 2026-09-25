@@ -592,6 +592,7 @@ async function startEditorMode() {
       audioElement.src = mapData.audioPath;
       audioElement.currentTime = 0;
       editor.notes = mapData.notes;
+      editor.bpm = mapData.bpm;
 
       editor.enter();
       

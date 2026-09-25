@@ -9,12 +9,16 @@ export class Editor {
         this.isActive = false;  
         this.user_acceleration = 1;
         this.notes = [];
+        this.bpm = 0;
+
+        this.timingGrid = [];
 
         this.target_Y = 500;
         this.scrollSpeed = 300;
 
         this.notePool = new Pool(50, Note) 
         this.slidePool = new Pool(50, SlideNote) 
+        this.beatLinePool = new Pool(80, BeatLine)
 
         this.trackPositions = {
         'KeyD': 100,
@@ -31,6 +35,16 @@ export class Editor {
 
     enter() {
         this.isActive = true;
+
+        if (this.audio.readyState >= 1) {
+            this.genBeatGrid();
+        } else {
+            this.audio.addEventListener('loadedmetadata', () => {
+                this.genBeatGrid();
+            }, { once: true });
+        }
+
+        this.genBeatGrid();
         window.addEventListener('keydown', this.onKeyDown);
         window.addEventListener('wheel', this.onWheel);
         window.addEventListener('mousedown', this.onMouseDown);
@@ -46,6 +60,9 @@ export class Editor {
         });
         this.slidePool.pool.forEach(slide => {
             slide.isActive = false
+        });
+        this.beatLinePool.pool.forEach(beat => {
+            beat.isActive = false
         });
 
         this.notes.forEach(note => {
@@ -78,7 +95,31 @@ export class Editor {
                     newNote.isActive = true;
                 }
             }
-        });     
+        });  
+        
+        this.timingGrid.forEach(beat => {
+            const beatTimeDiff = beat.time - this.audio.currentTime;
+
+            if (beatTimeDiff < 4.0 && beatTimeDiff > -0.5) {
+                const line = this.beatLinePool.get();
+
+                if (line) {
+                    const y = this.target_Y - (beatTimeDiff * this.scrollSpeed);
+                    
+                    line.y1 = y;
+                    line.y2 = y;
+                    line.x1 = 50;  
+                    line.x2 = 450; 
+                    line.isActive = true;
+
+                    if (beat.type === 'Bar') {
+                        line.svgElement.setAttribute('stroke', '#d8d8d8');
+                    } else {
+                        line.svgElement.setAttribute('stroke', '#686868');
+                    }
+                }
+            }
+        });
     }
 
     render() {
@@ -104,6 +145,51 @@ export class Editor {
             note.svgElement.setAttribute('y', '-1000');
             }
         });
+
+        this.beatLinePool.pool.forEach(beat => {
+            if (beat.isActive === true) {
+                beat.svgElement.setAttribute('y1', beat.y1);
+                beat.svgElement.setAttribute('y2', beat.y2); 
+                beat.svgElement.setAttribute('x1', beat.x1);
+                beat.svgElement.setAttribute('x2', beat.x2); 
+            } else {
+            beat.svgElement.setAttribute('y1', '-1000');
+            beat.svgElement.setAttribute('y2', '-1000');
+            beat.svgElement.setAttribute('x1', '-1000');
+            beat.svgElement.setAttribute('x2', '-1000');
+            }
+        });
+    }
+
+    genBeatGrid() {
+        this.timingGrid = [];
+
+        if (!this.bpm || this.bpm <= 0) {
+            console.log('failed to generate timing grid')
+            return;            
+        }
+
+        const beatInterval = 60 / this.bpm;
+
+        const totalLength = this.audio?.duration || this.currentMap?.length || 0;
+
+        let timer = this.songOffset || 0;
+        let beatCounter = 0;
+
+        console.log('Audio duration:', this.audio?.duration, 'Map length:', this.currentMap?.length);
+        while (timer <= totalLength) {
+            const isBar = beatCounter % 4 === 0;
+
+            this.timingGrid.push({
+                time: timer,
+                type: isBar ? 'Bar' : 'Beat'
+            });
+
+            beatCounter++;
+            timer += beatInterval;
+        }
+
+        console.log('generated timing grid, total lines:', this.timingGrid.length);
     }
 
     exit() {
