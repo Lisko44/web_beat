@@ -11,6 +11,7 @@ export class Editor {
         this.notes = [];
         this.bpm = 0;
 
+        this.snapping = true;
         this.timingGrid = [];
 
         this.target_Y = 500;
@@ -254,11 +255,34 @@ export class Editor {
             
             if (!track) return;
 
-            const diff = (this.target_Y - clickY) / this.scrollSpeed
-            const noteTime = diff + this.audio.currentTime
+            const diff = (this.target_Y - clickY) / this.scrollSpeed;
+            const rawNoteTime = diff + this.audio.currentTime;
+
+            let trueNoteTime = rawNoteTime;
+            let closestBeat = null;
+            let minDiff = Infinity;
+
+            if (this.snapping === true) {
+                for (const beat of this.timingGrid) {
+                    const timeDiff = Math.abs(beat.time - rawNoteTime);
+
+                    if (timeDiff < minDiff) {
+                        minDiff = timeDiff;
+                        closestBeat = beat.time;
+                    } else if (timeDiff > minDiff) {
+                        break; 
+                    }
+                }
+
+                const snapThreshold = 0.12;
+
+                if (closestBeat !== null && minDiff <= snapThreshold) {
+                    trueNoteTime = closestBeat;
+                }                
+            }
 
             this.notes.push({
-                time: noteTime,
+                time: trueNoteTime,
                 track: track,
                 duration: 0.0
             });

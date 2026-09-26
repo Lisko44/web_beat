@@ -342,10 +342,6 @@ async function initialization() {
 }
 
 function hideAllExclude(excludeId) {
-  //find all div in body
-  //for each classList.remove('active')
-  //if for each = exclude classLisk.add('active')
-
   const screens = document.querySelectorAll('.screen');
 
   screens.forEach(screen => {
