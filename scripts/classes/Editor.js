@@ -13,6 +13,9 @@ export class Editor {
 
         this.snapping = true;
         this.timingGrid = [];
+        this.beatDivisors = [1, 2, 4, 8];
+        this.currentDivIndex = 0;
+        this.beatDiv = this.beatDivisors[this.currentDivIndex]
 
         this.target_Y = 500;
         this.scrollSpeed = 300;
@@ -170,7 +173,7 @@ export class Editor {
             return;            
         }
 
-        const beatInterval = 60 / this.bpm;
+        const beatInterval = 60 / (this.bpm * this.beatDiv);
 
         const totalLength = this.audio?.duration || this.currentMap?.length || 0;
 
@@ -179,7 +182,7 @@ export class Editor {
 
         console.log('Audio duration:', this.audio?.duration, 'Map length:', this.currentMap?.length);
         while (timer <= totalLength) {
-            const isBar = beatCounter % 4 === 0;
+            const isBar = beatCounter % (4 * this.beatDiv) === 0;
 
             this.timingGrid.push({
                 time: timer,
@@ -208,6 +211,33 @@ export class Editor {
         this.audio.play();
         } else {
         this.audio.pause();
+        }
+    }
+
+    if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        if (e.repeat) return;
+
+        if (this.currentDivIndex === 0) {
+            return;
+        } else {
+            this.currentDivIndex -= 1
+            this.beatDiv = this.beatDivisors[this.currentDivIndex]
+            this.genBeatGrid();
+        }
+    }
+
+
+    if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        if (e.repeat) return;
+
+        if (this.currentDivIndex === 3) {
+            return;
+        } else {
+            this.currentDivIndex += 1
+            this.beatDiv = this.beatDivisors[this.currentDivIndex];
+            this.genBeatGrid();
         }
     }
 
