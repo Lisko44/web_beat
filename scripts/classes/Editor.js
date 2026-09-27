@@ -165,6 +165,20 @@ export class Editor {
         });
     }
 
+    getUserCoords(e) {
+            const svg = document.getElementById('game-field');
+
+            const point = svg.createSVGPoint();
+            point.x = e.clientX;
+            point.y = e.clientY;
+            const svgCoords = point.matrixTransform(svg.getScreenCTM().inverse());
+
+            return {
+                clickX : svgCoords.x,
+                clickY : svgCoords.y
+            }
+    }
+
     genBeatGrid() {
         this.timingGrid = [];
 
@@ -269,23 +283,15 @@ export class Editor {
             // лкм
             if (e.repeat) return;
 
-            const svg = document.getElementById('game-field');
-
-            const point = svg.createSVGPoint();
-            point.x = e.clientX;
-            point.y = e.clientY;
-            const svgCoords = point.matrixTransform(svg.getScreenCTM().inverse());
-
-            const clickX = svgCoords.x;
-            const clickY = svgCoords.y;
+            const coords = this.getUserCoords(e);
 
             const lanes = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
-            const laneIndex = Math.floor((clickX - 50) / 100);
+            const laneIndex = Math.floor((coords.clickX - 50) / 100);
             const track = lanes[laneIndex];
             
             if (!track) return;
 
-            const diff = (this.target_Y - clickY) / this.scrollSpeed;
+            const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
             const rawNoteTime = diff + this.audio.currentTime;
 
             let trueNoteTime = rawNoteTime;
@@ -322,7 +328,25 @@ export class Editor {
             // пкм
             if (e.repeat) return;
 
-            console.log("delete note");
+            const coords = this.getUserCoords(e);
+            
+            const lanes = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
+            const laneIndex = Math.floor((coords.clickX - 50) / 100);
+            const track = lanes[laneIndex];
+
+            if (!track) return;
+
+            const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
+            const rawNoteTime = diff + this.audio.currentTime;
+
+            const deleteThreshold = 0.12;
+
+            const deleteIndex = this.notes.findIndex(note => 
+                note.track === track && Math.abs(note.time - rawNoteTime) <= deleteThreshold
+            );
+            if (deleteIndex !== -1) {
+                this.notes.splice(deleteIndex, 1);
+            }
         }
     }
 }
