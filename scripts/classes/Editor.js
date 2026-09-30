@@ -11,6 +11,9 @@ export class Editor {
         this.notes = [];
         this.bpm = 0;
 
+        this.activeHold = null;
+        this.noteRadius = 24;
+
         this.snapping = true;
         this.timingGrid = [];
         this.beatDivisors = [1, 2, 4, 8];
@@ -34,6 +37,7 @@ export class Editor {
         this.onKeyDown = this.handleKeyDown.bind(this);
         this.onWheel = this.handleWheel.bind(this);
         this.onMouseDown = this.handleMouseDown.bind(this);
+        this.onMouseUp = this.handleMouseUp.bind(this);
         this.onContextMenu = (e) => e.preventDefault();
     }
 
@@ -52,6 +56,7 @@ export class Editor {
         window.addEventListener('keydown', this.onKeyDown);
         window.addEventListener('wheel', this.onWheel);
         window.addEventListener('mousedown', this.onMouseDown);
+        window.addEventListener('mouseup', this.onMouseUp);
         window.addEventListener('contextmenu', this.onContextMenu);
         console.log("editor is active");
     }
@@ -141,13 +146,15 @@ export class Editor {
 
         this.slidePool.pool.forEach(note => {
             if (note.isActive === true) {
-                note.svgElement.setAttribute('x', note.x - 24);
-                note.svgElement.setAttribute('y', note.tailY);
-                note.svgElement.setAttribute('height', Math.max(0, note.headY - note.tailY));
-            } else {
-            note.svgElement.setAttribute('x', '-1000');
-            note.svgElement.setAttribute('y', '-1000');
-            }
+                    const rawHeight = Math.max(0, note.headY - note.tailY);
+
+                    note.svgElement.setAttribute('x', note.x - this.noteRadius);
+                    note.svgElement.setAttribute('y', note.tailY - this.noteRadius);
+                    note.svgElement.setAttribute('height', rawHeight + (this.noteRadius * 2));
+                } else {
+                    note.svgElement.setAttribute('x', '-1000');
+                    note.svgElement.setAttribute('y', '-1000');
+                }
         });
 
         this.beatLinePool.pool.forEach(beat => {
@@ -216,6 +223,7 @@ export class Editor {
         window.removeEventListener('wheel', this.onWheel);
         window.removeEventListener('mousedown', this.onMouseDown);
         window.removeEventListener('contextmenu', this.onContextMenu);
+        window.removeEventListener('mouseup', this.onMouseUp);
         console.log("editor is inactive");
     }
 
@@ -278,10 +286,58 @@ export class Editor {
         this.audio.currentTime += direction * 0.1;
     }
 
+    handleMouseUp(e) {
+        if (e.button === 0) {
+            if (e.button === 0 && this.activeHold) {
+
+                const coords = this.getUserCoords(e);
+                const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
+                const rawEndTime = diff + this.audio.currentTime;
+
+                let endTime = rawEndTime;
+                if (this.snapping) {
+                    let closestBeat = null;
+                    let minDiff = Infinity;
+                    for (const beat of this.timingGrid) {
+                        const timeDiff = Math.abs(beat.time - rawEndTime);
+                        if (timeDiff < minDiff) {
+                            minDiff = timeDiff;
+                            closestBeat = beat.time;
+                        } else if (timeDiff > minDiff) {
+                            break;
+                        }
+                    }
+                    if (closestBeat !== null && minDiff <= 0.12) {
+                        endTime = closestBeat;
+                    }
+                }
+
+                let rawDuration = endTime - this.activeHold.startTime;
+                let duration = Math.max(0, rawDuration);
+
+                if (duration < 0.05) {
+                    duration = 0.0;
+                }
+
+                this.notes.push({
+                    time: this.activeHold.startTime,
+                    track: this.activeHold.track,
+                    duration: duration
+                });
+
+                this.notes.sort((a, b) => a.time - b.time);
+
+                this.activeHold = null;
+            }
+        }
+    }
+
     handleMouseDown(e) {
         if (e.button === 0) {
             // лкм
-            if (e.repeat) return;
+            if (e.repeat) {
+                return;
+            }
 
             const coords = this.getUserCoords(e);
 
@@ -317,13 +373,19 @@ export class Editor {
                 }                
             }
 
-            this.notes.push({
+            this.activeHold = {
+                track: track,
+                startTime: trueNoteTime
+            };
+
+/*             this.notes.push({
                 time: trueNoteTime,
                 track: track,
                 duration: 0.0
-            });
+            }); */
 
             this.notes.sort((a, b) => a.time - b.time);
+
         } else if (e.button === 2) {
             // пкм
             if (e.repeat) return;
