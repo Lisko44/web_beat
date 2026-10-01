@@ -10,6 +10,7 @@ export class Editor {
         this.user_acceleration = 1;
         this.notes = [];
         this.bpm = 0;
+        this.currentMap = null;
 
         this.activeHold = null;
         this.noteRadius = 24;
@@ -39,6 +40,26 @@ export class Editor {
         this.onMouseDown = this.handleMouseDown.bind(this);
         this.onMouseUp = this.handleMouseUp.bind(this);
         this.onContextMenu = (e) => e.preventDefault();
+    }
+
+    downloadJSON() {
+        this.currentMap.notes = this.notes 
+
+        const jsonString = JSON.stringify(this.currentMap, null, 2);
+        const blob = new Blob([jsonString], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+
+        const fileName = this.currentMap?.title ? `${this.currentMap.title}.json` : 'beatmap.json';
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
     }
 
     enter() {
@@ -234,6 +255,19 @@ export class Editor {
         } else {
         this.audio.pause();
         }
+    }
+
+    if (e.code === 'KeyQ') {
+        this.downloadJSON();
+    }
+
+    if (e.code === 'KeyS') {
+        if (this.snapping === true) {
+            this.snapping = false
+        } else {
+            this.snapping = true
+        }
+        console.log('snapping: ',this.snapping)
     }
 
     if (e.code === 'ArrowLeft') {

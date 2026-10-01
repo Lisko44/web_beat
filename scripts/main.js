@@ -561,8 +561,8 @@ function render() {
   slidePool.pool.forEach(slide => {
     if (slide.isActive) {
       slide.svgElement.setAttribute('x', slide.x - 24)
-      slide.svgElement.setAttribute('y', slide.tailY)
-      slide.svgElement.setAttribute('height', Math.max(0, slide.headY - slide.tailY));
+      slide.svgElement.setAttribute('y', slide.tailY - 24)
+      slide.svgElement.setAttribute('height', Math.max(0, slide.headY - slide.tailY) + 48);
     }
   });
 }
@@ -589,6 +589,7 @@ async function startEditorMode() {
       audioElement.currentTime = 0;
       editor.notes = mapData.notes;
       editor.bpm = mapData.bpm;
+      editor.currentMap = mapData
 
       editor.enter();
       
