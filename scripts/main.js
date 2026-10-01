@@ -38,6 +38,11 @@ const gameField = document.getElementById('game-field');
 
 const editor = new Editor(audioElement);
 
+editor.onExit = () => {
+    isEditing = false;
+    console.log('isEditing:', isEditing)
+};
+
 const GameState = {
   MENU: 'MENU',
   SONG_SELECT: 'SONG_SELECT',
@@ -351,7 +356,6 @@ function hideAllExclude(excludeId) {
       screen.classList.remove('active');
     }
   });
-
 }
 
 function setGameState(newState) {

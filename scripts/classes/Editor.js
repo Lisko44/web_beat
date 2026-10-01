@@ -245,6 +245,29 @@ export class Editor {
         window.removeEventListener('mousedown', this.onMouseDown);
         window.removeEventListener('contextmenu', this.onContextMenu);
         window.removeEventListener('mouseup', this.onMouseUp);
+
+        this.notePool.pool.forEach(note => {
+            note.isActive = false
+            note.svgElement.setAttribute('cx', '-1000');
+            note.svgElement.setAttribute('cy', '-1000');
+        });
+        this.slidePool.pool.forEach(slide => {
+            slide.isActive = false
+            slide.svgElement.setAttribute('x', '-1000');
+            slide.svgElement.setAttribute('y', '-1000');
+        });
+        this.beatLinePool.pool.forEach(beat => {
+            beat.isActive = false
+            beat.svgElement.setAttribute('y1', '-1000');
+            beat.svgElement.setAttribute('y2', '-1000');
+            beat.svgElement.setAttribute('x1', '-1000');
+            beat.svgElement.setAttribute('x2', '-1000');
+        });
+
+        if (typeof this.onExit === 'function') {
+            this.onExit();
+        }
+
         console.log("editor is inactive");
     }
 
@@ -268,6 +291,10 @@ export class Editor {
             this.snapping = true
         }
         console.log('snapping: ',this.snapping)
+    }
+
+    if (e.code === 'BracketRight') {
+        this.exit()
     }
 
     if (e.code === 'ArrowLeft') {
