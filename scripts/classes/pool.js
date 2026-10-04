@@ -24,6 +24,10 @@ export class Pool {
         obj.svgElement.setAttribute('cy', '-1000');
         obj.svgElement.setAttribute('y', '-1000');
         obj.svgElement.setAttribute('x', '-1000');
+        obj.svgElement.setAttribute('x1', '-1000');
+        obj.svgElement.setAttribute('x2', '-1000');
+        obj.svgElement.setAttribute('y1', '-1000');
+        obj.svgElement.setAttribute('y2', '-1000');
     }
 
     debug() {

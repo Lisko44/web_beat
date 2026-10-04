@@ -12,17 +12,23 @@
 </head>
 
 <body display="flex">
-  <h1>Web:Rhythm</h1>
-    <div id="start-screen" class="screen active">
-        <button id="start-btn" class="btn">Start game</button>
-        <button id="stop-btn" class="btn">Pause</button>
-        <button id="resume-btn" class="btn">Resume</button>
-        <button id="test-btn" class="btn">Debug</button>
-    </div>
+  <div id="start-screen" class="screen active">
+    <button id="start-btn" class="btn">Start game</button>
+    <button id="stop-btn" class="btn">Pause</button>
+    <button id="resume-btn" class="btn">Resume</button>
+    <button id="test-btn" class="btn">Debug</button>
+  </div>
   
   
   <div id="song-select-screen" class="screen">
     <button id="cyberia-lyr3" class="btn">cyberia lyr3</button>
+
+    <div class="carousel-container">
+      <div id="cards-track" class="cards-track"></div>
+    </div>
+
+    <button id="next-song-btn" class="nav-arrow"></button>
+    <button id="previous-song-btn" class="nav-arrow"></button>
   </div>
 
   <div id="pause-screen" class="screen">
@@ -33,6 +39,13 @@
     
   </div>
   
+  <div id="title-screen" class="screen active">
+    <div class="title-content">
+      <h1 class="game-logo">Web:Rhythm</h1>
+      <p class="press-hint">Press anywhere to continue</p>
+    </div>
+  </div>
+
   <div class="game-canvas">  
     <svg id="game-field" width="500" height="600" viewBox="0 0 500 650" preserveAspectRatio="xMidYMin meet" style="background: #111;">
       <g id="grid-layer"></g>

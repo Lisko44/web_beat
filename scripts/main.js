@@ -48,10 +48,13 @@ const GameState = {
   SONG_SELECT: 'SONG_SELECT',
   PLAYING: 'PLAYING',
   PAUSED: 'PAUSED',
-  RESULTS: 'RESULTS'
+  RESULTS: 'RESULTS',
+  TITLE: 'TITLE'
 };
 
-let currentGameState = GameState.SONG_SELECT
+let currentGameState = GameState.TITLE
+
+setGameState(GameState.TITLE);
 
 const HIT_WINDOWS = [
   { name: 'Perfect', threshold: 15, score: 300 },
@@ -82,6 +85,9 @@ const track_3 = 'KeyJ';
 const track_4 = 'KeyK';
 
 //UI
+const cyberiaLyr3btn = document.getElementById('cyberia-lyr3');
+cyberiaLyr3btn.addEventListener('click', startGame)
+
 const startButton = document.getElementById('start-btn');
 startButton.addEventListener('click', startGame)
 
@@ -93,6 +99,8 @@ resumeButton.addEventListener('click', resume)
 
 const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
+
+const titleScreen = document.getElementById('title-screen');
 
 function slideRelease(track) {
     const slide = slidePool.pool.find(slide => slide.isActive && slide.x === track && slide.state === 'HOLD')
@@ -193,6 +201,14 @@ window.addEventListener('keydown', (event) => {
     }
   }
 });
+
+/////////////////////
+
+titleScreen.addEventListener('click', () => {
+  if (currentGameState === GameState.TITLE) {
+    setGameState(GameState.SONG_SELECT);
+  }
+}, { once: true });
 
 /////////////////////
 
@@ -311,23 +327,22 @@ async function loadMap(path) {
 }
 
 function genBeatGrid() {
-  beatInterval = 60000 / currentBPM
+  timingGrid = [];
+  currentBeatIndex = 0;
 
-  let timer = songOffset
-  let beatCounter = 0
-  let beatType
-  while (timer <= currentMap.length * 1000) {
-    if (beatCounter % 4 === 0) {
-      beatType = 'Bar'
-      timingGrid.push({time: timer, type: beatType})
-      beatCounter++
-    } else {
-      beatType = 'Beat'
-      timingGrid.push({time: timer, type: beatType})
-      beatCounter++
-    }
-    timer += beatInterval
-  }  
+  beatInterval = 60 / currentBPM;
+
+  const totalLength = currentMap.length || audioElement.duration || 0;
+
+  let timer = songOffset;
+  let beatCounter = 0;
+
+  while (timer <= totalLength) {
+    const beatType = (beatCounter % 4 === 0) ? 'Bar' : 'Beat';
+    timingGrid.push({ time: timer, type: beatType });
+    beatCounter++;
+    timer += beatInterval;
+  }
 }
 
 async function initialization() {
@@ -342,8 +357,19 @@ async function initialization() {
   currentBPM = currentMap.bpm
   songTime = 0.0;
   currentNoteIndex = 0;
+
+  if (audioElement.readyState < 1) {
+    await new Promise(resolve => {
+      audioElement.addEventListener('loadedmetadata', resolve, { once: true });
+    });
+  }
+
+  genBeatGrid();
+  console.log(audioElement.duration)
+}
+
+async function startSelectedTrack(song) {
   
-  genBeatGrid()
 }
 
 function hideAllExclude(excludeId) {
@@ -352,8 +378,10 @@ function hideAllExclude(excludeId) {
   screens.forEach(screen => {
     if (screen.id === excludeId) {
       screen.classList.add('active');
+      screen.classList.remove('hidden');
     } else {
       screen.classList.remove('active');
+      screen.classList.add('hidden');
     }
   });
 }
@@ -379,6 +407,11 @@ function setGameState(newState) {
     case GameState.RESULTS:
       gameField.style.display = 'none';
       hideAllExclude('results-screen');
+      break;
+
+    case GameState.TITLE:
+      gameField.style.display = 'none';
+      hideAllExclude('title-screen');
       break;
   }
 }
@@ -415,26 +448,28 @@ function update(deltaTime) {
   songTime += deltaTime
 
   //time signature move
+  const leadTime = target_Y / scrollSpeed;
+
   while (
     currentBeatIndex < timingGrid.length &&
-    songTime >= (timingGrid[currentBeatIndex].time - beatInterval)
+    songTime >= (timingGrid[currentBeatIndex].time - leadTime)
   ) {
-    const beatData = timingGrid[currentBeatIndex]
-    const beat = beatLinePool.get()
+    const beatData = timingGrid[currentBeatIndex];
+    const beat = beatLinePool.get();
     if (beat) {
       beat.time = beatData.time;
-      beat.x1 = 50
-      beat.x2 = 450
-      beat.y1 = 0
-      beat.y2 = 0
+      beat.x1 = 50;
+      beat.x2 = 450;
+      beat.y1 = 0;
+      beat.y2 = 0;
 
       if (beatData.type === 'Bar') {
-            beat.svgElement.setAttribute('stroke', '#dfdfdf');
-          } else {
-            beat.svgElement.setAttribute('stroke', '#a0a0a0');
-          }
+        beat.svgElement.setAttribute('stroke', '#dfdfdf');
+      } else {
+        beat.svgElement.setAttribute('stroke', '#a0a0a0');
+      }
     }
-    currentBeatIndex++
+    currentBeatIndex++;
   }
 
   //time signature despawn
@@ -571,11 +606,17 @@ function render() {
   });
 }
 
+function renderSongCards() {
+  
+}
+
 async function startGame() {
     isPlaying = true;
     lastTime = 0;
     await initialization()
     
+    setGameState(GameState.PLAYING)
+
     audioElement.play().then(() => {
       console.log("Music is playing");
       requestAnimationFrame(gameLoop)

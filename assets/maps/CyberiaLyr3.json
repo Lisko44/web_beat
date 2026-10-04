@@ -2,11 +2,14 @@
   "title": "Cyberia Lyr 3",
   "artist": "Sewerslvt",
   "bpm": 100,
-  "length": 10,
+  "length": 100,
   "damage" : 10,
   "restore": 2,
   "slide_reward": 1,
   "audioPath": "./assets/music/Sewerslvt-CyberiaLyr3.mp3",
+  "themeColor1": "#5865F2",
+  "themeColor2": "#5865F2",
+  "cardBg": "#5865F2",
   "notes": 
   [
     { "time": 1.2, "track": "KeyD", "duration": 0.0 },
