@@ -31,6 +31,9 @@ let notePool
 let slidePool
 let beatLinePool
 
+//cards
+const cyberiaCard = document.getElementById('cyberia-card');
+
 const audioElement = document.getElementById('game-audio') || new Audio();
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
@@ -85,8 +88,18 @@ const track_3 = 'KeyJ';
 const track_4 = 'KeyK';
 
 //UI
-const cyberiaLyr3btn = document.getElementById('cyberia-lyr3');
-cyberiaLyr3btn.addEventListener('click', startGame)
+if (cyberiaCard) {
+  cyberiaCard.addEventListener('click', () => {
+    if (currentGameState !== GameState.SONG_SELECT) return;
+
+    const selectedTrack = cyberiaCard.dataset.track;
+    console.log(`Starting track: ${selectedTrack}`);
+
+    setGameState(GameState.PLAYING);
+
+    startGame();
+  });
+}
 
 const startButton = document.getElementById('start-btn');
 startButton.addEventListener('click', startGame)
@@ -101,6 +114,7 @@ const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
 
 const titleScreen = document.getElementById('title-screen');
+
 
 function slideRelease(track) {
     const slide = slidePool.pool.find(slide => slide.isActive && slide.x === track && slide.state === 'HOLD')
@@ -205,9 +219,18 @@ window.addEventListener('keydown', (event) => {
 /////////////////////
 
 titleScreen.addEventListener('click', () => {
-  if (currentGameState === GameState.TITLE) {
-    setGameState(GameState.SONG_SELECT);
+  if (currentGameState !== GameState.TITLE) return;
+
+  const titleContent = titleScreen.querySelector('.title-content');
+
+  if (titleContent) {
+    titleContent.classList.add('fade-out-zoom');
+    titleScreen.classList.add('flash');
   }
+
+  setTimeout(() => {
+    setGameState(GameState.SONG_SELECT);
+  }, 450);
 }, { once: true });
 
 /////////////////////

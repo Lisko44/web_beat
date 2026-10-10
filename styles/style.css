@@ -4,11 +4,56 @@
   padding: 0;
 }
 
+@font-face {
+  font-family: 'Occult';
+  src: url('../assets/fonts/VALVEOCCULT-SEMIBOLD.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
   background-color: #111111;
+}
+
+#title-screen {
+  font-family: 'Occult';
+  color: #f3f3f3;
+}
+
+.title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.45s ease;
+  transform: scale(1);
+  opacity: 1;
+}
+
+#title-screen.flash {
+  animation: flashEffect 0.3s ease-out forwards;
+}
+
+.title-content.fade-out-zoom {
+  transform: scale(1.6);   
+  opacity: 0;             
+  pointer-events: none;
+}
+
+.game-logo {
+  font-size: 4rem;
+}
+
+.press-hint {
+  font-size: 1.1rem;
+  color: #a8a8a8;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
 }
 
 .game-canvas {
@@ -57,7 +102,10 @@ body {
   display: block;
 
   transform-origin: top center;
-  transform: scale(1.5);
+  transform: translateY(50px) scale(1.5);
+
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%);
 }
 
 .target-circle.pressed {
@@ -70,6 +118,8 @@ body {
 #song-select-screen {
   display: flex;
   justify-content: center;
+
+  transition: opacity 0.4s ease;
 }
 
 .target-circle {
@@ -78,4 +128,101 @@ body {
   stroke-width: 2px;
 
   transition: fill 0.35s ease-out, stroke 0.35s ease-out; 
+}
+
+@keyframes flashEffect {
+  0% {
+    background-color: #111111;
+  }
+  80% {
+    background-color: #353535;
+  }
+  100% {
+    background-color: #111111;
+  }
+}
+
+.polaroid-card {
+  width: 380px;
+  min-width: 380px;
+  max-width: 380px;
+
+  padding: 16px 14px 26px 14px;
+  box-sizing: border-box;
+  background-color: #d8d8d8;
+  display: flex;
+  flex-direction: column;
+
+  transform: translateZ(0) scale(1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  clip-path: polygon(5.5% 100%, 0% 3.5%, 100% 0%, 96% 97.9%);
+
+  transition: transform 0.25s, 
+              filter 0.25s ease;
+  will-change: transform;
+}
+
+.polaroid-art-placeholder {
+  width: 100%;
+
+  aspect-ratio: 4 / 4.7;
+  background-color: #b0b0b0;
+
+  transform: scale(0.9);
+  
+  clip-path: polygon(97.2% 100%, 5.3% 96.5%, 0% 3.8%, 100% 0%);
+}
+
+.polaroid-card:hover {
+  transform: translateZ(0) rotate(-1.5deg) scale(1.04);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.polaroid-info {
+  padding-left: 35px; 
+  padding-right: 35px;
+
+  margin-top: -6px;
+  margin-bottom: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #111111;
+  font-family: 'Occult', sans-serif;
+}
+
+.polaroid-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.track-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.track-stars {
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+.track-artist {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: #1a1a1a;
+}
+
+.track-stat {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.2;
 }

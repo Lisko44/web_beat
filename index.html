@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./styles/style.css">
 </head>
 
-<body display="flex">
+<body>
   <div id="start-screen" class="screen active">
     <button id="start-btn" class="btn">Start game</button>
     <button id="stop-btn" class="btn">Pause</button>
@@ -21,14 +21,22 @@
   
   
   <div id="song-select-screen" class="screen">
-    <button id="cyberia-lyr3" class="btn">cyberia lyr3</button>
 
-    <div class="carousel-container">
-      <div id="cards-track" class="cards-track"></div>
-    </div>
+    <div id="cyberia-card" class="polaroid-card" data-track="CyberiaLyr3">
+        <div class="polaroid-art-placeholder"></div>
+        <div class="polaroid-info">
+          <div class="polaroid-header">
+            <span class="track-title">CyberiaLyr3 :</span>
+            <span class="track-stars">★★★★</span>
+          </div>
+          <div class="track-artist">by Sewerslvt</div>
+          <div class="track-stat">bpm: 100</div>
+          <div class="track-stat">length: 5:21</div>
+        </div>
+      </div>
 
-    <button id="next-song-btn" class="nav-arrow"></button>
-    <button id="previous-song-btn" class="nav-arrow"></button>
+    <!-- <button id="next-song-btn" class="nav-arrow"></button> -->
+    <!-- <button id="previous-song-btn" class="nav-arrow"></button> -->
   </div>
 
   <div id="pause-screen" class="screen">
