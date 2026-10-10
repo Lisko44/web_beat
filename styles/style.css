@@ -165,6 +165,8 @@ body {
   transition: transform 0.25s, 
               filter 0.25s ease;
   will-change: transform;
+
+  cursor: pointer;
 }
 
 .polaroid-art-placeholder {

@@ -653,6 +653,16 @@ async function startEditorMode() {
       const response = await fetch(cyberiaLyr3PATH);
       const mapData = await response.json();
 
+      slidePool.pool.forEach(slide =>{
+        slidePool.release(slide)
+      })
+      notePool.pool.forEach(note =>{
+        notePool.release(note)
+      })
+      beatLinePool.pool.forEach(beat =>{
+        beatLinePool.release(beat)
+      })
+
       audioElement.src = mapData.audioPath;
       audioElement.currentTime = 0;
       editor.notes = mapData.notes;
