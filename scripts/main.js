@@ -55,7 +55,8 @@ const GameState = {
   PLAYING: 'PLAYING',
   PAUSED: 'PAUSED',
   RESULTS: 'RESULTS',
-  TITLE: 'TITLE'
+  TITLE: 'TITLE',
+  DEATH: 'DEATH'
 };
 
 let currentGameState = GameState.TITLE
@@ -150,13 +151,16 @@ function slideRelease(track) {
 }
 
 function slidePress(track) {
-    const slide = slidePool.pool.find(
+    const activeSlides = slidePool.pool.filter(
       slide => slide.isActive && slide.x === track && slide.state === 'WAIT'
     );
 
-    if (!slide) {
+    if (activeSlides.length === 0) {
       return;
     }
+
+    activeSlides.sort((a, b) => b.headY - a.headY);
+    const slide = activeSlides[0];
 
     if (slide.headY < 300) {
       return;
@@ -167,18 +171,20 @@ function slidePress(track) {
     const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
 
     if (judgment) {
-      slide.state = 'HOLD'
-      score += judgment.score
+      slide.state = 'HOLD';
+      score += judgment.score;
     }
-
 }
 
 function notePress(track) {
-    const note = notePool.pool.find(note => note.isActive && note.x === track);
+    const activeNotes = notePool.pool.filter(note => note.isActive && note.x === track);
 
-    if (!note) {
+    if (activeNotes.length === 0) {
       return;
     }
+
+    activeNotes.sort((a, b) => b.y - a.y);
+    const note = activeNotes[0];
 
     const diff = note.y - target_Y;
     const distance = Math.abs(diff);
@@ -187,14 +193,14 @@ function notePress(track) {
     if (judgment) {
       console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
       score += judgment.score;
-      hp += currentMap.restore
+      hp += currentMap.restore;
       notePool.release(note);
     } else {
       console.log('Мимо');
-      hp -= currentMap.damage
+      hp -= currentMap.damage;
       notePool.release(note);
     }
-  }
+}
 
 function keyFlash(track) {
   const target = targetElements[track];
@@ -438,9 +444,15 @@ function update(deltaTime) {
     hp = 100
   }
 
-  if (!audioElement.paused) {
-    songTime = audioElement.currentTime;
-  }
+  if (songTime < 0) {
+      songTime += deltaTime;
+      
+      if (songTime >= 0 && audioElement.paused) {
+          audioElement.play().catch(error => console.warn(error));
+      }
+    } else if (!audioElement.paused) {
+      songTime = audioElement.currentTime;
+    }
 
   //time signature move
   const leadTime = target_Y / scrollSpeed;
@@ -607,14 +619,13 @@ async function startGame(songConfig) {
     lastTime = 0;
     await initialization(sConfig)
     
+    const leadTime = target_Y / scrollSpeed;
+
     setGameState(GameState.PLAYING)
 
-    audioElement.play().then(() => {
-      console.log("Music is playing");
-      requestAnimationFrame(gameLoop)
-    }).catch(error => {
-      console.warn("Music won't play:", error);
-    });
+    songTime = -leadTime;
+
+    requestAnimationFrame(gameLoop);
 }
 
 async function startEditorMode() {
@@ -655,6 +666,8 @@ function pause() {
 
 function death() {
     console.log('death')
+    setGameState(GameState.DEATH)
+    audioElement.pause()
     isPlaying = false;
 }
 

@@ -8,5 +8,5 @@ export const SONGS = {
 };
 
 export let DEFAULTS = {
-  scrollSpeed: 300
+  scrollSpeed: 400
 };

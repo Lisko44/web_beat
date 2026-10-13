@@ -11,6 +11,7 @@ export class Editor {
         this.notes = [];
         this.bpm = 0;
         this.currentMap = null;
+        this.currentTime = 0;
 
         this.activeHold = null;
         this.noteRadius = 24;
@@ -84,6 +85,12 @@ export class Editor {
         
     update(deltaTime) {
         if (!this.isActive) return;
+
+        if (!this.audio.paused) {
+            this.currentTime = this.audio.currentTime;
+        }
+
+        const currentSongTime = this.currentTime;
 
         this.notePool.pool.forEach(note => {
             note.isActive = false
@@ -274,9 +281,11 @@ export class Editor {
     handleKeyDown(e) {
     if (e.code === 'Space') {
         if (this.audio.paused) {
+        this.audio.currentTime = this.currentTime;
         this.audio.play();
         } else {
         this.audio.pause();
+        this.currentTime = this.audio.currentTime;
         }
     }
 
@@ -367,6 +376,8 @@ export class Editor {
 
             if (targetBeat) {
                 this.audio.currentTime = Math.max(0, targetBeat.time);
+                this.currentTime = targetBeat.time;
+                this.audio.currentTime = targetBeat.time;
                 return;
             }
         }
