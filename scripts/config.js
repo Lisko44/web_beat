@@ -6,3 +6,7 @@ export const SONGS = {
     audioPath: '../assets/music/Sewerslvt-CyberiaLyr3.mp3'
   }
 };
+
+export let DEFAULTS = {
+  scrollSpeed: 300
+};

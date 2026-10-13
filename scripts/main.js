@@ -4,6 +4,7 @@ import { BeatLine } from './classes/BeatLine.js';
 import { SlideNote } from './classes/slide_note.js';
 import { Editor } from './classes/Editor.js';
 import { SONGS } from './config.js'
+import { DEFAULTS } from './config.js'
 
 let lastTime = 0;
 let isPlaying = false;
@@ -12,7 +13,7 @@ let currentMap = null;
 let currentBPM = 0;
 let songTime = 0.0;
 let currentNoteIndex = 0;
-let scrollSpeed = 300;
+let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
 
 let beatInterval = 0;
@@ -229,7 +230,19 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
+    if (scrollSpeed >= 1200) return;
 
+    scrollSpeed += 100
+    console.log(scrollSpeed)
+  }
+  if (event.code === 'ArrowDown') {
+    if (event.repeat) {
+      return;
+    }
+    if (scrollSpeed <= 100) return;
+
+    scrollSpeed -= 100
+    console.log(scrollSpeed)
   }
 });
 
@@ -425,7 +438,9 @@ function update(deltaTime) {
     hp = 100
   }
 
-  songTime += deltaTime
+  if (!audioElement.paused) {
+    songTime = audioElement.currentTime;
+  }
 
   //time signature move
   const leadTime = target_Y / scrollSpeed;
@@ -481,18 +496,18 @@ function update(deltaTime) {
       if (slide) {
         const slideLength = noteData.duration * scrollSpeed;
         slide.x = trackPositions[noteData.track];
-        slide.headY = 0;
-        slide.tailY = 0 - slideLength;
+        slide.headY = target_Y - ((noteData.time - songTime) * scrollSpeed);
+        slide.tailY = slide.headY - slideLength;
         slide.state = 'WAIT';
         slide.isActive = true;
       }
-    } 
+    }
     
     else {
       const note = notePool.get();
       if (note) {
         note.x = trackPositions[noteData.track];
-        note.y = 0;
+        note.y = target_Y - ((noteData.time - songTime) * scrollSpeed);
         note.isActive = true;
       }
     }

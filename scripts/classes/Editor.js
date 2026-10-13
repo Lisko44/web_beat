@@ -324,7 +324,7 @@ export class Editor {
         }
     }
 
-    if (e.code === 'ArrowUp') {
+/*     if (e.code === 'ArrowUp') {
         e.preventDefault();
         if (e.repeat) return;
         
@@ -339,7 +339,7 @@ export class Editor {
         const nextSpeed = Number((this.user_acceleration - 0.1).toFixed(1));
         this.user_acceleration = Math.max(0.1, nextSpeed);
         console.log("speed:", this.user_acceleration);
-        }
+        } */
     }
 
     handleWheel(e) {
