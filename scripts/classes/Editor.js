@@ -343,8 +343,37 @@ export class Editor {
     }
 
     handleWheel(e) {
-        const direction = Math.sign(e.deltaY) * this.user_acceleration;
-        this.audio.currentTime += direction * 0.1;
+        if (!this.audio.paused) {
+            this.audio.pause();
+        }
+
+        const direction = Math.sign(e.deltaY);
+        const current = this.audio.currentTime;
+        const epsilon = 0.005;
+
+        if (this.snapping && this.timingGrid.length > 0) {
+            let targetBeat = null;
+
+            if (direction > 0) {
+                targetBeat = this.timingGrid.find(beat => beat.time > current + epsilon);
+            } else {
+                for (let i = this.timingGrid.length - 1; i >= 0; i--) {
+                    if (this.timingGrid[i].time < current - epsilon) {
+                        targetBeat = this.timingGrid[i];
+                        break;
+                    }
+                }
+            }
+
+            if (targetBeat) {
+                this.audio.currentTime = Math.max(0, targetBeat.time);
+                return;
+            }
+        }
+
+        const fallbackStep = 0.05 * this.user_acceleration;
+        const newTime = current + (direction * fallbackStep);
+        this.audio.currentTime = Math.max(0, Math.min(newTime, this.audio.duration || Infinity));
     }
 
     handleMouseUp(e) {
