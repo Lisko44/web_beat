@@ -3,6 +3,7 @@ import { Pool } from './classes/pool.js';
 import { BeatLine } from './classes/BeatLine.js';
 import { SlideNote } from './classes/slide_note.js';
 import { Editor } from './classes/Editor.js';
+import { SONGS } from './config.js'
 
 let lastTime = 0;
 let isPlaying = false;
@@ -93,11 +94,12 @@ if (cyberiaCard) {
     if (currentGameState !== GameState.SONG_SELECT) return;
 
     const selectedTrack = cyberiaCard.dataset.track;
+    const songConfig = SONGS[selectedTrack]
     console.log(`Starting track: ${selectedTrack}`);
 
     setGameState(GameState.PLAYING);
 
-    startGame();
+    startGame(songConfig);
   });
 }
 
@@ -368,10 +370,10 @@ function genBeatGrid() {
   }
 }
 
-async function initialization() {
+async function initialization(sConfig) {
   hp = 100;
-
-  currentMap = await loadMap(cyberiaLyr3PATH);
+  console.log(sConfig)
+  currentMap = await loadMap(sConfig.mapPath);
 
   notePool = new Pool(50, Note)
   beatLinePool = new Pool(20, BeatLine)
@@ -381,7 +383,7 @@ async function initialization() {
   songTime = 0.0;
   currentNoteIndex = 0;
 
-  if (audioElement.readyState < 1) {
+  if (audioElement.readyState < 4) {
     await new Promise(resolve => {
       audioElement.addEventListener('loadedmetadata', resolve, { once: true });
     });
@@ -389,10 +391,6 @@ async function initialization() {
 
   genBeatGrid();
   console.log(audioElement.duration)
-}
-
-async function startSelectedTrack(song) {
-  
 }
 
 function hideAllExclude(excludeId) {
@@ -629,14 +627,11 @@ function render() {
   });
 }
 
-function renderSongCards() {
-  
-}
-
-async function startGame() {
+async function startGame(songConfig) {
+    const sConfig = songConfig
     isPlaying = true;
     lastTime = 0;
-    await initialization()
+    await initialization(sConfig)
     
     setGameState(GameState.PLAYING)
 
