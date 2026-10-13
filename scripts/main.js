@@ -44,6 +44,7 @@ const editor = new Editor(audioElement);
 
 editor.onExit = () => {
     isEditing = false;
+    enableGameplayListeners()
     console.log('isEditing:', isEditing)
 };
 
@@ -87,6 +88,13 @@ const track_1 = 'KeyD';
 const track_2 = 'KeyF';
 const track_3 = 'KeyJ';
 const track_4 = 'KeyK';
+
+const GAMEPLAY_KEYS = {
+  [track_1]: trackPositions.KeyD,
+  [track_2]: trackPositions.KeyF,
+  [track_3]: trackPositions.KeyJ,
+  [track_4]: trackPositions.KeyK
+};
 
 //UI
 if (cyberiaCard) {
@@ -216,6 +224,13 @@ window.addEventListener('keydown', (event) => {
       console.log('isEditing', isEditing)
     }
   }
+
+  if (event.code === 'ArrowUp') {
+    if (event.repeat) {
+      return;
+    }
+
+  }
 });
 
 /////////////////////
@@ -237,97 +252,40 @@ titleScreen.addEventListener('click', () => {
 
 /////////////////////
 
-window.addEventListener('keydown', (event) => {
-  if (event.code === track_1) {
-    if (event.repeat) {
-      return;
-    }
-    notePress(trackPositions.KeyD)
-    slidePress(trackPositions.KeyD)
-    keyFlash(track_1)
-  }
-});
+function handleGameplayKeyDown(event) {
+  if (event.repeat) return;
 
-window.addEventListener('keyup', (event) => {
-    if (event.code === track_1) {
-      if (event.repeat) {
-        return;
-      }
-      slideRelease(trackPositions.KeyD)
-      keyFlashOut(track_1)
-    }
-});
+  const trackPos = GAMEPLAY_KEYS[event.code];
+  if (trackPos !== undefined) {
+    notePress(trackPos);
+    slidePress(trackPos);
+    keyFlash(event.code);
+  }
+}
 
 /////////////////////
 
-window.addEventListener('keydown', (event) => {
-  if (event.code === track_2) {
-    if (event.repeat) {
-      return;
-    }
-    notePress(trackPositions.KeyF)
-    slidePress(trackPositions.KeyF)
-    keyFlash(track_2)
-  }
-});
+function handleGameplayKeyUp(event) {
+  if (event.repeat) return;
 
-window.addEventListener('keyup', (event) => {
-    if (event.code === track_2) {
-      if (event.repeat) {
-        return;
-      }
-      slideRelease(trackPositions.KeyF)
-      keyFlashOut(track_2)
-    }
-});
+  const trackPos = GAMEPLAY_KEYS[event.code];
+  if (trackPos !== undefined) {
+    slideRelease(trackPos);
+    keyFlashOut(event.code);
+  }
+}
 
 /////////////////////
 
-window.addEventListener('keydown', (event) => {
-  if (event.code === track_3) {
-    if (event.repeat) {
-      return;
-    }
-    notePress(trackPositions.KeyJ)
-    slidePress(trackPositions.KeyJ)
-    keyFlash(track_3)
-  }
-})
+function enableGameplayListeners() {
+  window.addEventListener('keydown', handleGameplayKeyDown);
+  window.addEventListener('keyup', handleGameplayKeyUp);
+}
 
-window.addEventListener('keyup', (event) => {
-    if (event.code === track_3) {
-      if (event.repeat) {
-        return;
-      }
-      slideRelease(trackPositions.KeyJ)
-      keyFlashOut(track_3)
-    }
-});
-
-/////////////////////
-
-window.addEventListener('keydown', (event) => {
-  if (event.code === track_4) {
-    if (event.repeat) {
-      return;
-    }
-    notePress(trackPositions.KeyK)
-    slidePress(trackPositions.KeyK)
-    keyFlash(track_4)
-  }
-})
-
-window.addEventListener('keyup', (event) => {
-    if (event.code === track_4) {
-      if (event.repeat) {
-        return;
-      }
-      slideRelease(trackPositions.KeyK)
-      keyFlashOut(track_4)
-    }
-});
-
-/////////////////////
+function disableGameplayListeners() {
+  window.removeEventListener('keydown', handleGameplayKeyDown);
+  window.removeEventListener('keyup', handleGameplayKeyUp);
+}
 
 function debug() {
   //notePool.debug()
@@ -371,6 +329,7 @@ function genBeatGrid() {
 }
 
 async function initialization(sConfig) {
+  enableGameplayListeners()
   hp = 100;
   console.log(sConfig)
   currentMap = await loadMap(sConfig.mapPath);
@@ -645,6 +604,7 @@ async function startGame(songConfig) {
 
 async function startEditorMode() {
   try {
+      disableGameplayListeners()
       const response = await fetch(cyberiaLyr3PATH);
       const mapData = await response.json();
 
