@@ -13,172 +13,72 @@
   "notes": [
     {
       "time": 0,
-      "track": "KeyJ",
+      "track": "KeyK",
       "duration": 0
     },
     {
-      "time": 0.22444447835286457,
-      "track": "KeyJ",
-      "duration": 0
-    },
-    {
-      "time": 0.44,
-      "track": "KeyJ",
-      "duration": 0
-    },
-    {
-      "time": 0.6,
-      "track": "KeyJ",
-      "duration": 0
-    },
-    {
-      "time": 0.6,
+      "time": 1.2,
       "track": "KeyD",
-      "duration": 0
-    },
-    {
-      "time": 0.6,
-      "track": "KeyF",
-      "duration": 0
-    },
-    {
-      "time": 0.6,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 1.2,
-      "track": "KeyF",
-      "duration": 0
-    },
-    {
-      "time": 1.2,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 1.8,
-      "track": "KeyJ",
       "duration": 0
     },
     {
       "time": 2.4,
-      "track": "KeyF",
+      "track": "KeyK",
       "duration": 0
     },
     {
-      "time": 2.8,
+      "time": 4.8,
       "track": "KeyK",
-      "duration": 1
+      "duration": 0
     },
     {
-      "time": 21.30000000000003,
+      "time": 5.999999999999999,
       "track": "KeyJ",
       "duration": 0
     },
     {
-      "time": 21.30000000000003,
+      "time": 7.199999999999998,
       "track": "KeyD",
       "duration": 0
     },
     {
-      "time": 21.60000000000003,
+      "time": 9.599999999999998,
       "track": "KeyK",
       "duration": 0
     },
     {
-      "time": 21.74999999999997,
-      "track": "KeyF",
-      "duration": 0
-    },
-    {
-      "time": 22.04999999999997,
-      "track": "KeyD",
-      "duration": 0
-    },
-    {
-      "time": 22.04999999999997,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 22.199999999999967,
-      "track": "KeyF",
-      "duration": 0
-    },
-    {
-      "time": 22.349999999999966,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 22.649999999999963,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 22.649999999999963,
-      "track": "KeyD",
-      "duration": 0
-    },
-    {
-      "time": 22.94999999999996,
-      "track": "KeyD",
-      "duration": 0
-    },
-    {
-      "time": 22.94999999999996,
+      "time": 10.799999999999997,
       "track": "KeyJ",
       "duration": 0
     },
     {
-      "time": 23.09999999999996,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 23.249999999999957,
-      "track": "KeyJ",
-      "duration": 0
-    },
-    {
-      "time": 23.399999999999956,
-      "track": "KeyK",
-      "duration": 0
-    },
-    {
-      "time": 23.399999999999956,
-      "track": "KeyD",
-      "duration": 0
-    },
-    {
-      "time": 23.549999999999955,
+      "time": 11.999999999999996,
       "track": "KeyF",
       "duration": 0
     },
     {
-      "time": 23.699999999999953,
+      "time": 14.399999999999995,
       "track": "KeyK",
       "duration": 0
     },
     {
-      "time": 23.99999999999995,
-      "track": "KeyK",
+      "time": 15.599999999999994,
+      "track": "KeyJ",
       "duration": 0
     },
     {
-      "time": 23.99999999999995,
+      "time": 16.799999999999997,
       "track": "KeyD",
       "duration": 0
     },
     {
-      "time": 24.14999999999995,
-      "track": "KeyF",
+      "time": 19.200000000000003,
+      "track": "KeyK",
       "duration": 0
     },
     {
-      "time": 24.449999999999946,
-      "track": "KeyJ",
+      "time": 19.200000000000003,
+      "track": "KeyD",
       "duration": 0
     }
   ]

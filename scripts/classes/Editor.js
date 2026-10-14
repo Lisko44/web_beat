@@ -28,7 +28,7 @@ export class Editor {
         this.notePool = new Pool(50, Note) 
         this.slidePool = new Pool(50, SlideNote) 
         this.beatLinePool = new Pool(80, BeatLine)
-
+        
         this.trackPositions = {
         'KeyD': 100,
         'KeyF': 200,
@@ -103,8 +103,8 @@ export class Editor {
         });
 
         this.notes.forEach(note => {
-            const noteTimeDiff = note.time - this.audio.currentTime;
-            const noteTimeDiffSlide = note.time - this.audio.currentTime + note.duration;
+            const noteTimeDiff = note.time - currentSongTime;
+            const noteTimeDiffSlide = note.time - currentSongTime + note.duration;
 
             if (noteTimeDiff < 4.0 && noteTimeDiff > -0.5 && note.duration == 0.0) {
                 const noteY = this.target_Y - (noteTimeDiff * this.scrollSpeed);
@@ -135,7 +135,7 @@ export class Editor {
         });  
         
         this.timingGrid.forEach(beat => {
-            const beatTimeDiff = beat.time - this.audio.currentTime;
+            const beatTimeDiff = beat.time - currentSongTime;
 
             if (beatTimeDiff < 4.0 && beatTimeDiff > -0.5) {
                 const line = this.beatLinePool.get();
@@ -281,11 +281,11 @@ export class Editor {
     handleKeyDown(e) {
     if (e.code === 'Space') {
         if (this.audio.paused) {
-        this.audio.currentTime = this.currentTime;
-        this.audio.play();
+            this.audio.currentTime = this.currentTime;
+            this.audio.play();
         } else {
-        this.audio.pause();
-        this.currentTime = this.audio.currentTime;
+            this.audio.pause();
+            this.currentTime = this.audio.currentTime;
         }
     }
 
@@ -300,6 +300,10 @@ export class Editor {
             this.snapping = true
         }
         console.log('snapping: ',this.snapping)
+    }
+
+    if (e.code === 'KeyE') {
+        console.log(this.currentTime)
     }
 
     if (e.code === 'BracketRight') {
@@ -332,23 +336,6 @@ export class Editor {
             this.genBeatGrid();
         }
     }
-
-/*     if (e.code === 'ArrowUp') {
-        e.preventDefault();
-        if (e.repeat) return;
-        
-        this.user_acceleration = Number((this.user_acceleration + 0.1).toFixed(1));
-        console.log("speed:", this.user_acceleration);
-    }
-
-    if (e.code === 'ArrowDown') {
-        e.preventDefault();
-        if (e.repeat) return;
-
-        const nextSpeed = Number((this.user_acceleration - 0.1).toFixed(1));
-        this.user_acceleration = Math.max(0.1, nextSpeed);
-        console.log("speed:", this.user_acceleration);
-        } */
     }
 
     handleWheel(e) {
@@ -357,7 +344,7 @@ export class Editor {
         }
 
         const direction = Math.sign(e.deltaY);
-        const current = this.audio.currentTime;
+        const current = this.currentTime;
         const epsilon = 0.005;
 
         if (this.snapping && this.timingGrid.length > 0) {
@@ -375,7 +362,6 @@ export class Editor {
             }
 
             if (targetBeat) {
-                this.audio.currentTime = Math.max(0, targetBeat.time);
                 this.currentTime = targetBeat.time;
                 this.audio.currentTime = targetBeat.time;
                 return;
@@ -383,8 +369,9 @@ export class Editor {
         }
 
         const fallbackStep = 0.05 * this.user_acceleration;
-        const newTime = current + (direction * fallbackStep);
-        this.audio.currentTime = Math.max(0, Math.min(newTime, this.audio.duration || Infinity));
+        const newTime = Math.max(0, Math.min(current + (direction * fallbackStep), this.audio.duration || Infinity));
+        this.currentTime = newTime;
+        this.audio.currentTime = newTime;
     }
 
     handleMouseUp(e) {
@@ -393,7 +380,7 @@ export class Editor {
 
                 const coords = this.getUserCoords(e);
                 const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
-                const rawEndTime = diff + this.audio.currentTime;
+                const rawEndTime = diff + this.currentTime;
 
                 let endTime = rawEndTime;
                 if (this.snapping) {
@@ -449,7 +436,7 @@ export class Editor {
             if (!track) return;
 
             const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
-            const rawNoteTime = diff + this.audio.currentTime;
+            const rawNoteTime = diff + this.currentTime;
 
             let trueNoteTime = rawNoteTime;
             let closestBeat = null;
@@ -500,7 +487,7 @@ export class Editor {
             if (!track) return;
 
             const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
-            const rawNoteTime = diff + this.audio.currentTime;
+            const rawNoteTime = diff + this.currentTime;
 
             const deleteThreshold = 0.12;
 

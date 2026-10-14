@@ -186,6 +186,10 @@ function notePress(track) {
     activeNotes.sort((a, b) => b.y - a.y);
     const note = activeNotes[0];
 
+    if (note.y < 350) {
+      return;
+    }
+
     const diff = note.y - target_Y;
     const distance = Math.abs(diff);
     const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
@@ -467,8 +471,8 @@ function update(deltaTime) {
       beat.time = beatData.time;
       beat.x1 = 50;
       beat.x2 = 450;
-      beat.y1 = 0;
-      beat.y2 = 0;
+      beat.y1 = target_Y - ((beat.time - songTime) * scrollSpeed);
+      beat.y2 = beat.y1;
 
       if (beatData.type === 'Bar') {
         beat.svgElement.setAttribute('stroke', '#dfdfdf');
@@ -483,7 +487,7 @@ function update(deltaTime) {
   beatLinePool.pool.forEach(beat => {
     if (beat.isActive) {
 
-      beat.y1 += scrollSpeed * deltaTime;
+      beat.y1 = target_Y - ((beat.time - songTime) * scrollSpeed);
       beat.y2 = beat.y1;
 
       if (beat.y1 > 650) {
@@ -508,6 +512,10 @@ function update(deltaTime) {
       if (slide) {
         const slideLength = noteData.duration * scrollSpeed;
         slide.x = trackPositions[noteData.track];
+
+        slide.targetTime = noteData.time;
+        slide.duration = noteData.duration;
+
         slide.headY = target_Y - ((noteData.time - songTime) * scrollSpeed);
         slide.tailY = slide.headY - slideLength;
         slide.state = 'WAIT';
@@ -519,6 +527,9 @@ function update(deltaTime) {
       const note = notePool.get();
       if (note) {
         note.x = trackPositions[noteData.track];
+
+        note.targetTime = noteData.time;
+
         note.y = target_Y - ((noteData.time - songTime) * scrollSpeed);
         note.isActive = true;
       }
@@ -532,8 +543,8 @@ function update(deltaTime) {
     if (!slide.isActive) return;
     switch(slide.state) {
       case 'WAIT':
-        slide.headY += scrollSpeed * deltaTime;
-        slide.tailY += scrollSpeed * deltaTime;
+        slide.headY = target_Y - ((slide.targetTime - songTime) * scrollSpeed);
+        slide.tailY = slide.headY - (slide.duration * scrollSpeed);
 
         if (slide.headY > target_Y + HIT_WINDOWS[HIT_WINDOWS.length - 1].threshold) {
           slide.state = 'MISS';
@@ -544,7 +555,8 @@ function update(deltaTime) {
         let slide_target_Y = slide.headY
         slide.headY = slide_target_Y;
 
-        slide.tailY += scrollSpeed * deltaTime;
+        const endTime = slide.targetTime + slide.duration;
+        slide.tailY = target_Y - ((endTime - songTime) * scrollSpeed);
 
         score += currentMap.slide_reward * deltaTime;
 
@@ -572,7 +584,7 @@ function update(deltaTime) {
   //note move and despawn
   notePool.pool.forEach(note => {
     if (note.isActive === true) {
-      note.y += scrollSpeed * deltaTime;
+      note.y = target_Y - ((note.targetTime - songTime) * scrollSpeed);
     }
     if (note.y > 650) {
       hp -= currentMap.damage 

@@ -4,6 +4,7 @@ export class Note {
         this.y = 0;
         this.lane = 0;
         this.isActive = false;
+        this.targetTime = 0.0;
 
         this.svgElement = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         this.svgElement.setAttribute('r', '24');

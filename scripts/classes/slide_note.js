@@ -6,6 +6,8 @@ export class SlideNote {
         this.lane = 0;
         this.isActive = false;
         this.state = 'WAIT'
+        this.duration = 0.0;
+        this.targetTime = 0.0;
 
         this.svgElement = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         this.svgElement.setAttribute('fill', '#00ffcc');
