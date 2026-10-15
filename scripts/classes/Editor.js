@@ -13,6 +13,10 @@ export class Editor {
         this.currentMap = null;
         this.currentTime = 0;
 
+        this.selectedNotes = new Set();
+        this.clipboard = [];
+        this.isSelecting = false;
+
         this.activeHold = null;
         this.noteRadius = 24;
 
@@ -108,6 +112,7 @@ export class Editor {
                 if (newNote) {
                     newNote.x = noteX;
                     newNote.y = noteY;
+                    newNote.noteData = note;
                     newNote.isActive = true;
                 }
             }
@@ -123,6 +128,7 @@ export class Editor {
                     newNote.y = noteY;
                     newNote.headY = headY;
                     newNote.tailY = tailY;
+                    newNote.noteData = note;
                     newNote.isActive = true;
                 }
             }
@@ -159,7 +165,16 @@ export class Editor {
         this.notePool.pool.forEach(note => {
             if (note.isActive === true) {
                 note.svgElement.setAttribute('cx', note.x);
-                note.svgElement.setAttribute('cy', note.y); 
+                note.svgElement.setAttribute('cy', note.y);
+
+            if (note.noteData && this.selectedNotes.has(note.noteData)) {
+                    note.svgElement.setAttribute('stroke', '#ffd700');
+                    note.svgElement.setAttribute('stroke-width', '4');
+                } else {
+                    note.svgElement.setAttribute('stroke', '#ffffff');
+                    note.svgElement.setAttribute('stroke-width', '2');
+                }
+
             } else {
             note.svgElement.setAttribute('cx', '-1000');
             note.svgElement.setAttribute('cy', '-1000');
@@ -173,6 +188,15 @@ export class Editor {
                     note.svgElement.setAttribute('x', note.x - this.noteRadius);
                     note.svgElement.setAttribute('y', note.tailY - this.noteRadius);
                     note.svgElement.setAttribute('height', rawHeight + (this.noteRadius * 2));
+
+                    if (note.noteData && this.selectedNotes.has(note.noteData)) {
+                        note.svgElement.setAttribute('stroke', '#ffd700');
+                        note.svgElement.setAttribute('stroke-width', '4');
+                    } else {
+                        note.svgElement.setAttribute('stroke', '#ffffff');
+                        note.svgElement.setAttribute('stroke-width', '2');
+                    }
+
                 } else {
                     note.svgElement.setAttribute('x', '-1000');
                     note.svgElement.setAttribute('y', '-1000');
@@ -273,63 +297,114 @@ export class Editor {
     }
 
     handleKeyDown(e) {
-    if (e.code === 'Space') {
-        if (this.audio.paused) {
-            this.audio.seek(this.currentTime);
-            this.audio.play();
-        } else {
-            this.audio.pause();
-            this.currentTime = this.audio.currentTime;
+        if (e.code === 'Space') {
+            if (this.audio.paused) {
+                this.audio.seek(this.currentTime);
+                this.audio.play();
+            } else {
+                this.audio.pause();
+                this.currentTime = this.audio.currentTime;
+            }
         }
-    }
 
-    if (e.code === 'KeyQ') {
-        this.downloadJSON();
-    }
-
-    if (e.code === 'KeyS') {
-        if (this.snapping === true) {
-            this.snapping = false
-        } else {
-            this.snapping = true
+        if (e.code === 'KeyQ') {
+            this.downloadJSON();
         }
-        console.log('snapping: ',this.snapping)
-    }
 
-    if (e.code === 'KeyE') {
-        console.log(this.currentTime)
-    }
-
-    if (e.code === 'BracketRight') {
-        this.exit()
-    }
-
-    if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        if (e.repeat) return;
-
-        if (this.currentDivIndex === 0) {
-            return;
-        } else {
-            this.currentDivIndex -= 1
-            this.beatDiv = this.beatDivisors[this.currentDivIndex]
-            this.genBeatGrid();
+        if (e.code === 'KeyS') {
+            if (this.snapping === true) {
+                this.snapping = false
+            } else {
+                this.snapping = true
+            }
+            console.log('snapping: ',this.snapping)
         }
-    }
 
-
-    if (e.code === 'ArrowRight') {
-        e.preventDefault();
-        if (e.repeat) return;
-
-        if (this.currentDivIndex === 3) {
-            return;
-        } else {
-            this.currentDivIndex += 1
-            this.beatDiv = this.beatDivisors[this.currentDivIndex];
-            this.genBeatGrid();
+        if (e.code === 'KeyE') {
+            console.log(this.currentTime)
         }
-    }
+
+        if (e.code === 'BracketRight') {
+            this.exit()
+        }
+
+        if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            if (e.repeat) return;
+
+            if (this.currentDivIndex === 0) {
+                return;
+            } else {
+                this.currentDivIndex -= 1
+                this.beatDiv = this.beatDivisors[this.currentDivIndex]
+                this.genBeatGrid();
+            }
+        }
+
+
+        if (e.code === 'ArrowRight') {
+            e.preventDefault();
+            if (e.repeat) return;
+
+            if (this.currentDivIndex === 3) {
+                return;
+            } else {
+                this.currentDivIndex += 1
+                this.beatDiv = this.beatDivisors[this.currentDivIndex];
+                this.genBeatGrid();
+            }
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.code === 'KeyC') {
+            if (this.selectedNotes.size === 0) return;
+
+            const selectedArray = Array.from(this.selectedNotes);
+            const minTime = Math.min(...selectedArray.map(n => n.time));
+
+            this.clipboard = selectedArray.map(n => ({
+                track: n.track,
+                duration: n.duration,
+                offset: n.time - minTime
+            }));
+
+            console.log(`Copy: ${this.clipboard.length}`);
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.code === 'KeyV') {
+            if (this.clipboard.length === 0) return;
+
+            const pasteBaseTime = this.currentTime;
+            const newlyPasted = [];
+
+            this.clipboard.forEach(item => {
+                const newNote = {
+                    track: item.track,
+                    duration: item.duration,
+                    time: pasteBaseTime + item.offset
+                };
+                this.notes.push(newNote);
+                newlyPasted.push(newNote);
+            });
+
+            this.notes.sort((a, b) => a.time - b.time);
+
+            this.selectedNotes.clear();
+            newlyPasted.forEach(n => this.selectedNotes.add(n));
+
+            console.log(`Pasted: ${newlyPasted.length}`);
+        }
+
+        if (e.code === 'Delete') {
+            if (this.selectedNotes.size === 0) return;
+
+            this.notes = this.notes.filter(n => !this.selectedNotes.has(n));
+            this.selectedNotes.clear();
+        }
+
+        if (e.altKey) {
+            this.selectedNotes.clear();
+            console.log('selection cleared')
+        }
     }
 
     handleWheel(e) {
@@ -432,6 +507,22 @@ export class Editor {
             const diff = (this.target_Y - coords.clickY) / this.scrollSpeed;
             const rawNoteTime = diff + this.currentTime;
 
+            if (e.shiftKey) {
+                const clickedNote = this.notes.find(note => 
+                    note.track === track && Math.abs(note.time - rawNoteTime) <= 0.15
+                );
+
+                if (clickedNote) {
+                    if (this.selectedNotes.has(clickedNote)) {
+                        this.selectedNotes.delete(clickedNote);
+                    } else {
+                        this.selectedNotes.add(clickedNote);
+                    }
+                    console.log(`Selected notes: ${this.selectedNotes.size}`);
+                }
+                return;
+            }
+
             let trueNoteTime = rawNoteTime;
             let closestBeat = null;
             let minDiff = Infinity;
@@ -459,12 +550,6 @@ export class Editor {
                 track: track,
                 startTime: trueNoteTime
             };
-
-/*             this.notes.push({
-                time: trueNoteTime,
-                track: track,
-                duration: 0.0
-            }); */
 
             this.notes.sort((a, b) => a.time - b.time);
 
