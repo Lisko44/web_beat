@@ -98,7 +98,7 @@ export class Editor {
 
         this.notes.forEach(note => {
             const noteTimeDiff = note.time - currentSongTime;
-            const noteTimeDiffSlide = note.time - currentSongTime + note.duration;
+            const noteTimeDiffSlide = (note.time + note.duration) - currentSongTime;
 
             if (noteTimeDiff < 4.0 && noteTimeDiff > -0.5 && note.duration == 0.0) {
                 const noteY = this.target_Y - (noteTimeDiff * this.scrollSpeed);
@@ -275,7 +275,7 @@ export class Editor {
     handleKeyDown(e) {
     if (e.code === 'Space') {
         if (this.audio.paused) {
-            this.audio.currentTime = this.currentTime;
+            this.audio.seek(this.currentTime);
             this.audio.play();
         } else {
             this.audio.pause();
