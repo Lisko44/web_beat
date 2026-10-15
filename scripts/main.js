@@ -452,14 +452,23 @@ function update(deltaTime) {
   }
 
   if (songTime < 0) {
-      songTime += deltaTime;
-      
-    if (songTime >= 0 && audioManager.isPlaying === false) {
-          audioManager.play();
+    songTime += deltaTime;
+    
+    if (songTime >= 0 && !audioManager.isPlaying) {
+      audioManager.play();
     }
-    } else if (!audioManager.paused) {
-      songTime = audioManager.currentTime;
+  } else if (audioManager.isPlaying) {
+    songTime += deltaTime;
+
+    const audioTime = audioManager.currentTime;
+    const timeDiff = audioTime - songTime;
+
+    if (Math.abs(timeDiff) > 0.1) {
+      songTime = audioTime;
+    } else {
+      songTime += timeDiff * 0.1;
     }
+  }
 
   //time signature move
   const leadTime = target_Y / scrollSpeed;
