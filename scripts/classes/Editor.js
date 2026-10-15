@@ -66,13 +66,7 @@ export class Editor {
     enter() {
         this.isActive = true;
 
-        if (this.audio.readyState >= 1) {
-            this.genBeatGrid();
-        } else {
-            this.audio.addEventListener('loadedmetadata', () => {
-                this.genBeatGrid();
-            }, { once: true });
-        }
+        this.genBeatGrid();
 
         this.genBeatGrid();
         window.addEventListener('keydown', this.onKeyDown);

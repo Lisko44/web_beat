@@ -5,6 +5,7 @@ import { SlideNote } from './classes/slide_note.js';
 import { Editor } from './classes/Editor.js';
 import { SONGS } from './config.js'
 import { DEFAULTS } from './config.js'
+import { AudioManager } from './classes/audioManager.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -25,23 +26,23 @@ let currentBeatIndex = 0;
 let hp = 0;
 let score = 0;
 
-//paths for maps
-
-const cyberiaLyr3PATH = './assets/maps/CyberiaLyr3.json'
-
 let notePool
 let slidePool
 let beatLinePool
 
+const cyberiaLyr3PATH = '../assets/maps/CyberiaLyr3.json'
+
 //cards
 const cyberiaCard = document.getElementById('cyberia-card');
+
+const audioManager = new AudioManager();
 
 const audioElement = document.getElementById('game-audio') || new Audio();
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
 const gameField = document.getElementById('game-field');
 
-const editor = new Editor(audioElement);
+const editor = new Editor(audioManager);
 
 editor.onExit = () => {
     isEditing = false;
@@ -127,6 +128,7 @@ testButton.addEventListener('click', debug)
 
 const titleScreen = document.getElementById('title-screen');
 
+//note handle
 
 function slideRelease(track) {
     const slide = slidePool.pool.find(slide => slide.isActive && slide.x === track && slide.state === 'HOLD')
@@ -205,6 +207,8 @@ function notePress(track) {
       notePool.release(note);
     }
 }
+
+//visual
 
 function keyFlash(track) {
   const target = targetElements[track];
@@ -322,8 +326,8 @@ async function loadMap(path) {
 
     const mapData = await response.json();
 
-    audioElement.src = mapData.audioPath;
-    audioElement.currentTime = 0;
+    await audioManager.load(mapData.audioPath);
+    audioManager.currentTime = 0;
 
     console.log('map loaded');
     return mapData; 
@@ -365,14 +369,8 @@ async function initialization(sConfig) {
   songTime = 0.0;
   currentNoteIndex = 0;
 
-  if (audioElement.readyState < 4) {
-    await new Promise(resolve => {
-      audioElement.addEventListener('loadedmetadata', resolve, { once: true });
-    });
-  }
-
   genBeatGrid();
-  console.log(audioElement.duration)
+  console.log(audioManager.duration)
 }
 
 function hideAllExclude(excludeId) {
@@ -416,6 +414,11 @@ function setGameState(newState) {
       gameField.style.display = 'none';
       hideAllExclude('title-screen');
       break;
+
+    case GameState.DEATH:
+      gameField.style.display = 'block';
+      hideAllExclude('death-screen')
+      break;
   }
 }
 
@@ -451,11 +454,11 @@ function update(deltaTime) {
   if (songTime < 0) {
       songTime += deltaTime;
       
-      if (songTime >= 0 && audioElement.paused) {
-          audioElement.play().catch(error => console.warn(error));
-      }
-    } else if (!audioElement.paused) {
-      songTime = audioElement.currentTime;
+    if (songTime >= 0 && audioManager.isPlaying === false) {
+          audioManager.play();
+    }
+    } else if (!audioManager.paused) {
+      songTime = audioManager.currentTime;
     }
 
   //time signature move
@@ -656,8 +659,9 @@ async function startEditorMode() {
         beatLinePool.release(beat)
       })
 
-      audioElement.src = mapData.audioPath;
-      audioElement.currentTime = 0;
+      await audioManager.load(mapData.audioPath);
+      audioManager.currentTime = 0;
+      
       editor.notes = mapData.notes;
       editor.bpm = mapData.bpm;
       editor.currentMap = mapData
@@ -679,7 +683,7 @@ function pause() {
 function death() {
     console.log('death')
     setGameState(GameState.DEATH)
-    audioElement.pause()
+    audioManager.pause()
     isPlaying = false;
 }
 
