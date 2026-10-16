@@ -22,6 +22,7 @@ let timingGrid = [];
 let songOffset = 0;
 let currentBeatIndex = 0;
 
+const maxHp = 100;
 let hp = 0;
 let score = 0;
 let combo = 0;
@@ -141,6 +142,14 @@ testButton.addEventListener('click', debug)
 const titleScreen = document.getElementById('title-screen');
 
 
+
+const hpFill = document.getElementById('hp-fill');
+
+function updateHpBar() {
+  const percent = Math.max(0, Math.min(100, (hp / maxHp) * 100));
+  hpFill.style.width = `${percent}%`;
+}
+
 function updateScoreAndCombo() {
   scoreElement.textContent = score;
   comboElement.textContent = 'x' + combo;
@@ -164,11 +173,13 @@ function slideRelease(track) {
       hp += currentMap.restore
       combo += 1
       updateScoreAndCombo()
+      updateHpBar()
       slide.state = 'COMPLETED'
     } else {
       hp -= currentMap.damage
       combo = 0
       updateScoreAndCombo()
+      updateHpBar()
       slide.state = 'MISS'
       slidePool.release(slide);
     }
@@ -223,11 +234,13 @@ function notePress(track) {
       hp += currentMap.restore;
       combo += 1
       updateScoreAndCombo()
+      updateHpBar()
       notePool.release(note);
     } else {
       hp -= currentMap.damage;
       combo = 0
       updateScoreAndCombo()
+      updateHpBar()
       notePool.release(note);
     }
 }
@@ -597,6 +610,7 @@ function update(deltaTime) {
         ++score;
 
         updateScoreAndCombo()
+        updateHpBar()
 
         if (slide.tailY >= target_Y) {
           slide.state = 'COMPLETED';
@@ -608,17 +622,25 @@ function update(deltaTime) {
         combo = 0;
         console.log('Мимо');
         slidePool.release(slide);
+
         slide.headY = -1000
         slide.tailY = -1000
+
         updateScoreAndCombo()
+        updateHpBar()
+
         break;
 
       case 'COMPLETED' :
         combo += 1;
         slidePool.release(slide);
+
         slide.headY = -1000
         slide.tailY = -1000
+
         updateScoreAndCombo()
+        updateHpBar()
+
         break;
     }    
   });
@@ -631,8 +653,12 @@ function update(deltaTime) {
     if (note.y > 600) {
       hp -= currentMap.damage 
       combo = 0;
+
       note.y = -1000
+
       updateScoreAndCombo()
+      updateHpBar()
+      
       notePool.release(note);      
     }
   });

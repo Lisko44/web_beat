@@ -229,15 +229,6 @@ body {
   line-height: 1.2;
 }
 
-#hud-overlay-score {
-  color: #00ffcc;
-}
-
-#hud-overlay-combo {
-  margin-top: 45px;
-  color: #00ffcc;
-}
-
 .hud-overlay {
   position: absolute;
   top: 0;
@@ -248,11 +239,63 @@ body {
   z-index: 10;
 
   display: flex;
-  flex-direction: column;   
-  align-items: flex-end;    
-  padding: 30px;         
+  justify-content: space-between;
+  padding: 15px;
   box-sizing: border-box;
+}
 
-  font-size: 3rem;
+.hp-bar-track {
+  width: 300px;
+  height: 45px;
+  position: absolute;
+  bottom: 50px;
+  left: 90px;  
+  width: 220px;
+  height: 50px;
+  scale: 1.5;
+}
+
+.hp-bar-shape {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: url(#hp-svg);
+}
+
+.hp-bg {
+  position: absolute;
+  inset: 0;
+  background: #222;
+}
+
+#hp-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #00ffcc;
+  transition: width 0.15s ease-out;
+}
+
+.hud-stats {
+  position: absolute;
+  top: 30px;  
+  right: 30px; 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-family: 'Occult', sans-serif;
+}
+
+#score, #combo {
+  color: #00ffcc;;
+  margin: 0;
+  line-height: 1.1;
+  font-size: 3rem;
+}
+
+#combo {
+  margin-top: 8px;
+  font-size: 1.5rem;
 }
