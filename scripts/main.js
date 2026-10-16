@@ -143,7 +143,7 @@ const titleScreen = document.getElementById('title-screen');
 
 function updateScoreAndCombo() {
   scoreElement.textContent = score;
-  comboElement.textContent = combo;
+  comboElement.textContent = 'x' + combo;
 }
 
 //note handle

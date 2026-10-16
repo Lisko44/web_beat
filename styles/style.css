@@ -229,10 +229,30 @@ body {
   line-height: 1.2;
 }
 
-#score {
-  color: #e9e9e9;
+#hud-overlay-score {
+  color: #00ffcc;
 }
 
-#combo {
-  color: #e9e9e9
+#hud-overlay-combo {
+  margin-top: 45px;
+  color: #00ffcc;
+}
+
+.hud-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;   
+  align-items: flex-end;    
+  padding: 30px;         
+  box-sizing: border-box;
+
+  font-size: 3rem;
+  font-family: 'Occult', sans-serif;
 }
