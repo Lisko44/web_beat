@@ -3,13 +3,12 @@ import { Pool } from './classes/pool.js';
 import { BeatLine } from './classes/BeatLine.js';
 import { SlideNote } from './classes/slide_note.js';
 import { Editor } from './classes/Editor.js';
-import { SONGS } from './config.js'
-import { DEFAULTS } from './config.js'
+import { SONGS } from './config.js';
+import { DEFAULTS } from './config.js';
 import { AudioManager } from './classes/audioManager.js';
 
 let lastTime = 0;
 let isPlaying = false;
-let isInted = false;
 let currentMap = null;
 let currentBPM = 0;
 let songTime = 0.0;
@@ -25,6 +24,7 @@ let currentBeatIndex = 0;
 
 let hp = 0;
 let score = 0;
+let combo = 0;
 
 let notePool
 let slidePool
@@ -38,8 +38,14 @@ const cyberiaCard = document.getElementById('cyberia-card');
 const audioManager = new AudioManager();
 
 const audioElement = document.getElementById('game-audio') || new Audio();
+
+const scoreElement = document.getElementById('score');
+const comboElement = document.getElementById('combo');
+
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
+const scoreLayer = document.getElementById('score-layer');
+
 const gameField = document.getElementById('game-field');
 
 const editor = new Editor(audioManager);
@@ -134,6 +140,12 @@ testButton.addEventListener('click', debug)
 
 const titleScreen = document.getElementById('title-screen');
 
+
+function updateScoreAndCombo() {
+  scoreElement.textContent = score;
+  comboElement.textContent = combo;
+}
+
 //note handle
 
 function slideRelease(track) {
@@ -150,9 +162,13 @@ function slideRelease(track) {
     if (slide.state === 'HOLD' && judgment) {
       score += judgment.score
       hp += currentMap.restore
+      combo += 1
+      updateScoreAndCombo()
       slide.state = 'COMPLETED'
     } else {
       hp -= currentMap.damage
+      combo = 0
+      updateScoreAndCombo()
       slide.state = 'MISS'
       slidePool.release(slide);
     }
@@ -203,13 +219,15 @@ function notePress(track) {
     const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
 
     if (judgment) {
-      console.log(`Попадание: ${judgment.name}, Очки: +${judgment.score}`);
       score += judgment.score;
       hp += currentMap.restore;
+      combo += 1
+      updateScoreAndCombo()
       notePool.release(note);
     } else {
-      console.log('Мимо');
       hp -= currentMap.damage;
+      combo = 0
+      updateScoreAndCombo()
       notePool.release(note);
     }
 }
@@ -576,7 +594,9 @@ function update(deltaTime) {
         const endTime = slide.targetTime + slide.duration;
         slide.tailY = target_Y - ((endTime - songTime) * scrollSpeed);
 
-        score += currentMap.slide_reward * deltaTime;
+        ++score;
+
+        updateScoreAndCombo()
 
         if (slide.tailY >= target_Y) {
           slide.state = 'COMPLETED';
@@ -585,16 +605,20 @@ function update(deltaTime) {
 
       case 'MISS' :
         hp -= currentMap.damage
+        combo = 0;
         console.log('Мимо');
         slidePool.release(slide);
         slide.headY = -1000
         slide.tailY = -1000
+        updateScoreAndCombo()
         break;
 
       case 'COMPLETED' :
+        combo += 1;
         slidePool.release(slide);
         slide.headY = -1000
         slide.tailY = -1000
+        updateScoreAndCombo()
         break;
     }    
   });
@@ -604,9 +628,11 @@ function update(deltaTime) {
     if (note.isActive === true) {
       note.y = target_Y - ((note.targetTime - songTime) * scrollSpeed);
     }
-    if (note.y > 650) {
+    if (note.y > 600) {
       hp -= currentMap.damage 
+      combo = 0;
       note.y = -1000
+      updateScoreAndCombo()
       notePool.release(note);      
     }
   });

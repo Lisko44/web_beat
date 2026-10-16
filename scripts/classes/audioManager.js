@@ -28,7 +28,18 @@ export class AudioManager {
       console.error('error loading sfx:', e);
     }
   }
-   
+  
+  async loadFromFile(file) {
+    if (this.isPlaying) {
+      this._stopSource();
+    }
+    
+    const arrayBuffer = await file.arrayBuffer();
+    this.buffer = await this.ctx.decodeAudioData(arrayBuffer);
+    this.pauseOffset = 0;
+    this.isPlaying = false;
+  }
+
   get duration() {
     return this.buffer ? this.buffer.duration : 0;
   }

@@ -55,8 +55,17 @@
   </div>
 
   <div class="game-canvas">  
+    <div class="hud-overlay-score">
+        <div id="score">0</div>
+    </div>
+
+    <div class="hud-overlay-combo">
+      <div id="combo">0</div>
+    </div>
+            
     <svg id="game-field" width="500" height="600" viewBox="0 0 500 650" preserveAspectRatio="xMidYMin meet" style="background: #111;">
       <g id="grid-layer"></g>
+      <g id="score-layer"></g>
       <g id="target-layer">
         <circle id="track-1-circle" class="target-circle" r="24" cy="500" cx="100"></circle>
         <circle id="track-2-circle" class="target-circle" r="24" cy="500" cx="200"></circle>
