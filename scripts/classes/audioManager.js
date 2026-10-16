@@ -6,6 +6,8 @@ export class AudioManager {
     this.startTime = 0;
     this.pauseOffset = 0;
     this.isPlaying = false;
+
+    this.sfxBuffers = new Map();
   }
 
   async load(url) {
@@ -16,6 +18,17 @@ export class AudioManager {
     this.isPlaying = false;
   }
 
+  async loadSFX(name, url) {
+    try {
+      const response = await fetch(url);
+      const arrayBuffer = await response.arrayBuffer();
+      const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
+      this.sfxBuffers.set(name, audioBuffer);      
+    } catch(e) {
+      console.error('error loading sfx:', e);
+    }
+  }
+   
   get duration() {
     return this.buffer ? this.buffer.duration : 0;
   }
@@ -33,6 +46,25 @@ export class AudioManager {
 
   set currentTime(time) {
     this.seek(time);
+  }
+
+  playSFX(name, volume) {
+    const buffer = this.sfxBuffers.get(name);
+
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+
+    const sourse = this.ctx.createBufferSource();
+    source.buffer = buffer;
+
+    const gainNode = this.ctx.createGain();
+    gainNode.gain.value = volume;
+
+    source.connect(gainNode);
+    gainNode.connect(this.ctx.destination);
+
+    source.start(0);
   }
 
   seek(time) {

@@ -99,6 +99,12 @@ const GAMEPLAY_KEYS = {
   [track_4]: trackPositions.KeyK
 };
 
+await Promise.all([
+  audioManager.loadSFX('lvl_change_backward', '../assets/sounds/lvl_change_backward.wav'),
+  audioManager.loadSFX('lvl_change_forward', '../assets/sounds/lvl_change_forward.wav'),
+  audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav')
+]);
+
 //UI
 if (cyberiaCard) {
   cyberiaCard.addEventListener('click', () => {
