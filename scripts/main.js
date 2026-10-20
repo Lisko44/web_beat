@@ -126,6 +126,7 @@ updateCarousel()
 if (cyberiaCard) {
   cyberiaCard.addEventListener('click', () => {
     if (currentGameState !== GameState.SONG_SELECT) return;
+    if (!cyberiaCard.classList.contains('active')) return;
 
     const selectedTrack = cyberiaCard.dataset.track;
     const songConfig = SONGS[selectedTrack]
