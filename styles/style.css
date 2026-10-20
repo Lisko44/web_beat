@@ -18,6 +18,21 @@ body {
   background-color: #111111;
 }
 
+/* SONG SELECT SCREEN */
+#song-select-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  transition: opacity 0.4s ease;
+}
+
+/* TITLE SCREEN */
+
 #title-screen {
   font-family: 'Occult';
   color: #f3f3f3;
@@ -77,6 +92,12 @@ body {
     transition: opacity 0.3s ease;
 }
 
+/* SUPPORT CLASSES */
+
+.hidden {
+  display: none !important;
+}
+
 .screen.hidden {
     opacity: 0;
     pointer-events: none;
@@ -86,6 +107,8 @@ body {
 .screen.active {
   display: flex;
 }
+
+/* GAME FIELD */
 
 #start-screen {
   display: flex;
@@ -108,18 +131,13 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%);
 }
 
+/* GAME CIRCLES */
+
 .target-circle.pressed {
   fill: #f0f0f0;
   stroke: #fafafa;
 
   transition: none; 
-}
-
-#song-select-screen {
-  display: flex;
-  justify-content: center;
-
-  transition: opacity 0.4s ease;
 }
 
 .target-circle {
@@ -130,30 +148,46 @@ body {
   transition: fill 0.35s ease-out, stroke 0.35s ease-out; 
 }
 
-@keyframes flashEffect {
-  0% {
-    background-color: #111111;
-  }
-  80% {
-    background-color: #353535;
-  }
-  100% {
-    background-color: #111111;
-  }
+/* CAROUSEL */
+
+.carousel-viewport {
+  position: relative;
+
+  width: 380px;
+  height: 580px;
+
+  display: flex;
+  align-items: center;
+  overflow: visible;
 }
 
+#carousel {
+  display: flex;
+  gap: 100px;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* POLAROID CARDS */
+
 .polaroid-card {
+  --card-bg: #d8d8d8;
+  --card-placeholder: #b0b0b0;
+  --card-main-font: #111111;
+  --card-minor-font: #666666;
+  --card-artist-font: #1a1a1a;
+
   width: 380px;
   min-width: 380px;
   max-width: 380px;
 
   padding: 16px 14px 26px 14px;
   box-sizing: border-box;
-  background-color: #d8d8d8;
+  background-color: var(--card-bg);
   display: flex;
   flex-direction: column;
 
-  transform: translateZ(0) scale(1);
+  opacity: 0.35;
+  transform: translateZ(0) scale(0.85);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 
@@ -169,11 +203,16 @@ body {
   cursor: pointer;
 }
 
+.polaroid-card.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .polaroid-art-placeholder {
   width: 100%;
 
   aspect-ratio: 4 / 4.7;
-  background-color: #b0b0b0;
+  background-color: var(--card-placeholder);
 
   transform: scale(0.9);
   
@@ -182,7 +221,6 @@ body {
 
 .polaroid-card:hover {
   transform: translateZ(0) rotate(-1.5deg) scale(1.04);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
 
 .polaroid-info {
@@ -195,7 +233,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  color: #111111;
+  color: var(--card-main-font);
   font-family: 'Occult', sans-serif;
 }
 
@@ -220,13 +258,89 @@ body {
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 2px;
-  color: #1a1a1a;
+  color: var(--card-artist-font);
 }
 
 .track-stat {
   font-size: 0.95rem;
-  color: #666666;
+  color: var(--card-minor-font);
   line-height: 1.2;
+}
+
+/* CARDS COLORS */
+
+#cyberia-card {
+  --card-bg: #b479e9;
+  --card-placeholder: #8d5cb7;
+  --card-main-font: #111111;
+  --card-minor-font: #5f3f7b;
+  --card-artist-font: #1a1a1a;
+}
+
+/* UI */
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  width: 32px;                 
+  height: 64px;                    
+  background-color: #dddddd;     
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  
+  scale: 1.2;
+
+  clip-path: polygon(52.3% 100%, 100% 50.9%, 64.4% 0%, 2% 8.5%, 58.5% 50.9%, 0% 85.7%);
+  
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              filter 0.2s ease, 
+              background-color 0.2s ease;
+}
+
+#next-song-btn {
+  right: calc(50% - 210px - 40px);
+  transform: translateY(-50%);
+}
+
+#previous-song-btn {
+  left: calc(50% - 210px - 40px);
+  transform: translateY(-50%) scaleX(-1);
+}
+
+#next-song-btn:hover {
+  transform: translateY(-50%) scale(1.15);
+  background-color: #ffffff;
+}
+
+#previous-song-btn:hover {
+  transform: translateY(-50%) scaleX(-1) scale(1.15);
+  background-color: #ffffff;
+}
+
+.nav-arrow:active {
+  filter: brightness(0.8);
+}
+
+/* HUD */
+
+#key-hints {
+  font-family: 'Occult', sans-serif;
+
+  dominant-baseline: central;
+  text-anchor: middle;
+
+  fill: #f0f0f0;
+  
+  font-size: 1.5rem;
+
+  transition: opacity 1s ease-out;
+}
+
+#key-hints.fade-out .key-hint {
+  opacity: 0;
+
+  transition: opacity 1s ease-out;
 }
 
 .hud-overlay {
@@ -249,10 +363,12 @@ body {
   height: 45px;
   position: absolute;
   bottom: 50px;
-  left: 90px;  
+  left: 110px;  
   width: 220px;
   height: 50px;
   scale: 1.5;
+
+  filter: drop-shadow(-8px 8px 0px #004b3d);
 }
 
 .hp-bar-shape {
@@ -299,3 +415,18 @@ body {
   margin-top: 8px;
   font-size: 1.5rem;
 }
+
+/* ANIMATIONS */
+
+@keyframes flashEffect {
+  0% {
+    background-color: #111111;
+  }
+  80% {
+    background-color: #353535;
+  }
+  100% {
+    background-color: #111111;
+  }
+}
+

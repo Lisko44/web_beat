@@ -46,6 +46,16 @@ const comboElement = document.getElementById('combo');
 const gridLayer = document.getElementById('grid-layer');
 const notesLayer = document.getElementById('notes-layer');
 const scoreLayer = document.getElementById('score-layer');
+const hintsGroup = document.getElementById('key-hints')
+
+const carousel = document.getElementById('carousel');
+const cards = document.querySelectorAll('.polaroid-card');
+const prevBtn = document.getElementById('previous-song-btn');
+const nextBtn = document.getElementById('next-song-btn');
+
+let currentCardIndex = 0;
+let cardWidth = 380;
+let cardGap = 100;
 
 const gameField = document.getElementById('game-field');
 
@@ -68,8 +78,6 @@ const GameState = {
 };
 
 let currentGameState = GameState.TITLE
-
-setGameState(GameState.TITLE);
 
 const HIT_WINDOWS = [
   { name: 'Perfect', threshold: 15, score: 300 },
@@ -112,6 +120,8 @@ await Promise.all([
   audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav')
 ]);
 
+updateCarousel()
+
 //UI
 if (cyberiaCard) {
   cyberiaCard.addEventListener('click', () => {
@@ -140,10 +150,11 @@ const testButton = document.getElementById('test-btn');
 testButton.addEventListener('click', debug)
 
 const titleScreen = document.getElementById('title-screen');
-
-
+const hudOverlay = document.querySelector('.hud-overlay');
 
 const hpFill = document.getElementById('hp-fill');
+
+setGameState(GameState.TITLE);
 
 function updateHpBar() {
   const percent = Math.max(0, Math.min(100, (hp / maxHp) * 100));
@@ -172,14 +183,18 @@ function slideRelease(track) {
       score += judgment.score
       hp += currentMap.restore
       combo += 1
+
       updateScoreAndCombo()
       updateHpBar()
+
       slide.state = 'COMPLETED'
     } else {
       hp -= currentMap.damage
       combo = 0
+
       updateScoreAndCombo()
       updateHpBar()
+
       slide.state = 'MISS'
       slidePool.release(slide);
     }
@@ -233,17 +248,44 @@ function notePress(track) {
       score += judgment.score;
       hp += currentMap.restore;
       combo += 1
+
       updateScoreAndCombo()
       updateHpBar()
+
       notePool.release(note);
     } else {
       hp -= currentMap.damage;
       combo = 0
+
       updateScoreAndCombo()
       updateHpBar()
+
       notePool.release(note);
     }
 }
+
+//buttons
+
+nextBtn.addEventListener('click', () => {
+  if (currentCardIndex < cards.length - 1) {
+    currentCardIndex++;
+    updateCarousel();
+  }
+});
+
+cards.forEach((card, index) => {
+  card.addEventListener('click', () => {
+    currentCardIndex = index;
+    updateCarousel();
+  });
+});
+
+prevBtn.addEventListener('click', () => {
+  if (currentCardIndex > 0) {
+    currentCardIndex--;
+    updateCarousel();
+  }
+});
 
 //visual
 
@@ -424,6 +466,15 @@ function hideAllExclude(excludeId) {
   });
 }
 
+function updateCarousel() {
+  const shift = currentCardIndex * (cardWidth + cardGap);
+  carousel.style.transform = `translateX(-${shift}px)`;
+
+  cards.forEach((card, index) => {
+    card.classList.toggle('active', index === currentCardIndex);
+  });
+}
+
 function setGameState(newState) {
   currentGameState = newState;
 
@@ -435,6 +486,7 @@ function setGameState(newState) {
 
     case GameState.PLAYING:
       gameField.style.display = 'block';
+      hudOverlay.classList.remove('hidden');
       hideAllExclude(null);
       break;
 
@@ -449,6 +501,7 @@ function setGameState(newState) {
 
     case GameState.TITLE:
       gameField.style.display = 'none';
+      hudOverlay.classList.add('hidden');
       hideAllExclude('title-screen');
       break;
 
@@ -473,6 +526,8 @@ function update(deltaTime) {
     case GameState.PLAYING :
       hideAllExclude(null);
       break;
+    case GameState.TITLE :
+       
     }
 
 
@@ -701,6 +756,8 @@ async function startGame(songConfig) {
     lastTime = 0;
     await initialization(sConfig)
     
+    hintsGroup.classList.remove('fade-out');
+
     const leadTime = target_Y / scrollSpeed;
 
     setGameState(GameState.PLAYING)
@@ -708,6 +765,10 @@ async function startGame(songConfig) {
     songTime = -leadTime;
 
     requestAnimationFrame(gameLoop);
+
+    setTimeout(() => {
+    hintsGroup.classList.add('fade-out');
+    }, 3000);
 }
 
 async function startEditorMode() {

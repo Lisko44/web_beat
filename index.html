@@ -19,24 +19,60 @@
     <button id="test-btn" class="btn">Debug</button>
   </div>
   
-  
+
+
   <div id="song-select-screen" class="screen">
 
-    <div id="cyberia-card" class="polaroid-card" data-track="cyberialyr3">
-        <div class="polaroid-art-placeholder"></div>
-        <div class="polaroid-info">
-          <div class="polaroid-header">
-            <span class="track-title">CyberiaLyr3 :</span>
-            <span class="track-stars">★★★★</span>
-          </div>
-          <div class="track-artist">by Sewerslvt</div>
-          <div class="track-stat">bpm: 100</div>
-          <div class="track-stat">length: 5:21</div>
-        </div>
-      </div>
+    <div class="carousel-viewport">
 
-    <!-- <button id="next-song-btn" class="nav-arrow"></button> -->
-    <!-- <button id="previous-song-btn" class="nav-arrow"></button> -->
+      <button id="next-song-btn" class="nav-arrow"></button>
+      <button id="previous-song-btn" class="nav-arrow"></button>
+
+      <div id="carousel" class="carousel-track">
+
+        <div id="cyberia-card" class="polaroid-card" data-track="cyberialyr3">
+            <div class="polaroid-art-placeholder"></div>
+            <div class="polaroid-info">
+              <div class="polaroid-header">
+                <span class="track-title">CyberiaLyr3 :</span>
+                <span class="track-stars">★★★★</span>
+              </div>
+              <div class="track-artist">by Sewerslvt</div>
+              <div class="track-stat">bpm: 100</div>
+              <div class="track-stat">length: 5:21</div>
+          </div>
+        </div>
+
+        <div id="track2-card" class="polaroid-card" data-track="track2">
+            <div class="polaroid-art-placeholder"></div>
+            <div class="polaroid-info">
+              <div class="polaroid-header">
+                <span class="track-title">track 2 :</span>
+                <span class="track-stars">★★</span>
+              </div>
+              <div class="track-artist">by Artist</div>
+              <div class="track-stat">bpm: 100</div>
+              <div class="track-stat">length: 5:21</div>
+          </div>
+        </div>
+
+        <div id="track3-card" class="polaroid-card" data-track="track3">
+            <div class="polaroid-art-placeholder"></div>
+            <div class="polaroid-info">
+              <div class="polaroid-header">
+                <span class="track-title">track 3 :</span>
+                <span class="track-stars">★★★</span>
+              </div>
+              <div class="track-artist">by Artist</div>
+              <div class="track-stat">bpm: 100</div>
+              <div class="track-stat">length: 5:21</div>
+          </div>
+        </div>
+
+      </div>
+      
+    </div>
+
   </div>
 
   <div id="pause-screen" class="screen">
@@ -88,6 +124,12 @@
         <circle id="track-3-circle" class="target-circle" r="24" cy="500" cx="300"></circle>
         <circle id="track-4-circle" class="target-circle" r="24" cy="500" cx="400"></circle>
       </g>
+      <g id="key-hints">
+          <text x="100" y="500" class="key-hint">D</text>
+          <text x="200" y="500" class="key-hint">F</text>
+          <text x="300" y="500" class="key-hint">J</text>
+          <text x="400" y="500" class="key-hint">K</text>
+        </g>
       <g id="notes-layer"></g>
     </svg> 
   </div>
