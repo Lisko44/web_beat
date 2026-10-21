@@ -458,24 +458,24 @@ async function initialization(sConfig) {
   console.log(sConfig)
   currentMap = await loadMap(sConfig.mapPath);
 
-  themeColor1 = currentMap.themeColor1
-  themeColor2 = currentMap.themeColor2
+  themeColor1 = currentMap.themeColor1;
+  themeColor2 = currentMap.themeColor2;
 
   hpFill.style.background = themeColor1;
   hpTrack.style.setProperty('--card-minor-font', themeColor2);
-  scoreVisual.style.color = themeColor1
-  comboVisual.style.color = themeColor1
+  scoreVisual.style.color = themeColor1;
+  comboVisual.style.color = themeColor1;
 
-  notePool = new Pool(50, Note)
-  beatLinePool = new Pool(20, BeatLine)
-  slidePool = new Pool(30, SlideNote)
+  notePool = new Pool(50, Note);
+  beatLinePool = new Pool(20, BeatLine);
+  slidePool = new Pool(30, SlideNote);
   
-  currentBPM = currentMap.bpm
+  currentBPM = currentMap.bpm;
   songTime = 0.0;
   currentNoteIndex = 0;
 
   genBeatGrid();
-  console.log(audioManager.duration)
+  console.log(audioManager.duration);
 }
 
 function hideAllExclude(excludeId) {
@@ -826,6 +826,8 @@ async function startEditorMode() {
       editor.notes = mapData.notes;
       editor.bpm = mapData.bpm;
       editor.currentMap = mapData
+
+      hudOverlay.classList.add('hidden');
 
       editor.enter();
       

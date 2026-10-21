@@ -476,6 +476,17 @@ export class Editor {
                     duration = 0.0;
                 }
 
+                const isDuplicate = this.notes.some(note => {
+                    const isSameTrack = note.track === this.activeHold.track;
+                    const isSameTime = Math.abs(note.time - this.activeHold.startTime) < 0.01;
+
+                    return isSameTrack && isSameTime;
+                });
+
+                if (isDuplicate) {
+                    return;
+                }
+
                 this.notes.push({
                     time: this.activeHold.startTime,
                     track: this.activeHold.track,
