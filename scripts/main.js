@@ -117,7 +117,8 @@ const GAMEPLAY_KEYS = {
 await Promise.all([
   audioManager.loadSFX('lvl_change_backward', '../assets/sounds/lvl_change_backward.wav'),
   audioManager.loadSFX('lvl_change_forward', '../assets/sounds/lvl_change_forward.wav'),
-  audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav')
+  audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav'),
+  audioManager.loadSFX('title_screen', '../assets/sounds/title_screen.wav')
 ]);
 
 updateCarousel()
@@ -271,13 +272,19 @@ nextBtn.addEventListener('click', () => {
   if (currentCardIndex < cards.length - 1) {
     currentCardIndex++;
     updateCarousel();
+
+    audioManager.playSFX('lvl_change_forward', 0.5)
   }
 });
 
 cards.forEach((card, index) => {
   card.addEventListener('click', () => {
+    if (card.classList.contains('active')) return;
+
     currentCardIndex = index;
     updateCarousel();
+
+    audioManager.playSFX('lvl_change_forward', 0.5)
   });
 });
 
@@ -285,6 +292,8 @@ prevBtn.addEventListener('click', () => {
   if (currentCardIndex > 0) {
     currentCardIndex--;
     updateCarousel();
+
+    audioManager.playSFX('lvl_change_backward', 0.5)
   }
 });
 
@@ -350,6 +359,8 @@ titleScreen.addEventListener('click', () => {
   if (titleContent) {
     titleContent.classList.add('fade-out-zoom');
     titleScreen.classList.add('flash');
+
+    audioManager.playSFX('title_screen', 0.7)
   }
 
   setTimeout(() => {
@@ -755,6 +766,9 @@ async function startGame(songConfig) {
     const sConfig = songConfig
     isPlaying = true;
     lastTime = 0;
+
+    audioManager.playSFX('start_lvl' , 0.3)
+
     await initialization(sConfig)
     
     hintsGroup.classList.remove('fade-out');

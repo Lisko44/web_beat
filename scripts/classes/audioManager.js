@@ -66,7 +66,7 @@ export class AudioManager {
       this.ctx.resume();
     }
 
-    const sourse = this.ctx.createBufferSource();
+    const source = this.ctx.createBufferSource();
     source.buffer = buffer;
 
     const gainNode = this.ctx.createGain();
