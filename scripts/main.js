@@ -27,6 +27,9 @@ let hp = 0;
 let score = 0;
 let combo = 0;
 
+let themeColor1
+let themeColor2
+
 let notePool
 let slidePool
 let beatLinePool
@@ -155,6 +158,9 @@ const titleScreen = document.getElementById('title-screen');
 const hudOverlay = document.querySelector('.hud-overlay');
 
 const hpFill = document.getElementById('hp-fill');
+const hpTrack = document.querySelector('.hp-bar-track');
+const scoreVisual = document.getElementById('score');
+const comboVisual = document.getElementById('combo');
 
 setGameState(GameState.TITLE);
 
@@ -452,6 +458,14 @@ async function initialization(sConfig) {
   console.log(sConfig)
   currentMap = await loadMap(sConfig.mapPath);
 
+  themeColor1 = currentMap.themeColor1
+  themeColor2 = currentMap.themeColor2
+
+  hpFill.style.background = themeColor1;
+  hpTrack.style.setProperty('--card-minor-font', themeColor2);
+  scoreVisual.style.color = themeColor1
+  comboVisual.style.color = themeColor1
+
   notePool = new Pool(50, Note)
   beatLinePool = new Pool(20, BeatLine)
   slidePool = new Pool(30, SlideNote)
@@ -739,6 +753,8 @@ function render() {
 
   notePool.pool.forEach(note => {
     if (note.isActive === true) {
+      note.svgElement.setAttribute('fill', themeColor1)
+
       note.svgElement.setAttribute('cx', note.x);
       note.svgElement.setAttribute('cy', note.y); 
     }
@@ -755,6 +771,8 @@ function render() {
 
   slidePool.pool.forEach(slide => {
     if (slide.isActive) {
+      slide.svgElement.setAttribute('fill', themeColor1)
+
       slide.svgElement.setAttribute('x', slide.x - 24)
       slide.svgElement.setAttribute('y', slide.tailY - 24)
       slide.svgElement.setAttribute('height', Math.max(0, slide.headY - slide.tailY) + 48);

@@ -7,9 +7,8 @@
   "restore": 2,
   "slide_reward": 1,
   "audioPath": "./assets/music/Sewerslvt-CyberiaLyr3.mp3",
-  "themeColor1": "#5865F2",
-  "themeColor2": "#5865F2",
-  "cardBg": "#5865F2",
+  "themeColor1": "#b479e9",
+  "themeColor2": "#5f3f7b",
   "notes": [
     {
       "time": 0,
