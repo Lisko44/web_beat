@@ -76,7 +76,9 @@
   </div>
 
   <div id="pause-screen" class="screen">
-    
+    <Button class="pause-btn btn-continue"><span>Continue</span></Button>
+    <Button class="pause-btn btn-restart"><span>Restart</span></Button>
+    <Button class="pause-btn btn-exit"><span>Exit</span></Button>
   </div>
 
   <div id="results-screen" class="screen">
@@ -101,6 +103,12 @@
 
     <div class="hud-overlay">
       
+      <div id="hints">
+        <div> Scroll speed: ▲ / ▼ </div>
+      </div>
+
+      <div id="scroll-speed"> 400 </div>
+
       <div class="hp-bar-track">
         <div class="hp-bar-shape">
           <div class="hp-bg"></div>
@@ -129,13 +137,13 @@
           <text x="200" y="500" class="key-hint">F</text>
           <text x="300" y="500" class="key-hint">J</text>
           <text x="400" y="500" class="key-hint">K</text>
-        </g>
+      </g>
       <g id="notes-layer"></g>
     </svg> 
   </div>
 
   <div id="death-screen" class="screen">
-    
+
   </div>
 
   <script type="module" src="./scripts/main.js"></script>

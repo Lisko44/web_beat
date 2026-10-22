@@ -4,6 +4,12 @@
   padding: 0;
 }
 
+:root {
+  --theme-pause: #5b6cf7;
+  --theme-pause-dark: #303eb4;
+  --theme-pause-hover: #7885e9;
+}
+
 @font-face {
   font-family: 'Occult';
   src: url('../assets/fonts/VALVEOCCULT-SEMIBOLD.TTF') format('truetype');
@@ -108,6 +114,12 @@ body {
   display: flex;
 }
 
+.is-paused#game-field,
+.is-paused.hud-overlay {
+  opacity: 0.25 !important;            
+  pointer-events: none; 
+}
+
 /* GAME FIELD */
 
 #start-screen {
@@ -129,6 +141,8 @@ body {
 
   mask-image: linear-gradient(to bottom, transparent 0%, black 5%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%);
+
+  transition: opacity 0.2s ease;
 }
 
 /* GAME CIRCLES */
@@ -279,6 +293,105 @@ body {
 
 /* UI */
 
+#pause-screen {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 38px;
+
+  font-family: 'Occult', sans-serif;
+  color: #f0f0f0;
+  z-index: 100;
+  user-select: none;
+
+  scale: 1.3;
+}
+
+.pause-btn span {
+  position: relative;
+  z-index: 2;
+  font-family: 'Occult', sans-serif;
+  font-size: 3rem;
+  color: #ffffff;
+  pointer-events: none;
+  transform: translateY(-20px);
+}
+
+.btn-continue span {
+  transform: translateY(-17px); 
+  font-size: 3.8rem;
+}
+
+.pause-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.15s ease;
+}
+
+.pause-btn::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+  transition: filter 0.15s ease;
+}
+
+.btn-continue {
+  padding: 1px 80px;
+}
+
+.btn-continue::before {
+  width: 328px;
+  height: 55px;
+  background: var(--theme-pause);
+  clip-path: polygon(0% 0%, 9.5% 100%, 96.3% 85.7%, 100% 32.1%);
+}
+
+.btn-restart::before {
+  width: 200px;
+  height: 50px;
+  background: var(--theme-pause-dark);
+  clip-path: polygon(100% 99.7%, 90.5% 0%, 3.7% 14.2%, 0% 67.7%);
+}
+
+.btn-exit::before {
+  width: 130px;
+  height: 50px;
+  background: var(--theme-pause-dark);
+  clip-path: polygon(0% 100%, 9.5% 0%, 96.3% 14.3%, 100% 67.9%);
+}
+
+.pause-btn:hover {
+  transform: scale(1.06);
+}
+
+.pause-btn:hover::before {
+  background: var(--theme-pause-hover);
+}
+
+.pause-btn:active {
+  transform: scale(0.97);
+}
+
 .nav-arrow {
   position: absolute;
   top: 50%;
@@ -324,6 +437,38 @@ body {
 
 /* HUD */
 
+#hints {
+  position: absolute;
+
+  font-family: 'Occult', sans-serif;
+  font-size: 1.7rem;
+
+  color: #3b3b3b;
+}
+
+#scroll-speed {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  align-items: center;
+
+  bottom: 500px;
+
+  color: #f1f1f1;
+  font-family: 'Occult', sans-serif;
+  font-size: 2.6rem;
+}
+
+#scroll-speed.fade-out {
+  opacity: 0;
+
+  transition: opacity 1s ease-out;
+}
+
 #key-hints {
   font-family: 'Occult', sans-serif;
 
@@ -356,6 +501,8 @@ body {
   justify-content: space-between;
   padding: 15px;
   box-sizing: border-box;
+
+  transition: opacity 0.2s ease;
 }
 
 .hp-bar-track {

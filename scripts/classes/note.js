@@ -11,7 +11,7 @@ export class Note {
         this.svgElement.setAttribute('fill', '#00ffcc');
         this.svgElement.setAttribute('cy', '-1000');
         this.svgElement.setAttribute('cx', '-1000');    
-        this.svgElement.setAttribute('stroke', '#f3f3f3');   
+        this.svgElement.setAttribute('stroke', '#f7f7f7');   
         this.svgElement.setAttribute('stroke-width', '2'); 
 
         const gridLayer = document.getElementById('grid-layer');

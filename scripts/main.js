@@ -29,6 +29,7 @@ let combo = 0;
 
 let themeColor1
 let themeColor2
+let themeHover
 
 let notePool
 let slidePool
@@ -161,12 +162,35 @@ const hpFill = document.getElementById('hp-fill');
 const hpTrack = document.querySelector('.hp-bar-track');
 const scoreVisual = document.getElementById('score');
 const comboVisual = document.getElementById('combo');
+const pauseScreen = document.getElementById('pause-screen');
+
+const scrollSpeedElement = document.getElementById('scroll-speed');
+scrollSpeedElement.classList.add('hidden');
 
 setGameState(GameState.TITLE);
 
 function updateHpBar() {
   const percent = Math.max(0, Math.min(100, (hp / maxHp) * 100));
   hpFill.style.width = `${percent}%`;
+}
+
+function updateScrollSpeed() {
+  scrollSpeedElement.classList.remove('hidden');
+  scrollSpeedElement.textContent = scrollSpeed;
+
+  setTimeout(() => {
+    scrollSpeedElement.classList.add('fade-out');
+  }, 300);
+}
+
+function setThemeColor() {
+  hpFill.style.background = themeColor1;
+  hpTrack.style.setProperty('--card-minor-font', themeColor2);
+  scoreVisual.style.color = themeColor1;
+  comboVisual.style.color = themeColor1;
+  pauseScreen.style.setProperty('--theme-pause', themeColor1);
+  pauseScreen.style.setProperty('--theme-pause-dark', themeColor2);
+  pauseScreen.style.setProperty('--theme-pause-hover', themeHover);
 }
 
 function updateScoreAndCombo() {
@@ -190,7 +214,6 @@ function slideRelease(track) {
     if (slide.state === 'HOLD' && judgment) {
       score += judgment.score
       hp += currentMap.restore
-      combo += 1
 
       updateScoreAndCombo()
       updateHpBar()
@@ -342,8 +365,12 @@ window.addEventListener('keydown', (event) => {
     if (scrollSpeed >= 1200) return;
 
     scrollSpeed += 100
-    console.log(scrollSpeed)
+
+    scrollSpeedElement.classList.remove('fade-out');
+
+    updateScrollSpeed()
   }
+
   if (event.code === 'ArrowDown') {
     if (event.repeat) {
       return;
@@ -351,7 +378,22 @@ window.addEventListener('keydown', (event) => {
     if (scrollSpeed <= 100) return;
 
     scrollSpeed -= 100
-    console.log(scrollSpeed)
+    
+    scrollSpeedElement.classList.remove('fade-out');
+
+    updateScrollSpeed()
+  }
+
+  if (event.code === 'Escape') {
+    if (isEditing) return;
+
+    if (currentGameState === GameState.PLAYING) {
+      setGameState(GameState.PAUSED);
+      audioManager.pause();
+    } else if (currentGameState === GameState.PAUSED) {
+      setGameState(GameState.PLAYING);
+      audioManager.play();
+    }
   }
 });
 
@@ -460,11 +502,9 @@ async function initialization(sConfig) {
 
   themeColor1 = currentMap.themeColor1;
   themeColor2 = currentMap.themeColor2;
+  themeHover = currentMap.themeHover;
 
-  hpFill.style.background = themeColor1;
-  hpTrack.style.setProperty('--card-minor-font', themeColor2);
-  scoreVisual.style.color = themeColor1;
-  comboVisual.style.color = themeColor1;
+  setThemeColor()
 
   notePool = new Pool(50, Note);
   beatLinePool = new Pool(20, BeatLine);
@@ -512,12 +552,18 @@ function setGameState(newState) {
 
     case GameState.PLAYING:
       gameField.style.display = 'block';
+
       hudOverlay.classList.remove('hidden');
+      gameField.classList.remove('is-paused');
+      hudOverlay.classList.remove('is-paused');
+
       hideAllExclude(null);
       break;
 
     case GameState.PAUSED:
       hideAllExclude('pause-screen');
+      gameField.classList.add('is-paused');
+      hudOverlay.classList.add('is-paused');
       break;
 
     case GameState.RESULTS:
@@ -552,10 +598,7 @@ function update(deltaTime) {
     case GameState.PLAYING :
       hideAllExclude(null);
       break;
-    case GameState.TITLE :
-       
     }
-
 
   if (!isPlaying || !currentMap) {
     return;
@@ -847,6 +890,7 @@ function death() {
     console.log('death')
     setGameState(GameState.DEATH)
     audioManager.pause()
+    disableGameplayListeners()
     isPlaying = false;
 }
 

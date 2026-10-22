@@ -9,6 +9,7 @@
   "audioPath": "./assets/music/Sewerslvt-CyberiaLyr3.mp3",
   "themeColor1": "#b479e9",
   "themeColor2": "#5f3f7b",
+  "themeHover": "#c094eb",
   "notes": [
     {
       "time": 0,
