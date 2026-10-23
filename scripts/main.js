@@ -163,6 +163,7 @@ const hpTrack = document.querySelector('.hp-bar-track');
 const scoreVisual = document.getElementById('score');
 const comboVisual = document.getElementById('combo');
 const pauseScreen = document.getElementById('pause-screen');
+const deathScreen = document.getElementById('death-screen');
 
 const scrollSpeedElement = document.getElementById('scroll-speed');
 scrollSpeedElement.classList.add('hidden');
@@ -188,9 +189,14 @@ function setThemeColor() {
   hpTrack.style.setProperty('--card-minor-font', themeColor2);
   scoreVisual.style.color = themeColor1;
   comboVisual.style.color = themeColor1;
+
   pauseScreen.style.setProperty('--theme-pause', themeColor1);
   pauseScreen.style.setProperty('--theme-pause-dark', themeColor2);
   pauseScreen.style.setProperty('--theme-pause-hover', themeHover);
+
+  deathScreen.style.setProperty('--theme-pause', themeColor1);
+  deathScreen.style.setProperty('--theme-pause-dark', themeColor2);
+  deathScreen.style.setProperty('--theme-pause-hover', themeHover);
 }
 
 function updateScoreAndCombo() {
@@ -578,7 +584,8 @@ function setGameState(newState) {
       break;
 
     case GameState.DEATH:
-      gameField.style.display = 'block';
+      gameField.classList.add('is-paused');
+      hudOverlay.classList.add('is-paused');
       hideAllExclude('death-screen')
       break;
   }
@@ -883,7 +890,7 @@ async function startEditorMode() {
 
 function pause() {
   console.log('pause')
-    isPlaying = false;
+  isPlaying = false;
 }
 
 function death() {
