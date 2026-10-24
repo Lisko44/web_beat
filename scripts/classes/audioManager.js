@@ -7,6 +7,9 @@ export class AudioManager {
     this.pauseOffset = 0;
     this.isPlaying = false;
 
+    this.trackGain = this.ctx.createGain();
+    this.trackGain.connect(this.ctx.destination);
+
     this.sfxBuffers = new Map();
   }
 
@@ -78,6 +81,36 @@ export class AudioManager {
     source.start(0);
   }
 
+vinylStop(duration = 3.0) {
+    if (!this.isPlaying || !this.source) return;
+
+    const now = this.ctx.currentTime;
+    const currentRate = this.source.playbackRate.value;
+
+    this.source.playbackRate.cancelScheduledValues(now);
+    this.source.playbackRate.setValueAtTime(currentRate, now);
+    this.source.playbackRate.exponentialRampToValueAtTime(0.001, now + duration);
+
+    this.trackGain.gain.cancelScheduledValues(now);
+    this.trackGain.gain.setValueAtTime(1, now);
+    this.trackGain.gain.setValueAtTime(1, now + duration - 0.05);
+    this.trackGain.gain.linearRampToValueAtTime(0, now + duration);
+
+    this.source.stop(now + duration);
+
+    const stoppingSource = this.source;
+    this.isPlaying = false;
+
+    setTimeout(() => {
+      if (this.source === stoppingSource) {
+        this.source = null;
+      }
+      try {
+        stoppingSource.disconnect();
+      } catch (e) {}
+    }, duration * 1000 + 50);
+  }
+
   seek(time) {
     const clampedTime = Math.max(0, Math.min(time, this.duration));
     const wasPlaying = this.isPlaying;
@@ -93,7 +126,7 @@ export class AudioManager {
     }
   }
 
-  play() {
+  play(fadeDuration = 0.02) {
     if (this.isPlaying || !this.buffer) return;
 
     if (this.ctx.state === 'suspended') {
@@ -102,7 +135,14 @@ export class AudioManager {
 
     this.source = this.ctx.createBufferSource();
     this.source.buffer = this.buffer;
-    this.source.connect(this.ctx.destination);
+
+    const now = this.ctx.currentTime;
+    this.trackGain.gain.cancelScheduledValues(now);
+    this.trackGain.gain.setValueAtTime(0, now);
+
+    this.trackGain.gain.linearRampToValueAtTime(1, now + fadeDuration);
+
+    this.source.connect(this.trackGain);
 
     this.startTime = this.ctx.currentTime - this.pauseOffset;
     this.source.start(0, this.pauseOffset);
@@ -117,14 +157,26 @@ export class AudioManager {
     this.isPlaying = false;
   }
 
-  _stopSource() {
-    if (this.source) {
+  _stopSource(fadeDuration = 0.02) {
+    if (!this.source) return;
+
+    const stoppingSource = this.source;
+    this.source = null;
+
+    const now = this.ctx.currentTime;
+
+    this.trackGain.gain.cancelScheduledValues(now);
+    this.trackGain.gain.setValueAtTime(this.trackGain.gain.value, now);
+    this.trackGain.gain.linearRampToValueAtTime(0, now + fadeDuration);
+
       try {
-        this.source.stop();
-      } catch (e) {
-      }
-      this.source.disconnect();
-      this.source = null;
-    }
+      stoppingSource.stop(now + fadeDuration);
+    } catch (e) {}
+
+    setTimeout(() => {
+      try {
+        stoppingSource.disconnect();
+      } catch (e) {}
+    }, fadeDuration * 1000 + 50);
   }
 }

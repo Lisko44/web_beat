@@ -401,6 +401,10 @@ window.addEventListener('keydown', (event) => {
       audioManager.play();
     }
   }
+
+  if (event.code === 'KeyI') {
+    death()
+  }
 });
 
 /////////////////////
@@ -896,7 +900,7 @@ function pause() {
 function death() {
     console.log('death')
     setGameState(GameState.DEATH)
-    audioManager.pause()
+    audioManager.vinylStop()
     disableGameplayListeners()
     isPlaying = false;
 }
