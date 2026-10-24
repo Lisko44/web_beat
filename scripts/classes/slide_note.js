@@ -8,6 +8,7 @@ export class SlideNote {
         this.state = 'WAIT'
         this.duration = 0.0;
         this.targetTime = 0.0;
+        this.nextTickTime = 0.0;
 
         this.svgElement = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         this.svgElement.setAttribute('fill', '#00ffcc');
@@ -17,7 +18,7 @@ export class SlideNote {
         this.svgElement.setAttribute('height', '100');
         this.svgElement.setAttribute('rx', '24');
         this.svgElement.setAttribute('ry', '24');
-        this.svgElement.setAttribute('stroke', '#effffc');   
+        this.svgElement.setAttribute('stroke', '#f7f7f7');   
         this.svgElement.setAttribute('stroke-width', '2'); 
 
         const gridLayer = document.getElementById('grid-layer');

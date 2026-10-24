@@ -16,6 +16,8 @@ let currentNoteIndex = 0;
 let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
 
+let tickInterval = 0.1;
+
 let beatInterval = 0;
 let barInterval = 0;
 let timingGrid = [];
@@ -256,6 +258,8 @@ function slidePress(track) {
     const diff = slide.headY - target_Y;
     const distance = Math.abs(diff);
     const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
+
+    slide.nextTickTime = songTime + tickInterval;
 
     if (judgment) {
       slide.state = 'HOLD';
@@ -742,7 +746,10 @@ function update(deltaTime) {
         const endTime = slide.targetTime + slide.duration;
         slide.tailY = target_Y - ((endTime - songTime) * scrollSpeed);
 
-        ++score;
+        if (songTime >= slide.nextTickTime) {
+          score += 10;
+          slide.nextTickTime += tickInterval;
+        }
 
         updateScoreAndCombo()
         updateHpBar()
