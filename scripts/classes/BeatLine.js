@@ -16,8 +16,6 @@ export class BeatLine {
         const gridLayer = document.getElementById('grid-layer');
         const notesLayer = document.getElementById('notes-layer');  
 
-        // <line x1="50" x2="450" y1="120" y2="120" stroke="white"></line>
-
         gridLayer.appendChild(this.svgElement);
     }
 }

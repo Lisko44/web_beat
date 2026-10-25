@@ -16,6 +16,9 @@ let currentNoteIndex = 0;
 let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
 
+let selectedTrack = null;
+let songConfig = null;
+
 let tickInterval = 0.1;
 
 let beatInterval = 0;
@@ -135,8 +138,8 @@ if (cyberiaCard) {
     if (currentGameState !== GameState.SONG_SELECT) return;
     if (!cyberiaCard.classList.contains('active')) return;
 
-    const selectedTrack = cyberiaCard.dataset.track;
-    const songConfig = SONGS[selectedTrack]
+    selectedTrack = cyberiaCard.dataset.track;
+    songConfig = SONGS[selectedTrack]
     console.log(`Starting track: ${selectedTrack}`);
 
     setGameState(GameState.PLAYING);
@@ -145,17 +148,15 @@ if (cyberiaCard) {
   });
 }
 
-const startButton = document.getElementById('start-btn');
-startButton.addEventListener('click', startGame)
+const retryBtnDeath = document.querySelector('.death-retry-btn');
+const exitBtnDeath = document.querySelector('.death-exit-btn');
 
-const stopButton = document.getElementById('stop-btn');
-stopButton.addEventListener('click', pause)
-
-const resumeButton = document.getElementById('resume-btn');
-resumeButton.addEventListener('click', resume)
-
-const testButton = document.getElementById('test-btn');
-testButton.addEventListener('click', debug)
+retryBtnDeath.addEventListener('click', () => {
+  startGame(songConfig);
+});
+exitBtnDeath.addEventListener('click', () => {
+  setGameState(GameState.SONG_SELECT);
+});
 
 const titleScreen = document.getElementById('title-screen');
 const hudOverlay = document.querySelector('.hud-overlay');
@@ -512,6 +513,19 @@ async function initialization(sConfig) {
   enableGameplayListeners()
   hp = 100;
   console.log(sConfig)
+
+  if (!notePool) {
+  notePool = new Pool(50, Note);
+  beatLinePool = new Pool(20, BeatLine);
+  slidePool = new Pool(30, SlideNote);
+  } else {
+    notePool.reset(); 
+    beatLinePool.reset();
+    slidePool.reset();
+  }
+
+  updateHpBar();
+
   currentMap = await loadMap(sConfig.mapPath);
 
   themeColor1 = currentMap.themeColor1;
@@ -520,10 +534,6 @@ async function initialization(sConfig) {
 
   setThemeColor()
 
-  notePool = new Pool(50, Note);
-  beatLinePool = new Pool(20, BeatLine);
-  slidePool = new Pool(30, SlideNote);
-  
   currentBPM = currentMap.bpm;
   songTime = 0.0;
   currentNoteIndex = 0;
@@ -561,6 +571,7 @@ function setGameState(newState) {
   switch (currentGameState) {
     case GameState.SONG_SELECT:
       gameField.style.display = 'none';
+      hudOverlay.classList.add('hidden');
       hideAllExclude('song-select-screen');
       break;
 
@@ -871,19 +882,15 @@ async function startEditorMode() {
       const response = await fetch(cyberiaLyr3PATH);
       const mapData = await response.json();
 
-      slidePool.pool.forEach(slide =>{
-        slidePool.release(slide)
-      })
-      notePool.pool.forEach(note =>{
-        notePool.release(note)
-      })
-      beatLinePool.pool.forEach(beat =>{
-        beatLinePool.release(beat)
-      })
+      slidePool.reset();
+      notePool.reset();
+      beatLinePool.reset();
+
+      audioManager._stopSource()
 
       await audioManager.load(mapData.audioPath);
       audioManager.currentTime = 0;
-      
+
       editor.notes = mapData.notes;
       editor.bpm = mapData.bpm;
       editor.currentMap = mapData

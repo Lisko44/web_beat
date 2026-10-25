@@ -19,6 +19,12 @@ export class Pool {
         return null;
     }
 
+    reset() {
+        this.pool.forEach(obj => {
+            this.release(obj)
+        });
+    }
+
     release(obj) {
         obj.isActive = false;
         obj.svgElement.setAttribute('cy', '-1000');
