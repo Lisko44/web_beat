@@ -293,6 +293,62 @@ body {
 
 /* UI */
 
+#results-screen {
+  position: absolute;
+  inset: 0;
+  margin: auto auto 8vh auto;
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  font-family: 'Occult', sans-serif;
+  color: #f0f0f0;
+  z-index: 100;
+  user-select: none;
+  scale: 1.3;
+}
+
+#result-card {
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 24px 20px 32px 20px;
+  border-radius: 4px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  width: 220px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.polaroid-info-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.grade-result {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.result-buttons-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
 #death-screen {
   position: absolute;
   inset: 0;

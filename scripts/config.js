@@ -8,5 +8,15 @@ export const SONGS = {
 };
 
 export let DEFAULTS = {
-  scrollSpeed: 400
+  scrollSpeed: 400,
+  
+  HIT_WINDOWS : [
+  { name: 'Perfect', threshold: 15, score: 300 },
+  { name: 'Great',   threshold: 35, score: 100 },
+  { name: 'Good',    threshold: 60, score: 50  },
+  { name: 'Bad',     threshold: 80, score: 20  }
+  ],
+
+  tickInterval : 0.1,
+  slideReward : 10
 };

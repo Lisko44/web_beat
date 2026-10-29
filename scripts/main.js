@@ -6,6 +6,7 @@ import { Editor } from './classes/Editor.js';
 import { SONGS } from './config.js';
 import { DEFAULTS } from './config.js';
 import { AudioManager } from './classes/audioManager.js';
+import { ScoreManager } from './classes/scoreManager.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -15,11 +16,10 @@ let songTime = 0.0;
 let currentNoteIndex = 0;
 let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
+let grade = null;
 
 let selectedTrack = null;
 let songConfig = null;
-
-let tickInterval = 0.1;
 
 let beatInterval = 0;
 let barInterval = 0;
@@ -46,6 +46,7 @@ const cyberiaLyr3PATH = '../assets/maps/CyberiaLyr3.json'
 const cyberiaCard = document.getElementById('cyberia-card');
 
 const audioManager = new AudioManager();
+const scoreManager = new ScoreManager();
 
 const audioElement = document.getElementById('game-audio') || new Audio();
 
@@ -260,7 +261,7 @@ function slidePress(track) {
     const distance = Math.abs(diff);
     const judgment = HIT_WINDOWS.find(window => distance <= window.threshold);
 
-    slide.nextTickTime = songTime + tickInterval;
+    slide.nextTickTime = songTime + DEFAULTS.tickInterval;
 
     if (judgment) {
       slide.state = 'HOLD';
@@ -511,7 +512,9 @@ function genBeatGrid() {
 
 async function initialization(sConfig) {
   enableGameplayListeners()
-  hp = 100;
+  hp = 100;  
+  score = 0;
+  combo = 0;
   console.log(sConfig)
 
   if (!notePool) {
@@ -539,7 +542,8 @@ async function initialization(sConfig) {
   currentNoteIndex = 0;
 
   genBeatGrid();
-  console.log(audioManager.duration);
+
+  scoreManager.calculateScore(currentMap);
 }
 
 function hideAllExclude(excludeId) {
@@ -593,6 +597,7 @@ function setGameState(newState) {
 
     case GameState.RESULTS:
       gameField.style.display = 'none';
+      hudOverlay.classList.add('hidden');
       hideAllExclude('results-screen');
       break;
 
@@ -637,6 +642,8 @@ function update(deltaTime) {
   if (hp > 100) {
     hp = 100
   }
+
+  if (songTime >= currentMap.length) result();
 
   if (songTime < 0) {
     songTime += deltaTime;
@@ -758,8 +765,8 @@ function update(deltaTime) {
         slide.tailY = target_Y - ((endTime - songTime) * scrollSpeed);
 
         if (songTime >= slide.nextTickTime) {
-          score += 10;
-          slide.nextTickTime += tickInterval;
+          score += DEFAULTS.slideReward;
+          slide.nextTickTime += DEFAULTS.tickInterval;
         }
 
         updateScoreAndCombo()
@@ -786,6 +793,7 @@ function update(deltaTime) {
 
       case 'COMPLETED' :
         combo += 1;
+        hp += currentMap.restore
         slidePool.release(slide);
 
         slide.headY = -1000
@@ -904,6 +912,19 @@ async function startEditorMode() {
     } catch (e) {
       console.error("Error", e);
     }
+}
+
+function result() {
+  setGameState(GameState.RESULTS)
+
+  scoreManager.updateUserScore(score, combo)
+
+  grade = scoreManager.grade
+  console.log('grade is ' + grade)
+
+  audioManager._stopSource(1.5)
+  disableGameplayListeners()
+  isPlaying = false;
 }
 
 function pause() {
