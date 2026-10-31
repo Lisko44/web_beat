@@ -35,6 +35,7 @@ let combo = 0;
 let themeColor1
 let themeColor2
 let themeHover
+let themePlaceholder
 
 let notePool
 let slidePool
@@ -168,6 +169,7 @@ const scoreVisual = document.getElementById('score');
 const comboVisual = document.getElementById('combo');
 const pauseScreen = document.getElementById('pause-screen');
 const deathScreen = document.getElementById('death-screen');
+const resultScreen = document.getElementById('results-screen');
 
 const scrollSpeedElement = document.getElementById('scroll-speed');
 scrollSpeedElement.classList.add('hidden');
@@ -201,6 +203,10 @@ function setThemeColor() {
   deathScreen.style.setProperty('--theme-pause', themeColor1);
   deathScreen.style.setProperty('--theme-pause-dark', themeColor2);
   deathScreen.style.setProperty('--theme-pause-hover', themeHover);
+
+  resultScreen.style.setProperty('--card-bg', themeColor1);
+  resultScreen.style.setProperty('--card-placeholder', themePlaceholder);
+  resultScreen.style.setProperty('--card-minor-font', themeColor2);
 }
 
 function updateScoreAndCombo() {
@@ -533,6 +539,7 @@ async function initialization(sConfig) {
 
   themeColor1 = currentMap.themeColor1;
   themeColor2 = currentMap.themeColor2;
+  themePlaceholder = currentMap.themePlaceholder;
   themeHover = currentMap.themeHover;
 
   setThemeColor()

@@ -8,6 +8,13 @@
   --theme-pause: #5b6cf7;
   --theme-pause-dark: #303eb4;
   --theme-pause-hover: #7885e9;
+  --grade: #f0177c;
+
+  --card-bg: #d8d8d8;
+  --card-placeholder: #b0b0b0;
+  --card-main-font: #111111;
+  --card-minor-font: #666666;
+  --card-artist-font: #1a1a1a;
 }
 
 @font-face {
@@ -184,12 +191,6 @@ body {
 /* POLAROID CARDS */
 
 .polaroid-card {
-  --card-bg: #d8d8d8;
-  --card-placeholder: #b0b0b0;
-  --card-main-font: #111111;
-  --card-minor-font: #666666;
-  --card-artist-font: #1a1a1a;
-
   width: 380px;
   min-width: 380px;
   max-width: 380px;
@@ -296,7 +297,7 @@ body {
 #results-screen {
   position: absolute;
   inset: 0;
-  margin: auto auto 8vh auto;
+  margin: auto auto 23vh auto;
   width: fit-content;
   height: fit-content;
 
@@ -306,36 +307,122 @@ body {
   gap: 24px;
 
   font-family: 'Occult', sans-serif;
-  color: #f0f0f0;
+  color: #424242;
   z-index: 100;
   user-select: none;
   scale: 1.3;
+
+  transition: opacity 1s ease-out;
+}
+
+.score-result,
+.combo-result,
+.percent-result,
+.perfect-result,
+.great-result,
+.good-result,
+.bad-result,
+.miss-result {
+  color: var(--card-minor-font);
+  line-height: 1.8;
+}
+
+.judgements-right {
+  display: flex;
+  flex-direction: column;
+  text-align: right; /* текст ровняется по правому краю */
 }
 
 #result-card {
-  background: #ffffff;
-  color: #1a1a1a;
-  padding: 24px 20px 32px 20px;
-  border-radius: 4px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-  width: 220px;
+  height: 410px;
+  width: 330px;
+  min-width: 330px;
+  max-width: 330px;
+
+  padding: 24px 20px 24px 20px;
   box-sizing: border-box;
+  background-color: var(--card-placeholder);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  clip-path: polygon(5.5% 100%, 0% 3.5%, 100% 0%, 96% 97.9%);
 
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.polaroid-header-result {
+  height: auto;
+  min-height: unset;
+  padding: 0;
+  line-height: 1;
+
+  display: flex;
+  align-items: baseline;
+}
+
+.result-placeholder {
+  width: 100%;
+  height: 365px;
+  min-width: unset;
+  max-width: unset;
+
+  background-color: var(--card-bg);
+
+  scale: 0.97;
+
+  line-height: 2.2;
+
+  padding: 20px 24px;
+  box-sizing: border-box;
+
+  margin: 0 0 16px 0;
+
+  clip-path: polygon(5.5% 100%, 0% 3.5%, 100% 0%, 96% 97.9%);
+}
+
+.grade-result-text {
+  color: var(--card-main-font);
+
+  display: inline-block;
+  position: relative;
+  top: -18px;
+
+  font-size: 2.2rem;
 }
 
 .polaroid-info-result {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   gap: 8px;
   width: 100%;
 }
 
-.grade-result {
-  font-size: 3rem;
+.grade-badge{
+  width: 100px;
+  height: 100px;
+  box-sizing: border-box;
+  margin-left: auto;
+
+  background-color: color-mix(in srgb, var(--card-bg), #ffffff 30%);;
+  clip-path: polygon(5.5% 100%, 0% 3.5%, 100% 0%, 96% 97.9%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 5.2rem;
+  font-weight: bold;
+  color: var(--card-main-font);
+  line-height: 1;
+}
+
+.grade-result span{
   font-weight: bold;
   line-height: 1;
   margin-bottom: 8px;
