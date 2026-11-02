@@ -7,6 +7,7 @@ import { SONGS } from './config.js';
 import { DEFAULTS } from './config.js';
 import { AudioManager } from './classes/audioManager.js';
 import { ScoreManager } from './classes/scoreManager.js';
+import { uiManager } from './classes/uiManager.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -17,6 +18,8 @@ let currentNoteIndex = 0;
 let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
 let grade = null;
+
+let pressedNotes = [];
 
 let selectedTrack = null;
 let songConfig = null;
@@ -31,6 +34,7 @@ const maxHp = 100;
 let hp = 0;
 let score = 0;
 let combo = 0;
+let lastCombo = 0;
 
 let themeColor1
 let themeColor2
@@ -229,6 +233,9 @@ function slideRelease(track) {
 
     if (slide.state === 'HOLD' && judgment) {
       score += judgment.score
+
+      pressedNotes.push(judgment.name);
+
       hp += currentMap.restore
 
       updateScoreAndCombo()
@@ -236,7 +243,11 @@ function slideRelease(track) {
 
       slide.state = 'COMPLETED'
     } else {
+      pressedNotes.push('Miss');
+
       hp -= currentMap.damage
+
+      if (lastCombo <= combo) lastCombo = combo;
       combo = 0
 
       updateScoreAndCombo()
@@ -295,8 +306,13 @@ function notePress(track) {
 
     if (judgment) {
       score += judgment.score;
+
+      pressedNotes.push(judgment.name);
+
       hp += currentMap.restore;
+
       combo += 1
+      if (combo > lastCombo) lastCombo = combo;
 
       updateScoreAndCombo()
       updateHpBar()
@@ -304,6 +320,8 @@ function notePress(track) {
       notePool.release(note);
     } else {
       hp -= currentMap.damage;
+      pressedNotes.push('Miss');
+
       combo = 0
 
       updateScoreAndCombo()
@@ -786,7 +804,12 @@ function update(deltaTime) {
 
       case 'MISS' :
         hp -= currentMap.damage
+
+        if (lastCombo <= combo) lastCombo = combo;
         combo = 0;
+
+        pressedNotes.push('Miss');
+        
         console.log('Мимо');
         slidePool.release(slide);
 
@@ -800,6 +823,8 @@ function update(deltaTime) {
 
       case 'COMPLETED' :
         combo += 1;
+        if (combo > lastCombo) lastCombo = combo;
+        
         hp += currentMap.restore
         slidePool.release(slide);
 
@@ -820,7 +845,11 @@ function update(deltaTime) {
     }
     if (note.y > 600) {
       hp -= currentMap.damage 
+
+      if (lastCombo <= combo) lastCombo = combo;
       combo = 0;
+
+      pressedNotes.push('Miss')
 
       note.y = -1000
 
@@ -924,7 +953,21 @@ async function startEditorMode() {
 function result() {
   setGameState(GameState.RESULTS)
 
-  scoreManager.updateUserScore(score, combo)
+  scoreManager.updateUserScore(score, lastCombo)
+  scoreManager.pressedNotes = pressedNotes
+  scoreManager.findJugments()
+
+  uiManager.updateCardResult({
+    perfect: scoreManager.perfectHit,
+    great: scoreManager.greatHit,
+    good: scoreManager.goodHit,
+    bad: scoreManager.badHit,
+    miss: scoreManager.missHit,
+    score: score,
+    maxCombo: lastCombo,
+    accPercent: scoreManager.accuracy,
+    grade: scoreManager.grade
+  })
 
   grade = scoreManager.grade
   console.log('grade is ' + grade)
