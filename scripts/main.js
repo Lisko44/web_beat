@@ -19,6 +19,10 @@ let scrollSpeed = DEFAULTS.scrollSpeed;
 let isEditing = false;
 let grade = null;
 
+let cheat = false;
+
+let hitSounds = false;
+
 let pressedNotes = [];
 
 let selectedTrack = null;
@@ -133,7 +137,8 @@ await Promise.all([
   audioManager.loadSFX('lvl_change_backward', '../assets/sounds/lvl_change_backward.wav'),
   audioManager.loadSFX('lvl_change_forward', '../assets/sounds/lvl_change_forward.wav'),
   audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav'),
-  audioManager.loadSFX('title_screen', '../assets/sounds/title_screen.wav')
+  audioManager.loadSFX('title_screen', '../assets/sounds/title_screen.wav'),
+  audioManager.loadSFX('hit_sound', '../assets/sounds/metronome.wav')
 ]);
 
 updateCarousel()
@@ -466,6 +471,7 @@ function handleGameplayKeyDown(event) {
     notePress(trackPos);
     slidePress(trackPos);
     keyFlash(event.code);
+    if (hitSounds) audioManager.playSFX('hit_sound', 2.0);
   }
 }
 
@@ -859,6 +865,32 @@ function update(deltaTime) {
       notePool.release(note);      
     }
   });
+
+  if (cheat === true) {
+    notePool.pool.forEach(note => {
+      if (note.y >= target_Y && note.isActive === true) {
+        let noteTrack
+        if (note.x === 100) noteTrack = trackPositions.KeyD
+        if (note.x === 200) noteTrack = trackPositions.KeyF
+        if (note.x === 300) noteTrack = trackPositions.KeyJ
+        if (note.x === 400) noteTrack = trackPositions.KeyK
+        notePress(noteTrack)
+        audioManager.playSFX('hit_sound', 2.0)
+      }
+    });
+    slidePool.pool.forEach(slide => {
+      if (slide.headY >= target_Y && slide.isActive === true) {
+        let slideTrack
+        if (slide.x === 100) slideTrack = trackPositions.KeyD
+        if (slide.x === 200) slideTrack = trackPositions.KeyF
+        if (slide.x === 300) slideTrack = trackPositions.KeyJ
+        if (slide.x === 400) slideTrack = trackPositions.KeyK
+        slidePress(slideTrack)
+        if (slide.state === 'HOLD') return;
+        audioManager.playSFX('hit_sound', 2.0)
+      }
+    });
+  }
 }
 
 //visual
