@@ -216,6 +216,9 @@ function setThemeColor() {
   resultScreen.style.setProperty('--card-bg', themeColor1);
   resultScreen.style.setProperty('--card-placeholder', themePlaceholder);
   resultScreen.style.setProperty('--card-minor-font', themeColor2);
+  resultScreen.style.setProperty('--theme-pause', themeColor1);
+  resultScreen.style.setProperty('--theme-pause-dark', themeColor2);
+  resultScreen.style.setProperty('--theme-pause-hover', themeHover);
 }
 
 function updateScoreAndCombo() {
@@ -802,7 +805,7 @@ function update(deltaTime) {
           updateScoreAndCombo()
           updateHpBar()
         }
-        
+
         if (songTime > endTime + DEFAULTS.slideMissThreshold) {
           slide.state = 'MISS';
         }

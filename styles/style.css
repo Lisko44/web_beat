@@ -431,9 +431,32 @@ body {
 .result-buttons-row {
   display: flex;
   flex-direction: row;
-  justify-content: center;
-  gap: 16px;
+  justify-content: space-evenly;
+  gap: 101px;
   width: 100%;
+  transform: translateY(18px)
+}
+
+.btn-exit-result span {
+  transform: translateY(-13px) !important;
+}
+
+.btn-retry-result span {
+  transform: translateY(-15px) !important;
+}
+
+.btn-exit-result::before {
+    width: 134px;
+    height: 48px;
+    background: var(--theme-pause);
+    clip-path: polygon(0% 0%, 9.5% 100%, 96.3% 85.7%, 100% 32.1%);
+}
+
+.btn-retry-result::before {
+    width: 165px;
+    height: 48px;
+    background: var(--theme-pause);
+    clip-path: polygon(0% 0%, 9.5% 100%, 96.3% 85.7%, 100% 32.1%);
 }
 
 #death-screen {
@@ -768,4 +791,3 @@ body {
     background-color: #111111;
   }
 }
-
