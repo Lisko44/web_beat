@@ -72,7 +72,6 @@ export class Editor {
 
         this.genBeatGrid();
 
-        this.genBeatGrid();
         window.addEventListener('keydown', this.onKeyDown);
         window.addEventListener('wheel', this.onWheel);
         window.addEventListener('mousedown', this.onMouseDown);
@@ -84,11 +83,21 @@ export class Editor {
     update(deltaTime) {
         if (!this.isActive) return;
 
-        if (!this.audio.paused) {
-            this.currentTime = this.audio.currentTime;
-        }
-
         const currentSongTime = this.currentTime;
+
+        if (!this.audio.paused) {
+            this.currentTime += deltaTime;
+
+            const audioTime = this.audio.currentTime;
+            
+            const timeDiff = audioTime - this.currentTime;
+
+            if (Math.abs(timeDiff) > 0.1) {
+                this.currentTime = audioTime;
+            } else {
+                this.currentTime += timeDiff * 0.1;
+            }
+        }
 
         this.notePool.pool.forEach(note => {
             note.isActive = false
