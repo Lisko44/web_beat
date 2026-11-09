@@ -143,6 +143,10 @@ await Promise.all([
 
 updateCarousel()
 
+window.addEventListener('contextmenu', (event) => {
+  event.preventDefault();
+});
+
 //UI
 if (cyberiaCard) {
   cyberiaCard.addEventListener('click', () => {
@@ -162,12 +166,23 @@ if (cyberiaCard) {
 const retryBtnDeath = document.querySelector('.death-retry-btn');
 const exitBtnDeath = document.querySelector('.death-exit-btn');
 
+const retryBtnResult = document.querySelector('.btn-retry-result');
+const exitBtnResult = document.querySelector('.btn-exit-result');
+
 retryBtnDeath.addEventListener('click', () => {
   startGame(songConfig);
 });
 exitBtnDeath.addEventListener('click', () => {
   setGameState(GameState.SONG_SELECT);
 });
+
+exitBtnResult.addEventListener('click', () => {
+  setGameState(GameState.SONG_SELECT);
+});
+retryBtnResult.addEventListener('click', () => {
+  startGame(songConfig);
+});
+
 
 const titleScreen = document.getElementById('title-screen');
 const hudOverlay = document.querySelector('.hud-overlay');
@@ -439,10 +454,6 @@ window.addEventListener('keydown', (event) => {
       audioManager.play();
     }
   }
-
-  if (event.code === 'KeyI') {
-    death()
-  }
 });
 
 /////////////////////
@@ -561,6 +572,7 @@ async function initialization(sConfig) {
   }
 
   updateHpBar();
+  updateScoreAndCombo();
 
   currentMap = await loadMap(sConfig.mapPath);
 

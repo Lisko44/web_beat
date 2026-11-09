@@ -13,25 +13,28 @@ class UiManager {
         this.gradeResult = document.querySelector('.grade-badge');
     }
 
-    updateCardResult({perfect, great, good, bad, miss, score, maxCombo, accPercent, grade}) {
-        if (perfect != undefined) {
-            this.perfectResult.textContent = `Perfect: ${perfect}`;
-            this.greatResult.textContent = `Great: ${great}`;
-            this.goodResult.textContent = `Good: ${good}`;
-            this.badResult.textContent = `Bad: ${bad}`;
-            this.missResult.textContent = `Miss: ${miss}`;            
-        }
+    updateCardResult({
+        perfect = 0,
+        great = 0,
+        good = 0,
+        bad = 0,
+        miss = 0, 
+        score = 0, 
+        maxCombo = 0, 
+        accPercent = 0, 
+        grade = '-'
+    } = {}) {
+        if (this.perfectResult) this.perfectResult.textContent = `Perfect: ${perfect}`;
+        if (this.greatResult)   this.greatResult.textContent = `Great: ${great}`;
+        if (this.goodResult)    this.goodResult.textContent = `Good: ${good}`;
+        if (this.badResult)     this.badResult.textContent = `Bad: ${bad}`;
+        if (this.missResult)    this.missResult.textContent = `Miss: ${miss}`;            
 
-        if (score != undefined) {
-            this.scoreResult.textContent = `Score: ${score}`;
-            this.comboResult.textContent = `Max combo: ${maxCombo}`;
-            this.percentResult.textContent = `Accuracy: ${accPercent}` + '%';            
-        }
+        if (this.scoreResult)   this.scoreResult.textContent = `Score: ${score}`;
+        if (this.comboResult)   this.comboResult.textContent = `Max combo: ${maxCombo}`;
+        if (this.percentResult) this.percentResult.textContent = `Accuracy: ${accPercent}` + '%';            
 
-        if (grade != undefined) {
-            this.gradeResult.textContent = grade;            
-        }
-
+        if (this.gradeResult)   this.gradeResult.textContent = grade;
     }
 }
 
