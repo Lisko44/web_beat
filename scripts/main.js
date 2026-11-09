@@ -695,7 +695,7 @@ function update(deltaTime) {
     }
   }
 
-  //time signature move
+  //time signature spawn
   const leadTime = target_Y / scrollSpeed;
 
   while (
@@ -720,7 +720,7 @@ function update(deltaTime) {
     currentBeatIndex++;
   }
 
-  //time signature despawn
+  //time signature move
   beatLinePool.pool.forEach(beat => {
     if (beat.isActive) {
 
@@ -794,17 +794,17 @@ function update(deltaTime) {
 
         const endTime = slide.targetTime + slide.duration;
         slide.tailY = target_Y - ((endTime - songTime) * scrollSpeed);
-
+        
         if (songTime >= slide.nextTickTime) {
           score += DEFAULTS.slideReward;
           slide.nextTickTime += DEFAULTS.tickInterval;
+
+          updateScoreAndCombo()
+          updateHpBar()
         }
-
-        updateScoreAndCombo()
-        updateHpBar()
-
-        if (slide.tailY >= target_Y) {
-          slide.state = 'COMPLETED';
+        
+        if (songTime > endTime + DEFAULTS.slideMissThreshold) {
+          slide.state = 'MISS';
         }
         break;
 
