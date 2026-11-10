@@ -218,6 +218,18 @@ body {
   cursor: pointer;
 }
 
+.track-stat-container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 3px;
+}
+
+.track-stat-container > *:nth-child(n+3) {
+  text-align: right;
+}
+
 .polaroid-card.active {
   opacity: 1;
   transform: scale(1);
@@ -289,6 +301,14 @@ body {
   --card-placeholder: #8d5cb7;
   --card-main-font: #111111;
   --card-minor-font: #5f3f7b;
+  --card-artist-font: #1a1a1a;
+}
+
+#voodoo-remix-card {
+  --card-bg: #f79b24;
+  --card-placeholder: #b4731d;
+  --card-main-font: #111111;
+  --card-minor-font: #7c4f15;
   --card-artist-font: #1a1a1a;
 }
 

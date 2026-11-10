@@ -1,0 +1,18 @@
+{
+  "title": "Voodoo People (Pendulum remix)",
+  "artist": "The Prodigy",
+  "bpm": 174,
+  "length": 126,
+  "damage": 10,
+  "restore": 2,
+  "path": "",
+  "slide_reward": 1,
+  "audioPath": "./assets/music/TheProdigy_VoodooPeople(PendulumRemix2005).wav",
+  "themeColor1": "#f79b24",
+  "themeColor2": "#7c4f15",
+  "themeHover": "#f2ab50",
+  "themePlaceholder": "#b4731d",
+  "notes": [
+
+  ]
+}

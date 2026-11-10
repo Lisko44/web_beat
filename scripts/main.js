@@ -53,6 +53,7 @@ const cyberiaLyr3PATH = '../assets/maps/CyberiaLyr3.json'
 
 //cards
 const cyberiaCard = document.getElementById('cyberia-card');
+const voodooRemixCard = document.getElementById('voodoo-remix-card');
 
 const audioManager = new AudioManager();
 const scoreManager = new ScoreManager();
@@ -163,11 +164,46 @@ if (cyberiaCard) {
   });
 }
 
+if (voodooRemixCard) {
+  voodooRemixCard.addEventListener('click', () => {
+    if (currentGameState !== GameState.SONG_SELECT) return;
+    if (!voodooRemixCard.classList.contains('active')) return;
+
+    selectedTrack = voodooRemixCard.dataset.track;
+    songConfig = SONGS[selectedTrack]
+    console.log(`Starting track: ${selectedTrack}`);
+
+    setGameState(GameState.PLAYING);
+
+    startGame(songConfig);
+  });
+}
+
 const retryBtnDeath = document.querySelector('.death-retry-btn');
 const exitBtnDeath = document.querySelector('.death-exit-btn');
 
 const retryBtnResult = document.querySelector('.btn-retry-result');
 const exitBtnResult = document.querySelector('.btn-exit-result');
+
+const continueBtnPause = document.querySelector('.btn-continue');
+const restartBtnPause = document.querySelector('.btn-restart');
+const exitBtnPause = document.querySelector('.btn-exit');
+
+continueBtnPause.addEventListener('click', () => {
+  if (currentGameState === GameState.PLAYING) {
+    setGameState(GameState.PAUSED);
+    audioManager.pause();
+  } else if (currentGameState === GameState.PAUSED) {
+    setGameState(GameState.PLAYING);
+    audioManager.play();
+  }
+});
+restartBtnPause.addEventListener('click', () => {
+  startGame(songConfig);
+});
+exitBtnPause.addEventListener('click', () => {
+  setGameState(GameState.SONG_SELECT);
+});
 
 retryBtnDeath.addEventListener('click', () => {
   startGame(songConfig);
@@ -182,7 +218,6 @@ exitBtnResult.addEventListener('click', () => {
 retryBtnResult.addEventListener('click', () => {
   startGame(songConfig);
 });
-
 
 const titleScreen = document.getElementById('title-screen');
 const hudOverlay = document.querySelector('.hud-overlay');
@@ -524,6 +559,8 @@ async function loadMap(path) {
     const response = await fetch(path);
 
     const mapData = await response.json();
+
+    mapData.path = path;
 
     await audioManager.load(mapData.audioPath);
     audioManager.currentTime = 0;
@@ -970,7 +1007,7 @@ async function startGame(songConfig) {
 async function startEditorMode() {
   try {
       disableGameplayListeners()
-      const response = await fetch(cyberiaLyr3PATH);
+      const response = await fetch(currentMap.path);
       const mapData = await response.json();
 
       slidePool.reset();

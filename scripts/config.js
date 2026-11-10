@@ -4,6 +4,12 @@ export const SONGS = {
     artist: 'Sewerslvt',
     mapPath: '../assets/maps/CyberiaLyr3.json',
     audioPath: '../assets/music/Sewerslvt-CyberiaLyr3.mp3'
+  },
+  voodooPeopleRemix: {
+    title: 'Voodoo people (remix Pendulum)',
+    artist: 'The prodigy',
+    mapPath: '../assets/maps/VoodooPeopleRemix.json',
+    audioPath: '../assets/music/TheProdigy_VoodooPeople(PendulumRemix2005).wav'
   }
 };
 

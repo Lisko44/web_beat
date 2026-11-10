@@ -5,6 +5,7 @@
   "length": 126,
   "damage": 10,
   "restore": 2,
+  "path": "",
   "slide_reward": 1,
   "audioPath": "./assets/music/Sewerslvt-CyberiaLyr3.mp3",
   "themeColor1": "#b479e9",
