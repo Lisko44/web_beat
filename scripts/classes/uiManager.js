@@ -11,6 +11,17 @@ class UiManager {
         this.percentResult = document.querySelector('.percent-result');
 
         this.gradeResult = document.querySelector('.grade-badge');
+
+        this.btnSettings = document.getElementById('settings-btn');
+        this.btnTips = document.getElementById('tips-editor-btn');
+    }
+
+    hideElement(element) {
+        element.classList.add('hidden');
+    }
+
+    snowElement(element) {
+        element.classList.remove('hidden');
     }
 
     updateCardResult({

@@ -144,6 +144,11 @@ await Promise.all([
 
 updateCarousel()
 
+uiManager.hideElement(uiManager.btnSettings)
+uiManager.hideElement(uiManager.btnTips)
+
+requestAnimationFrame(gameLoop)
+
 window.addEventListener('contextmenu', (event) => {
   event.preventDefault();
 });
@@ -190,13 +195,8 @@ const restartBtnPause = document.querySelector('.btn-restart');
 const exitBtnPause = document.querySelector('.btn-exit');
 
 continueBtnPause.addEventListener('click', () => {
-  if (currentGameState === GameState.PLAYING) {
-    setGameState(GameState.PAUSED);
-    audioManager.pause();
-  } else if (currentGameState === GameState.PAUSED) {
-    setGameState(GameState.PLAYING);
-    audioManager.play();
-  }
+  setGameState(GameState.PLAYING);
+  audioManager.play();
 });
 restartBtnPause.addEventListener('click', () => {
   startGame(songConfig);
@@ -507,6 +507,7 @@ titleScreen.addEventListener('click', () => {
 
   setTimeout(() => {
     setGameState(GameState.SONG_SELECT);
+    uiManager.snowElement(uiManager.btnSettings);
   }, 450);
 }, { once: true });
 

@@ -5,18 +5,20 @@
   <meta charset="UTF-8" />
   <title>Web:Rhythm</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="" />
+  <meta name="description" content=""/>
   <link rel="icon" type="./image/png" href="favicon.png">
 
   <link rel="stylesheet" href="./styles/style.css">
 </head>
 
 <body>
-  <div id="start-screen" class="screen active">
-    <button id="start-btn" class="btn">Start game</button>
-    <button id="stop-btn" class="btn">Pause</button>
-    <button id="resume-btn" class="btn">Resume</button>
-    <button id="test-btn" class="btn">Debug</button>
+  <div id="hud-static" class="">
+    <button id="settings-btn" class="svg-btn">
+      <img src="./assets/icons/settings-btn.svg" alt="" />
+    </button>
+    <button id="tips-editor-btn" class="svg-btn">
+      <img src="./assets/icons/info-btn.svg" alt="" />
+    </button>
   </div>
 
   <div id="song-select-screen" class="screen">
@@ -87,6 +89,55 @@
     <Button class="pause-btn btn-exit"><span>Exit</span></Button>
   </div>
 
+  <div id="setting-screen" class="screen hidden">
+
+    <div class="setting-slider">
+      <div class="slider-header">
+        <span>Hit sound volume</span>
+        <span id="hit-sound-volume">100</span>
+        <input 
+          type="range" 
+          id="hit-sound-volume-range" 
+          min="0" 
+          max="100" 
+          step="1" 
+          value="80"
+        >
+      </div>
+    </div>
+
+    <div class="setting-slider">
+      <div class="slider-header">
+        <span>Music volume</span>
+        <span id="music-volume">100</span>
+        <input 
+          type="range" 
+          id="music-volume-range" 
+          min="0" 
+          max="100" 
+          step="1" 
+          value="100"
+        >
+      </div>
+    </div>    
+
+    <div class="setting-slider">
+      <div class="slider-header">
+        <span>Audio Offset</span>
+        <span id="offset-value">0 ms</span>
+        <input 
+          type="range" 
+          id="offset-range" 
+          min="-300" 
+          max="300" 
+          step="5" 
+          value="0"
+        >
+      </div>
+    </div>
+
+  </div>
+
   <div id="results-screen" class="screen">
     <div id="result-card">
       <div class="polaroid-info-result">
@@ -132,7 +183,7 @@
         </clipPath>
       </defs>
     </svg>
-
+    
     <div class="hud-overlay">
       
       <div id="hints">
