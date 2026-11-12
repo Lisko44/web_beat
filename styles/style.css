@@ -5,8 +5,8 @@
 }
 
 :root {
-  --theme-pause: #5b6cf7;
-  --theme-pause-dark: #303eb4;
+  --theme-pause: #b0b0b0;
+  --theme-pause-dark: #666666;
   --theme-pause-hover: #7885e9;
   --grade: #f0177c;
 
@@ -314,6 +314,86 @@ body {
 
 /* UI */
 
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  outline: none;
+  cursor: pointer;
+
+  --progress: 50%;
+
+  background: linear-gradient(
+    to left,
+    var(--theme-pause) 0%,
+    var(--theme-pause) 
+    var(--progress),
+    var(--theme-pause-dark) var(--progress),
+    var(--theme-pause-dark) 100%
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: 20px;
+  height: 28px;
+  background: var(--theme-pause-dark);
+
+  clip-path: polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%);
+
+  cursor: grab;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 28px;
+  background: var(--theme-pause-dark);
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%);
+  cursor: grab;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+input[type="range"]::-moz-range-progress {
+  background-color: var(--theme-pause);
+  height: 8px;
+}
+input[type="range"]::-moz-range-track {
+  background-color: var(--theme-pause-dark);
+  height: 8px;
+}
+
+.background-rect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  
+  z-index: 199;
+  pointer-events: none;
+}
+
+#settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 #hud-static {
   position: relative;
 }
@@ -351,8 +431,13 @@ body {
 
 #setting-screen {
   position: absolute;
+}
 
+.setting-slider {
   z-index: 200;
+
+  font-family: 'Occult', sans-serif;
+  font-size: 1.5rem;
 }
 
 #results-screen {

@@ -94,52 +94,54 @@
   </div>
 
   <div id="setting-screen" class="screen hidden">
-
-    <div class="setting-slider">
-      <div class="slider-header">
-        <span>Hit sound volume</span>
-        <span id="hit-sound-volume">100</span>
-        <input 
-          type="range" 
-          id="hit-sound-volume-range" 
-          min="0" 
-          max="100" 
-          step="1" 
-          value="80"
-        >
+    <div id="settings-container">
+      <div class="setting-slider">
+        <div class="slider-header">
+          <span>Hit sound volume</span>
+          <input 
+            type="range" 
+            id="hit-sound-volume-range" 
+            min="0" 
+            max="100" 
+            step="1" 
+            value="80"
+          >
+          <span id="hit-sound-volume">100</span>
+        </div>
       </div>
+
+      <div class="setting-slider">
+        <div class="slider-header">
+          <span>Music volume</span>
+          <input 
+            type="range" 
+            id="music-volume-range" 
+            min="0" 
+            max="100" 
+            step="1" 
+            value="100"
+          >
+          <span id="music-volume">100</span>
+        </div>
+      </div>    
+
+      <div class="setting-slider">
+        <div class="slider-header">
+          <span>Audio Offset</span>
+          <input 
+            type="range" 
+            id="offset-range" 
+            min="-300" 
+            max="300" 
+            step="5" 
+            value="0"
+          >
+          <span id="offset-value">0 ms</span>
+        </div>
+      </div>
+
+      <img src="./assets/vector/setting-screen-rect.svg" alt="" class="background-rect"/>      
     </div>
-
-    <div class="setting-slider">
-      <div class="slider-header">
-        <span>Music volume</span>
-        <span id="music-volume">100</span>
-        <input 
-          type="range" 
-          id="music-volume-range" 
-          min="0" 
-          max="100" 
-          step="1" 
-          value="100"
-        >
-      </div>
-    </div>    
-
-    <div class="setting-slider">
-      <div class="slider-header">
-        <span>Audio Offset</span>
-        <span id="offset-value">0 ms</span>
-        <input 
-          type="range" 
-          id="offset-range" 
-          min="-300" 
-          max="300" 
-          step="5" 
-          value="0"
-        >
-      </div>
-    </div>
-
   </div>
 
   <div id="results-screen" class="screen">
