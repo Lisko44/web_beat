@@ -1,5 +1,7 @@
 class UiManager {
     constructor() {
+        this.activeModal = null;
+
         this.perfectResult = document.querySelector('.perfect-result');
         this.greatResult = document.querySelector('.great-result');
         this.goodResult = document.querySelector('.good-result');
@@ -12,16 +14,55 @@ class UiManager {
 
         this.gradeResult = document.querySelector('.grade-badge');
 
+        //buttons
         this.btnSettings = document.getElementById('settings-btn');
         this.btnTips = document.getElementById('tips-editor-btn');
+
+        //screens
+        this.settingsScreen = document.getElementById('setting-screen');
+        this.tipsScreen = document.getElementById('tips-screen');
+        this.pauseScreen = document.getElementById('pause-screen');
+
+        //other
+        this.staticHud = document.getElementById('hud-static');
     }
 
     hideElement(element) {
         element.classList.add('hidden');
+        element.classList.remove('active');
     }
 
-    snowElement(element) {
+    showElement(element) {
+        element.classList.add('active');
         element.classList.remove('hidden');
+    }
+
+    openModal(element) {
+        this.activeModal = element;
+        this.showElement(element);
+        console.log('modal opened: ' + element.id)
+    }
+
+    closeModal() {
+        this.hideElement(this.activeModal);
+        console.log('modal closed: ' + this.activeModal.id)
+        this.activeModal = null;
+    }
+
+    isModalOpen() {
+        return this.activeModal !== null;
+    }
+
+    hideAllExclude(excludeId) {
+        const screens = document.querySelectorAll('.screen');
+
+        screens.forEach(screen => {
+            if (screen.id === excludeId) {
+                this.showElement(screen);
+            } else {
+                this.hideElement(screen);
+            }
+        });
     }
 
     updateCardResult({

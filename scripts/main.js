@@ -94,7 +94,9 @@ const GameState = {
   PAUSED: 'PAUSED',
   RESULTS: 'RESULTS',
   TITLE: 'TITLE',
-  DEATH: 'DEATH'
+  DEATH: 'DEATH',
+  SETTINGS: 'SETTINGS',
+  TIPS: 'TIPS'
 };
 
 let currentGameState = GameState.TITLE
@@ -193,6 +195,22 @@ const exitBtnResult = document.querySelector('.btn-exit-result');
 const continueBtnPause = document.querySelector('.btn-continue');
 const restartBtnPause = document.querySelector('.btn-restart');
 const exitBtnPause = document.querySelector('.btn-exit');
+
+const settingsBtn = document.getElementById('settings-btn');
+const tipsBtn = document.getElementById('tips-editor-btn');
+
+settingsBtn.addEventListener('click', () => {
+if (uiManager.isModalOpen()) {
+    uiManager.closeModal();
+    return;
+  }
+
+  if (currentGameState === GameState.PLAYING) {
+    pause();
+  }
+
+  uiManager.openModal(uiManager.settingsScreen);
+});
 
 continueBtnPause.addEventListener('click', () => {
   setGameState(GameState.PLAYING);
@@ -483,6 +501,7 @@ window.addEventListener('keydown', (event) => {
 
     if (currentGameState === GameState.PLAYING) {
       setGameState(GameState.PAUSED);
+      uiManager.showElement(uiManager.pauseScreen)
       audioManager.pause();
     } else if (currentGameState === GameState.PAUSED) {
       setGameState(GameState.PLAYING);
@@ -507,7 +526,7 @@ titleScreen.addEventListener('click', () => {
 
   setTimeout(() => {
     setGameState(GameState.SONG_SELECT);
-    uiManager.snowElement(uiManager.btnSettings);
+    uiManager.showElement(uiManager.btnSettings);
   }, 450);
 }, { once: true });
 
@@ -653,6 +672,7 @@ function updateCarousel() {
   });
 }
 
+// (for refactoring) all manipulation with DOM should be realized with uiManager
 function setGameState(newState) {
   currentGameState = newState;
 
@@ -674,9 +694,10 @@ function setGameState(newState) {
       break;
 
     case GameState.PAUSED:
-      hideAllExclude('pause-screen');
       gameField.classList.add('is-paused');
       hudOverlay.classList.add('is-paused');
+      uiManager.staticHud.classList.add('is-paused');
+      uiManager.showElement(uiManager.pauseScreen);
       break;
 
     case GameState.RESULTS:
@@ -703,9 +724,6 @@ function update(deltaTime) {
   switch (currentGameState) {
     case GameState.MENU :
       hideAllExclude('song-select-screen');
-      break;
-    case GameState.PAUSED :
-      document.getElementById('pause-screen').classList.add('active');
       break;
     case GameState.SONG_SELECT :
       document.getElementById('song-select-screen').classList.add('active');
@@ -1063,8 +1081,9 @@ function result() {
 }
 
 function pause() {
-  console.log('pause')
-  isPlaying = false;
+  setGameState(GameState.PAUSED);
+  audioManager.pause();
+  console.log('paused!')
 }
 
 function death() {
