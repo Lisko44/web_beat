@@ -774,22 +774,26 @@ function update(deltaTime) {
 
   if (songTime >= currentMap.length) result();
 
+  const safeDelta = Math.min(deltaTime, 0.1);
+
+  const offsetSec = (settings.get('globalOffset') || 0) / 1000;
+
   if (songTime < 0) {
-    songTime += deltaTime;
-    
-    if (songTime >= 0 && !audioManager.isPlaying) {
+    songTime += safeDelta;
+
+    if (songTime >= offsetSec && !audioManager.isPlaying) {
       audioManager.play();
     }
   } else if (audioManager.isPlaying) {
-    songTime += deltaTime;
+    songTime += safeDelta;
 
-    const audioTime = audioManager.currentTime;
+    const audioTime = audioManager.currentTime + offsetSec;
     const timeDiff = audioTime - songTime;
 
-    if (Math.abs(timeDiff) > 0.1) {
+    if (Math.abs(timeDiff) > 0.2) {
       songTime = audioTime;
     } else {
-      songTime += timeDiff * 0.1;
+      songTime += timeDiff * 0.03;
     }
   }
 
