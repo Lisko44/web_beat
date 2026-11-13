@@ -8,6 +8,7 @@ import { DEFAULTS } from './config.js';
 import { AudioManager } from './classes/audioManager.js';
 import { ScoreManager } from './classes/scoreManager.js';
 import { uiManager } from './classes/uiManager.js';
+import { settings } from './classes/settingsManager.js';
 
 let lastTime = 0;
 let isPlaying = false;
@@ -198,6 +199,32 @@ const exitBtnPause = document.querySelector('.btn-exit');
 
 const settingsBtn = document.getElementById('settings-btn');
 const tipsBtn = document.getElementById('tips-editor-btn');
+
+uiManager.bindSlider({
+  sliderId: 'hit-sound-volume-range',
+  valueId: 'hit-sound-volume',
+  initialValue: settings.get('hitSoundVolume'),
+  onInput: (val) => settings.set('hitSoundVolume', val)
+});
+
+uiManager.bindSlider({
+  sliderId: 'music-volume-range',
+  valueId: 'music-volume',
+  initialValue: settings.get('musicVolume'),
+  onInput: (val) => {
+    settings.set('musicVolume', val);
+  }
+});
+
+uiManager.bindSlider({
+  sliderId: 'offset-range',
+  valueId: 'offset-value',
+  initialValue: settings.get('offset'),
+  format: (val) => `${val > 0 ? '+' : ''}${val} ms`,
+  onInput: (val) => {
+    settings.set('globalOffset', val);
+  }
+});
 
 settingsBtn.addEventListener('click', () => {
 if (uiManager.isModalOpen()) {

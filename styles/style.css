@@ -325,12 +325,11 @@ input[type="range"] {
   --progress: 50%;
 
   background: linear-gradient(
-    to left,
-    var(--theme-pause) 0%,
-    var(--theme-pause) 
-    var(--progress),
+    to right,
+    var(--theme-pause-dark) 0%,
     var(--theme-pause-dark) var(--progress),
-    var(--theme-pause-dark) 100%
+    var(--theme-pause ) var(--progress),
+    var(--theme-pause) 100%
   );
 }
 
@@ -338,23 +337,23 @@ input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
 
-  width: 20px;
+  width: 16px;
   height: 28px;
   background: var(--theme-pause-dark);
 
-  clip-path: polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%);
+  clip-path: polygon(23.9% 94.4%, 0% 9.4%, 100% 0%, 74.6% 100%);
 
   cursor: grab;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 20px;
+  width: 16px;
   height: 28px;
   background: var(--theme-pause-dark);
   border: none;
   border-radius: 0;
-  clip-path: polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%);
+  clip-path: polygon(23.9% 94.4%, 0% 9.4%, 100% 0%, 74.6% 100%);
   cursor: grab;
 }
 
@@ -392,6 +391,9 @@ input[type="range"]::-moz-range-track {
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  width: 354px;
+  height: 319px;
 }
 
 #hud-static {

@@ -26,5 +26,10 @@ export let DEFAULTS = {
   tickInterval : 0.1,
   slideReward : 10,
   slideMissThreshold : 0.25,
-  globalOffset : 0
 };
+
+export let DEFAULTS_SETTINGS = {
+  musicVolume : 90,
+  hitSoundVolume : 80,
+  globalOffset : 0
+}

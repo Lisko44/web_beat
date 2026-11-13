@@ -27,6 +27,36 @@ class UiManager {
         this.staticHud = document.getElementById('hud-static');
     }
 
+    bindSlider({ sliderId, valueId, initialValue, onInput, format = (v) => v }) {
+        const slider = document.getElementById(sliderId);
+        const display = document.getElementById(valueId);
+        if (!slider || !display) return;
+ 
+        if (initialValue !== undefined) {
+        slider.value = initialValue;
+        }
+
+        const render = () => {
+        const min = Number(slider.min) || 0;
+        const max = Number(slider.max) || 100;
+        const val = Number(slider.value);
+
+        const progress = ((val - min) / (max - min)) * 100;
+        slider.style.setProperty('--progress', `${progress}%`);
+
+        display.textContent = format(val);
+        };
+
+        slider.addEventListener('input', () => {
+        render();
+        if (typeof onInput === 'function') {
+            onInput(Number(slider.value));
+        }
+        });
+
+        render();
+    }
+
     hideElement(element) {
         element.classList.add('hidden');
         element.classList.remove('active');

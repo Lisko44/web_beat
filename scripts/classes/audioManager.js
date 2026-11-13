@@ -1,3 +1,5 @@
+import { settings } from '../classes/settingsManager.js';
+
 export class AudioManager {
   constructor() {
     this.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -81,7 +83,7 @@ export class AudioManager {
     source.start(0);
   }
 
-vinylStop(duration = 3.0) {
+  vinylStop(duration = 3.0) {
     if (!this.isPlaying || !this.source) return;
 
     const now = this.ctx.currentTime;
@@ -140,7 +142,7 @@ vinylStop(duration = 3.0) {
     this.trackGain.gain.cancelScheduledValues(now);
     this.trackGain.gain.setValueAtTime(0, now);
 
-    this.trackGain.gain.linearRampToValueAtTime(1, now + fadeDuration);
+    this.trackGain.gain.linearRampToValueAtTime(Math.max(0, Math.min(1, settings.get('musicVolume') / 100)), now + fadeDuration);
 
     this.source.connect(this.trackGain);
 
