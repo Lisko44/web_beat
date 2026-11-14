@@ -25,6 +25,10 @@ class UiManager {
 
         //other
         this.staticHud = document.getElementById('hud-static');
+
+        //sliders
+        this.sliderOffset = document.getElementById('offset-range');
+        this.sliderOffsetText = document.getElementById('slider-offset-text');
     }
 
     bindSlider({ sliderId, valueId, initialValue, onInput, format = (v) => v }) {
@@ -33,7 +37,7 @@ class UiManager {
         if (!slider || !display) return;
  
         if (initialValue !== undefined) {
-        slider.value = initialValue;
+            slider.value = initialValue;
         }
 
         const render = () => {
@@ -65,6 +69,14 @@ class UiManager {
     showElement(element) {
         element.classList.add('active');
         element.classList.remove('hidden');
+    }
+
+    makeElementActive(element) {
+        element.classList.remove('inactive-pointers')
+    }
+
+    makeElementInactive(element) {
+        element.classList.add('inactive-pointers')
     }
 
     openModal(element) {

@@ -66,6 +66,8 @@ body {
   animation: flashEffect 0.3s ease-out forwards;
 }
 
+
+
 .title-content.fade-out-zoom {
   transform: scale(1.6);   
   opacity: 0;             
@@ -125,6 +127,11 @@ body {
 .is-paused.hud-overlay {
   opacity: 0.25 !important;            
   pointer-events: none; 
+}
+
+.inactive-pointers {
+  pointer-events: none;
+  opacity: 30;
 }
 
 /* GAME FIELD */
@@ -375,6 +382,11 @@ input[type="range"]::-moz-range-track {
   height: 8px;
 }
 
+input[type="range"]:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .background-rect {
   position: absolute;
   top: 50%;
@@ -402,7 +414,18 @@ input[type="range"]::-moz-range-track {
 
 .svg-btn {
   background: transparent;
-  border: none
+  border: none;
+  cursor: pointer;
+
+  transition: transform 0.15s ease;
+}
+
+.svg-btn:hover {
+  transform: scale(1.1);
+}
+
+.svg-btn:active {
+  transform: scale(0.95);
 }
 
 .icon-btn img {
@@ -423,16 +446,16 @@ input[type="range"]::-moz-range-track {
 
 #settings-btn {
   position: fixed;
-  right: 25px;
-  bottom: 25px;
+  right: 5px;
+  bottom: 5px;
   z-index: 300;
-  transform-origin: bottom right;
 
   scale: 0.7;
 }
 
 #setting-screen {
   position: absolute;
+  z-index: 188;
 }
 
 .setting-slider {
@@ -440,6 +463,11 @@ input[type="range"]::-moz-range-track {
 
   font-family: 'Occult', sans-serif;
   font-size: 1.5rem;
+}
+
+.slider-header:has(input:disabled) {
+  opacity: 0.4;
+  pointer-events: none
 }
 
 #results-screen {

@@ -22,8 +22,6 @@ let grade = null;
 
 let cheat = false;
 
-let hitSounds = false;
-
 let pressedNotes = [];
 
 let selectedTrack = null;
@@ -219,7 +217,7 @@ uiManager.bindSlider({
 uiManager.bindSlider({
   sliderId: 'offset-range',
   valueId: 'offset-value',
-  initialValue: settings.get('offset'),
+  initialValue: settings.get('globalOffset'),
   format: (val) => `${val > 0 ? '+' : ''}${val} ms`,
   onInput: (val) => {
     settings.set('globalOffset', val);
@@ -227,7 +225,9 @@ uiManager.bindSlider({
 });
 
 settingsBtn.addEventListener('click', () => {
-if (uiManager.isModalOpen()) {
+  //quick fix for lead time pause
+  if (songTime < 0) return;
+  if (uiManager.isModalOpen()) {
     uiManager.closeModal();
     return;
   }
@@ -567,7 +567,7 @@ function handleGameplayKeyDown(event) {
     notePress(trackPos);
     slidePress(trackPos);
     keyFlash(event.code);
-    if (hitSounds) audioManager.playSFX('hit_sound', 2.0);
+    audioManager.playSFX('hit_sound', settings.get('hitSoundVolume') / 100);
   }
 }
 
@@ -754,9 +754,15 @@ function update(deltaTime) {
       break;
     case GameState.SONG_SELECT :
       document.getElementById('song-select-screen').classList.add('active');
+      //that feels ugly
+      uiManager.sliderOffsetText.textContent = 'Audio offset'
+      uiManager.sliderOffset.disabled = false;
       break;      
     case GameState.PLAYING :
       hideAllExclude(null);
+      //that too
+      uiManager.sliderOffsetText.textContent = 'Audio offset (Unavailable during gameplay)'
+      uiManager.sliderOffset.disabled = true;
       break;
     }
 
@@ -776,9 +782,10 @@ function update(deltaTime) {
 
   const safeDelta = Math.min(deltaTime, 0.1);
 
+  // that a crime, but it works for now
   const offsetSec = (settings.get('globalOffset') || 0) / 1000;
 
-  if (songTime < 0) {
+  if (songTime <= offsetSec) {
     songTime += safeDelta;
 
     if (songTime >= offsetSec && !audioManager.isPlaying) {

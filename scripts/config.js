@@ -29,7 +29,7 @@ export let DEFAULTS = {
 };
 
 export let DEFAULTS_SETTINGS = {
-  musicVolume : 90,
-  hitSoundVolume : 80,
+  musicVolume : 80,
+  hitSoundVolume : 25,
   globalOffset : 0
 }
