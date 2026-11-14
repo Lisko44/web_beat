@@ -324,11 +324,11 @@ body {
 }
 
 #voodoo-remix-card {
-  --card-bg: #f79b24;
-  --card-placeholder: #b4731d;
-  --card-main-font: #111111;
-  --card-minor-font: #7c4f15;
-  --card-artist-font: #1a1a1a;
+  --card-bg: #7569e9;
+  --card-placeholder: #564eb3;
+  --card-main-font: #0a0a0a;
+  --card-minor-font: #2c265a;
+  --card-artist-font: #131313;
 }
 
 /* UI */
