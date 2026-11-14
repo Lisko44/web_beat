@@ -16,9 +16,11 @@ let currentMap = null;
 let currentBPM = 0;
 let songTime = 0.0;
 let currentNoteIndex = 0;
-let scrollSpeed = DEFAULTS.scrollSpeed;
+let scrollSpeed = settings.get('scrollSpeed');
 let isEditing = false;
 let grade = null;
+
+let isFinished = false;
 
 let cheat = false;
 
@@ -139,8 +141,9 @@ await Promise.all([
   audioManager.loadSFX('lvl_change_backward', '../assets/sounds/lvl_change_backward.wav'),
   audioManager.loadSFX('lvl_change_forward', '../assets/sounds/lvl_change_forward.wav'),
   audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav'),
+  audioManager.loadSFX('end_lvl', '../assets/sounds/end_lvl.wav'),
   audioManager.loadSFX('title_screen', '../assets/sounds/title_screen.wav'),
-  audioManager.loadSFX('hit_sound', '../assets/sounds/metronome.wav')
+  audioManager.loadSFX('hit_sound', '../assets/sounds/hit_sound.wav')
 ]);
 
 updateCarousel()
@@ -501,9 +504,10 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
-    if (scrollSpeed >= 1200) return;
+    if (settings.get('scrollSpeed') >= 1200) return;
 
-    scrollSpeed += 100
+    settings.set('scrollSpeed', settings.get('scrollSpeed') + 100)
+    scrollSpeed = settings.get('scrollSpeed')
 
     scrollSpeedElement.classList.remove('fade-out');
 
@@ -514,9 +518,10 @@ window.addEventListener('keydown', (event) => {
     if (event.repeat) {
       return;
     }
-    if (scrollSpeed <= 100) return;
+    if (settings.get('scrollSpeed') <= 100) return;
 
-    scrollSpeed -= 100
+    settings.set('scrollSpeed', settings.get('scrollSpeed') - 100)
+    scrollSpeed = settings.get('scrollSpeed')
     
     scrollSpeedElement.classList.remove('fade-out');
 
@@ -643,6 +648,7 @@ async function initialization(sConfig) {
   hp = 100;  
   score = 0;
   combo = 0;
+  isFinished = false;
   console.log(sConfig)
 
   if (!notePool) {
@@ -778,7 +784,14 @@ function update(deltaTime) {
     hp = 100
   }
 
-  if (songTime >= currentMap.length) result();
+  if (songTime >= currentMap.length && !isFinished) {
+    isFinished = true;
+    audioManager.playSFX('end_lvl', 0.5)
+    uiManager.flashBG(0.25, 2000);
+    setTimeout(() => {
+      result();
+    }, 450);
+  }
 
   const safeDelta = Math.min(deltaTime, 0.1);
 
@@ -1113,7 +1126,7 @@ function result() {
   grade = scoreManager.grade
   console.log('grade is ' + grade)
 
-  audioManager._stopSource(1.5)
+  audioManager._stopSource(1.4)
   disableGameplayListeners()
   isPlaying = false;
 }

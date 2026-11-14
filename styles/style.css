@@ -195,6 +195,18 @@ body {
   transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+/* EFFECTS */
+
+#flash-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #f3f3f3; 
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  will-change: opacity;
+}
+
 /* POLAROID CARDS */
 
 .polaroid-card {

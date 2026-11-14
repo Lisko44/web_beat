@@ -25,10 +25,25 @@ class UiManager {
 
         //other
         this.staticHud = document.getElementById('hud-static');
+        this.flashElement = document.getElementById('flash-overlay');
 
         //sliders
         this.sliderOffset = document.getElementById('offset-range');
         this.sliderOffsetText = document.getElementById('slider-offset-text');
+    }
+
+    flashBG(intensity = 0.25, duration = 120) {
+        this.flashElement.animate(
+            [
+            { opacity: intensity },
+            { opacity: 0 }
+            ],
+            {
+            duration: duration,
+            easing: 'ease-out',
+            fill: 'forwards'
+            }
+        );
     }
 
     bindSlider({ sliderId, valueId, initialValue, onInput, format = (v) => v }) {

@@ -14,8 +14,6 @@ export const SONGS = {
 };
 
 export let DEFAULTS = {
-  scrollSpeed: 400,
-  
   HIT_WINDOWS : [
   { name: 'Perfect', threshold: 15, score: 300 },
   { name: 'Great',   threshold: 35, score: 100 },
@@ -31,5 +29,6 @@ export let DEFAULTS = {
 export let DEFAULTS_SETTINGS = {
   musicVolume : 80,
   hitSoundVolume : 25,
-  globalOffset : 0
+  globalOffset : 0,
+  scrollSpeed: 400
 }
