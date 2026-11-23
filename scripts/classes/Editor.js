@@ -2,6 +2,7 @@ import { Note } from './Note.js';
 import { Pool } from './pool.js';
 import { BeatLine } from './BeatLine.js';
 import { SlideNote } from './slide_note.js';
+import { uiManager } from './uiManager.js';
 
 export class Editor {
     constructor(audioElement) {
@@ -71,6 +72,12 @@ export class Editor {
         this.isActive = true;
 
         this.genBeatGrid();
+
+        uiManager.openModal(uiManager.noticeEditorScreen)
+
+        uiManager.noticeEditorScreen.addEventListener('click', () => {
+          uiManager.closeModal(uiManager.noticeEditorScreen)
+        }, { once: true });
 
         window.addEventListener('keydown', this.onKeyDown);
         window.addEventListener('wheel', this.onWheel);
@@ -453,6 +460,7 @@ export class Editor {
     }
 
     handleMouseUp(e) {
+        if (uiManager.isModalOpen()) return;
         if (e.button === 0) {
             if (e.button === 0 && this.activeHold) {
 
@@ -510,6 +518,7 @@ export class Editor {
     }
 
     handleMouseDown(e) {
+        if (uiManager.isModalOpen()) return;
         if (e.button === 0) {
             // лкм
             if (e.repeat) {

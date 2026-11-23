@@ -1,18 +1,2697 @@
 {
   "title": "Particles Art",
   "artist": "Virtual Self",
-  "bpm": 174,
-  "length": 120,
+  "bpm": 175,
+  "length": 105,
   "damage": 10,
   "restore": 2,
   "path": "",
   "slide_reward": 1,
-  "audioPath": "./assets/music/VirtualSelf-ParticlesArt.mp3",
+  "audioPath": "./assets/music/VirtualSelf-ParticlesArt.wav",
   "themeColor1": "#7569e9",
   "themeColor2": "#3c367f",
   "themeHover": "#8275ec",
   "themePlaceholder": "#564eb3",
   "notes": [
-
+    {
+      "time": 0.8453438023158482,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 1.0285714285714285,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 1.2000000000000002,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 2.2285714285714286,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 2.4,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 2.571428571428571,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 3.9428571428571413,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 4.8,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 5.314285714285715,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 5.485714285714287,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 5.657142857142858,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 6.685714285714289,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 6.85714285714286,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 7.028571428571432,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 8.057142857142862,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 8.228571428571433,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 8.400000000000004,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0.6857142857142833,
+      "time": 8.571428571428575
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 9.257142857142858
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 9.257142857142858
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 9.942857142857141
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 9.942857142857141
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 10.628571428571425
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 10.628571428571425
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 10.971428571428566
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 11.142857142857137
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 11.314285714285708
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 11.485714285714279
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 11.485714285714279
+    },
+    {
+      "track": "KeyK",
+      "duration": 1.3714285714285666,
+      "time": 11.485714285714279
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 12.514285714285723
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 12.685714285714274
+    },
+    {
+      "track": "KeyJ",
+      "duration": 1.3714285714285666,
+      "time": 12.857142857142845
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 12.857142857142867
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 13.028571428571416
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 13.88571428571427
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 14.057142857142841
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 14.228571428571412
+    },
+    {
+      "track": "KeyK",
+      "duration": 3.4285714285714217,
+      "time": 14.22857142857144
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 14.399999999999983
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 14.571428571428553
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 14.914285714285695
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 15.085714285714266
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 15.257142857142838
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 15.42857142857141
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 15.59999999999998
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 15.771428571428551
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 15.942857142857122
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 16.114285714285693
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 16.285714285714263
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 16.457142857142834
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 16.628571428571405
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 16.799999999999976
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 17.142857142857117
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 17.31428571428569
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 17.48571428571426
+    },
+    {
+      "track": "KeyD",
+      "duration": 1.3714285714285666,
+      "time": 17.657142857142862
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 18.514285714285684
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 18.685714285714255
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 18.857142857142826
+    },
+    {
+      "track": "KeyK",
+      "duration": 1.3714285714285666,
+      "time": 19.02857142857143
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 19.71428571428568
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 19.88571428571425
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 20.05714285714282
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 20.228571428571392
+    },
+    {
+      "track": "KeyD",
+      "duration": 2.742857142857133,
+      "time": 20.399999999999995
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 21.085714285714246
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 21.77142857142853
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 22.285714285714242
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 22.799999999999955
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 22.971428571428525
+    },
+    {
+      "time": 23.142857142857096,
+      "track": "KeyK",
+      "duration": 1.3714285714285666
+    },
+    {
+      "time": 23.142857142857096,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 24.171428571428542
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 24.342857142857092
+    },
+    {
+      "track": "KeyJ",
+      "duration": 1.3714285714285666,
+      "time": 24.514285714285663
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 24.514285714285684
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 24.685714285714234
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 25.542857142857088
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 25.71428571428566
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 25.88571428571423
+    },
+    {
+      "track": "KeyK",
+      "duration": 3.4285714285714217,
+      "time": 25.885714285714258
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 26.0571428571428
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 26.22857142857137
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 26.571428571428513
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 26.742857142857083
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 26.914285714285654
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 27.085714285714225
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 27.257142857142796
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 27.428571428571367
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 27.599999999999937
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 27.77142857142851
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 27.94285714285708
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 28.11428571428565
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 28.28571428571422
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 28.45714285714279
+    },
+    {
+      "time": 28.628571428571362,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 28.799999999999933,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 28.971428571428504,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "track": "KeyD",
+      "duration": 1.3714285714285666,
+      "time": 29.31428571428568
+    },
+    {
+      "time": 29.99999999999993,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 30.1714285714285,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 30.34285714285707,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "track": "KeyK",
+      "duration": 1.3714285714285666,
+      "time": 30.685714285714248
+    },
+    {
+      "time": 31.199999999999925,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 31.371428571428496,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 31.542857142857066,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 31.714285714285637,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 32.05714285714278,
+      "track": "KeyD",
+      "duration": 0.8571428571428541
+    },
+    {
+      "time": 32.91428571428563,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 32.91428571428563,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 33.77142857142849,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 33.94285714285706,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 34.11428571428563,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 34.2857142857142,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 34.45714285714277
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 34.62857142857134
+    },
+    {
+      "time": 34.62857142857138,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 34.79999999999991
+    },
+    {
+      "time": 34.97142857142852,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 35.14285714285705,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 35.31428571428566,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 35.485714285714195,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 35.657142857142766,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 36.17142857142848,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 36.34285714285705,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 36.51428571428562,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 36.68571428571419,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 36.85714285714276,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 37.02857142857133,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 37.542857142857045,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 37.714285714285616,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 37.88571428571419,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 38.05714285714276,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 38.22857142857133,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 38.3999999999999,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 38.91428571428561,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 39.25714285714275,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 39.428571428571324,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 39.599999999999895,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 39.771428571428466,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 39.94285714285704,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 40.28571428571418,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 40.62857142857132,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 40.79999999999989,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 40.97142857142846,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 41.14285714285703,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 41.657142857142745,
+      "track": "KeyF",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 42.17142857142846,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 42.34285714285703,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 42.5142857142856,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 42.68571428571417,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 42.85714285714274,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 43.02857142857131,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 43.19999999999988,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 43.37142857142845,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 43.542857142857024,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 43.714285714285595,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 43.885714285714165,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 44.057142857142736,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 44.22857142857131,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 44.39999999999988,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 44.57142857142845,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 44.74285714285702,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 44.91428571428559,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 45.08571428571416,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 45.25714285714273,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 45.25714285714273,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 45.59999999999987,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 45.59999999999991,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 45.771428571428444,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 45.942857142857015,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 45.94285714285705,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 46.114285714285586,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 46.28571428571416,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 46.28571428571419,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 46.45714285714273,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 46.6285714285713,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 46.628571428571334,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 46.971428571428476,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 47.14285714285701,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 47.31428571428558,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 47.31428571428562,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 47.48571428571415,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 47.65714285714272,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 47.65714285714276,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 47.828571428571294,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 47.999999999999865,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 47.9999999999999,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 48.34285714285704,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 48.51428571428558,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 48.68571428571415,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 48.685714285714184,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 48.85714285714272,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 49.02857142857129,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 49.028571428571325,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 49.19999999999986,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 49.37142857142847,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 49.71428571428561,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 49.885714285714144,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 50.05714285714275,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 50.39999999999986,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 50.39999999999989,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 50.57142857142843,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 50.742857142857,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 50.742857142857034,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 51.08571428571414,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 51.085714285714175,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 51.42857142857128,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 51.42857142857128,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 51.59999999999985,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 51.77142857142842,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 51.77142857142846,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 51.942857142856994,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 52.114285714285565,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 52.114285714285565,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 52.285714285714135,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 52.457142857142706,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 52.45714285714274,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 52.62857142857128,
+      "track": "KeyJ",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 52.79999999999988,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 53.14285714285699,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 53.142857142857025,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 53.31428571428556,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 53.48571428571413,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 53.48571428571417,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 53.6571428571427,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 53.82857142857127,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 53.82857142857131,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 53.999999999999844,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 54.171428571428415,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 54.17142857142845,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 54.342857142856985,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 54.514285714285556,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 54.51428571428559,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 54.68571428571413,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 54.8571428571427,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 54.85714285714273,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 56.228571428571264,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 56.228571428571264,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 56.399999999999835,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 56.571428571428406,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 56.74285714285698,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 56.91428571428558,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 56.91428571428558,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 57.08571428571412,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 57.25714285714269,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 57.42857142857126,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 57.59999999999983,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 57.59999999999983,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 58.11428571428554,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 58.285714285714114,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 58.285714285714114,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 58.457142857142685,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 58.628571428571256,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 58.79999999999983,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 58.9714285714284,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 58.9714285714284,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 58.9714285714284,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 59.48571428571411,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 59.65714285714268,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 59.65714285714268,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 59.82857142857125,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 59.99999999999982,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 60.17142857142839,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 60.342857142856964,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 60.342857142856964,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 60.85714285714268,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 61.02857142857128,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 61.02857142857128,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 61.37142857142839,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 61.54285714285696,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 61.71428571428553,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 61.71428571428553,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 61.71428571428553,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 61.8857142857141,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 62.22857142857124,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 62.39999999999985,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 62.39999999999985,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 62.571428571428385,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 62.742857142856955,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 62.914285714285526,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 63.0857142857141,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 63.0857142857141,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 63.25714285714267,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 63.59999999999981,
+      "track": "KeyK",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 63.771428571428416,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 63.771428571428416,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 64.11428571428553,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 64.2857142857141,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 64.45714285714268,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 64.45714285714268,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 64.62857142857126,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 64.79999999999984,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 64.97142857142842,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 65.142857142857,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 65.142857142857,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 65.31428571428557,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 65.48571428571415,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 65.65714285714273,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 65.82857142857131,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 65.82857142857131,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 65.99999999999989,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 66.17142857142846,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 66.34285714285704,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 66.51428571428562,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 66.51428571428562,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 66.6857142857142,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 66.85714285714278,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 67.02857142857135,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 67.19999999999993
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 67.19999999999993
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 67.37142857142851
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 67.54285714285707
+    },
+    {
+      "time": 67.54285714285709,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 67.71428571428564
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 67.88571428571424
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 67.88571428571424
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 68.0571428571428
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 68.22857142857136
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 68.39999999999992
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 68.5714285714285
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 68.5714285714285
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 69.0857142857142
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 69.25714285714278
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 69.25714285714278
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 69.42857142857136
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 69.59999999999992
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 69.77142857142849
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 69.94285714285706
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 69.94285714285706
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 69.94285714285706
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 70.45714285714277
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 70.62857142857135
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 70.62857142857135
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 70.79999999999993
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 70.97142857142849
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 71.14285714285705
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 71.31428571428563
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 71.31428571428563
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 71.82857142857134
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 71.99999999999994
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 71.99999999999994
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 72.34285714285706
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 72.51428571428562
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 72.6857142857142
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 72.6857142857142
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 72.6857142857142
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 72.85714285714278
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 73.1999999999999
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 73.37142857142851
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 73.37142857142851
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 73.54285714285706
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 73.71428571428562
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 73.88571428571419
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 74.05714285714276
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 74.05714285714276
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 74.22857142857134
+    },
+    {
+      "track": "KeyK",
+      "duration": 0.34285714285714164,
+      "time": 74.57142857142847
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 74.74285714285708
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 74.74285714285708
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 75.0857142857142
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 75.25714285714278
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 75.42857142857136
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 75.42857142857136
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 75.59999999999994
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 75.77142857142852
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 75.9428571428571
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 76.11428571428567
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 76.11428571428567
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 76.28571428571425
+    },
+    {
+      "track": "KeyF",
+      "duration": 0,
+      "time": 76.45714285714283
+    },
+    {
+      "track": "KeyJ",
+      "duration": 0,
+      "time": 76.6285714285714
+    },
+    {
+      "track": "KeyK",
+      "duration": 0,
+      "time": 76.79999999999998
+    },
+    {
+      "track": "KeyD",
+      "duration": 0,
+      "time": 76.79999999999998
+    },
+    {
+      "time": 77.14285714285694,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 77.31428571428603,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 77.48571428571461,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 77.65714285714319,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 77.82857142857176,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 78.00000000000034,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 78.17142857142892,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 78.17142857142892,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 78.17142857142892,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 78.3428571428575,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 78.51428571428607,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 78.85714285714265,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 78.85714285714265,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 79.02857142857181,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 79.20000000000039,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 79.37142857142896,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 79.54285714285754,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 79.54285714285754,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 79.8857142857147,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 80.05714285714328,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 80.22857142857185,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 80.22857142857185,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 80.40000000000043,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 80.57142857142901,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 80.74285714285759,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 80.91428571428617,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 80.91428571428617,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 81.08571428571474,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 81.08571428571474,
+      "track": "KeyJ",
+      "duration": 0.5142857142857338
+    },
+    {
+      "time": 81.25714285714332,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 81.4285714285719,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 81.60000000000048,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 81.60000000000048,
+      "track": "KeyK",
+      "duration": 0.5142857142857338
+    },
+    {
+      "time": 81.77142857142906,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 81.94285714285763,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 81.94285714285763,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 82.11428571428621,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 82.28571428571479,
+      "track": "KeyF",
+      "duration": 0.6857142857143117
+    },
+    {
+      "time": 82.28571428571479,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 82.45714285714337,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 82.62857142857195,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 82.80000000000052,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 82.9714285714291,
+      "track": "KeyD",
+      "duration": 0.34285714285715585
+    },
+    {
+      "time": 82.9714285714291,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 83.14285714285768,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 83.31428571428626,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 83.48571428571483,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 83.48571428571483,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 83.65714285714341,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 83.65714285714341,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 83.82857142857199,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 84.00000000000057,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 84.17142857142915,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 84.34285714285772,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 84.34285714285772,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 84.5142857142863,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 84.68571428571488,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 84.85714285714346,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 85.02857142857204,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 85.02857142857204,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 85.37142857142919,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 85.54285714285777,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 85.71428571428635,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 85.71428571428635,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 85.88571428571493,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 86.40000000000066,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 86.40000000000066,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 86.7428571428569,
+      "track": "KeyF",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 86.7428571428569,
+      "track": "KeyJ",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.08571428571405,
+      "track": "KeyD",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.08571428571405,
+      "track": "KeyK",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.42857142857119,
+      "track": "KeyF",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.42857142857119,
+      "track": "KeyJ",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.77142857142833,
+      "track": "KeyK",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 87.77142857142833,
+      "track": "KeyD",
+      "duration": 0.34285714285714164
+    },
+    {
+      "time": 88.45714285714261,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 88.4571428571436,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 88.80000000000075,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 88.97142857142933,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 89.1428571428569,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 89.1428571428569,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 89.48571428571506,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 89.82857142857222,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 89.82857142857222,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 90.17142857142937,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 90.34285714285795,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 90.51428571428653,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 90.51428571428653,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 90.85714285714369,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 91.20000000000084,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 91.20000000000084,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 91.542857142858,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 91.71428571428658,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 91.88571428571515,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 91.88571428571515,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 92.05714285714373,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 92.22857142857231,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 92.40000000000089,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 92.57142857142946,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 92.74285714285804,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 92.91428571428662,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 92.91428571428662,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 93.0857142857152,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 93.0857142857152,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 93.25714285714378,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 93.25714285714378,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 93.42857142857235,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 93.60000000000093,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 93.77142857142951,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 93.94285714285809,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 94.11428571428667,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 94.28571428571524,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 94.45714285714382,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 94.6285714285724,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 94.6285714285724,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 94.80000000000098,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 94.97142857142956,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 95.14285714285813,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 95.31428571428671,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 95.31428571428671,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 95.48571428571529,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 95.65714285714387,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 95.82857142857245,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 96.00000000000102,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 96.00000000000102,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 96.34285714285818,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 96.51428571428676,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 96.68571428571533,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 96.68571428571533,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 97.02857142857249,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 97.20000000000107,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 97.37142857142965,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 97.37142857142965,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 97.54285714285822,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 97.7142857142868,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 97.88571428571538,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 97.88571428571538,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 98.05714285714396,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 98.22857142857254,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 98.40000000000111,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 98.40000000000111,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 98.57142857142969,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 98.57142857142969,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 98.74285714285827,
+      "track": "KeyD",
+      "duration": 0.6857142857143117
+    },
+    {
+      "time": 98.74285714285827,
+      "track": "KeyK",
+      "duration": 0.6857142857143117
+    },
+    {
+      "time": 99.42857142857258,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 99.42857142857258,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 99.77142857142974,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 99.94285714285832,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 100.1142857142869,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 101.14285714285836,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 101.31428571428694,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 101.48571428571552,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 102.3428571428584,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 102.51428571428698,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 102.68571428571556,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 102.85714285714414,
+      "track": "KeyJ",
+      "duration": 0
+    },
+    {
+      "time": 104.22857142857276,
+      "track": "KeyK",
+      "duration": 0
+    },
+    {
+      "time": 104.22857142857276,
+      "track": "KeyD",
+      "duration": 0
+    },
+    {
+      "time": 104.22857142857276,
+      "track": "KeyF",
+      "duration": 0
+    },
+    {
+      "time": 104.22857142857276,
+      "track": "KeyJ",
+      "duration": 0
+    }
   ]
 }

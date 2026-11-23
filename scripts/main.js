@@ -214,6 +214,7 @@ uiManager.bindSlider({
   initialValue: settings.get('musicVolume'),
   onInput: (val) => {
     settings.set('musicVolume', val);
+    audioManager.changeVolume(val)
   }
 });
 
@@ -235,7 +236,7 @@ settingsBtn.addEventListener('click', () => {
     return;
   }
 
-  if (currentGameState === GameState.PLAYING) {
+  if (currentGameState === GameState.PLAYING && !isEditing) {
     pause();
   }
 

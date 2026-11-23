@@ -128,6 +128,11 @@ export class AudioManager {
     }
   }
 
+  changeVolume(volume) {
+    const now = this.ctx.currentTime;
+    this.trackGain.gain.linearRampToValueAtTime(Math.max(0, Math.min(1, settings.get('musicVolume') / 100)), now);
+  }
+
   play(fadeDuration = 0.02) {
     if (this.isPlaying || !this.buffer) return;
 

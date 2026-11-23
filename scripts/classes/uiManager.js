@@ -22,6 +22,7 @@ class UiManager {
         this.settingsScreen = document.getElementById('setting-screen');
         this.tipsScreen = document.getElementById('tips-screen');
         this.pauseScreen = document.getElementById('pause-screen');
+        this.noticeEditorScreen = document.getElementById('notice-editor-screen');
 
         //other
         this.staticHud = document.getElementById('hud-static');
