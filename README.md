@@ -1,2 +1,36 @@
-# web_beat
-simple 2d browser rhythm game
+## web:Rhythm
+
+web:Rhythm is a simple 2D rhythm game for the browser
+
+![Gameplay Preview](preview.gif)
+
+This is my first coding project so... this is messy. But refactoring is coming in 1.0 version
+
+---
+
+## 🚀 Try it by yourself
+
+### Play in Browser
+Play the latest build online: **[Play Demo](https://your-username.github.io/repo-name)**
+
+---
+
+## 🎮 Gameplay & Mechanics
+ 
+- **Audio-Visual Synchronization:** Gameplay logic tied strictly to audio timer to avoid desync and millisecond delta-time to make it feels visually smooth
+- **Precision Scoring:** Accuracy-based hit windows (`Perfect`, `Great`, `Good`, `Miss` and etc)
+- **Dynamic Charting:** Beatmaps parsed from custom config files (JSON)
+
+---
+
+## 🛠 Tech Stack
+
+- **Core:** Pure JS
+- **Audio Processing:** Web Audio API
+
+---
+
+## 📄 License
+
+- **Source Code:** Licensed under the [MIT License](LICENSE).
+- **Audio:** Used for non-commercial educational purposes. All rights belong to the original artists.
