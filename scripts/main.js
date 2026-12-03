@@ -55,6 +55,7 @@ const cyberiaLyr3PATH = '../assets/maps/CyberiaLyr3.json'
 //cards
 const cyberiaCard = document.getElementById('cyberia-card');
 const voodooRemixCard = document.getElementById('voodoo-remix-card');
+const EditorCard = document.getElementById('editor-card');
 
 const audioManager = new AudioManager();
 const scoreManager = new ScoreManager();
@@ -85,6 +86,10 @@ const editor = new Editor(audioManager);
 editor.onExit = () => {
     isEditing = false;
     enableGameplayListeners()
+    hintsGroup.classList.remove('hidden');
+
+    setGameState(GameState.SONG_SELECT);
+
     console.log('isEditing:', isEditing)
 };
 
@@ -188,6 +193,14 @@ if (voodooRemixCard) {
   });
 }
 
+if (EditorCard) {
+  EditorCard.addEventListener('click', () => {
+    if (!EditorCard.classList.contains('active')) return;
+    setGameState(GameState.PLAYING);
+    startEditorMode();
+  });
+}
+
 const retryBtnDeath = document.querySelector('.death-retry-btn');
 const exitBtnDeath = document.querySelector('.death-exit-btn');
 
@@ -226,6 +239,16 @@ uiManager.bindSlider({
   onInput: (val) => {
     settings.set('globalOffset', val);
   }
+});
+
+tipsBtn.addEventListener('click', () => {
+  if (!isEditing) return;
+  if (uiManager.isModalOpen()) {
+    uiManager.closeModal();
+    return;
+  }
+
+  uiManager.openModal(uiManager.tipsScreen);
 });
 
 settingsBtn.addEventListener('click', () => {
@@ -488,19 +511,7 @@ function keyFlashOut(track) {
 //key listeners
 
 window.addEventListener('keydown', (event) => {
-  if (event.code === 'BracketRight') {
-    if (event.repeat) {
-      return;
-    }
-    if (isEditing === true) {
-      return;
-    } else {
-      isEditing = true;
-      startEditorMode()
-      console.log('isEditing', isEditing)
-    }
-  }
-
+  if (isEditing) return;
   if (event.code === 'ArrowUp') {
     if (event.repeat) {
       return;
@@ -1078,13 +1089,15 @@ async function startGame(songConfig) {
 async function startEditorMode() {
   try {
       disableGameplayListeners()
-      const response = await fetch(currentMap.path);
+      const response = await fetch('./assets/maps/editorMap.json');
       const mapData = await response.json();
 
-      slidePool.reset();
-      notePool.reset();
-      beatLinePool.reset();
-
+      if (slidePool) {
+        slidePool.reset();
+        notePool.reset();
+        beatLinePool.reset();        
+      }
+      
       audioManager._stopSource()
 
       await audioManager.load(mapData.audioPath);
@@ -1095,8 +1108,10 @@ async function startEditorMode() {
       editor.currentMap = mapData
 
       hudOverlay.classList.add('hidden');
+      hintsGroup.classList.add('hidden');
 
       editor.enter();
+      isEditing = true;
       
       lastTime = 0;
       requestAnimationFrame(gameLoop);

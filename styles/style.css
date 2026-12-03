@@ -136,6 +136,37 @@ body {
 
 /* MODAL WINDOWS */
 
+#background-rect-notice-editor {
+  height: 570px;
+}
+
+
+.controls-editor-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  justify-content: center;
+}
+
+.controls-editor-container span{
+  display: block;
+
+  text-align: center;
+
+  z-index: 201;
+
+  font-size: 1.1rem;
+}
+
+#tips-screen {
+  position: absolute;
+  justify-content: center;
+
+  z-index: 100;
+}
+
 #notice-editor-screen {
   position: absolute;
   justify-content: center;
@@ -148,7 +179,6 @@ body {
   flex-direction: column;
 
   width: 400px;
-  height: 300px;
 
   z-index: 300;
 
@@ -174,6 +204,8 @@ body {
 }
 
 .notice-header {
+  z-index: 201;
+
   text-align: center;
 }
 
@@ -496,9 +528,10 @@ input[type="range"]:disabled {
 #tips-editor-btn {
   position: fixed;
 
-  padding: 25px;
-  transform-origin: top left;
-  z-index: 100;
+  z-index: 101;
+
+  left: 5px;
+  top: 5px;
 
   scale: 0.7;
 }
@@ -507,14 +540,14 @@ input[type="range"]:disabled {
   position: fixed;
   right: 5px;
   bottom: 5px;
-  z-index: 300;
+  z-index: 102;
 
   scale: 0.7;
 }
 
 #setting-screen {
   position: absolute;
-  z-index: 188;
+  z-index: 101;
 }
 
 .setting-slider {

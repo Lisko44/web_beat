@@ -10,6 +10,12 @@ export const SONGS = {
     artist: 'Virtual Self',
     mapPath: '../assets/maps/ParticlesArt.json',
     audioPath: '../assets/music/VirtualSelf-ParticlesArt.wav'
+  },
+  editorMap: {
+    title: 'Editor Map',
+    artist: 'Editor',
+    mapPath: '../assets/maps/editorMap.json',
+    audioPath: '../assets/music/Sewerslvt-CyberiaLyr3.mp3'
   }
 };
 

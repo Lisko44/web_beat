@@ -73,7 +73,12 @@ export class Editor {
 
         this.genBeatGrid();
 
-        uiManager.openModal(uiManager.noticeEditorScreen)
+        uiManager.sliderOffsetText.textContent = 'Audio offset (Unavailable during gameplay)'
+        uiManager.sliderOffset.disabled = true;
+
+        uiManager.openModal(uiManager.noticeEditorScreen);
+
+        uiManager.showElement(uiManager.btnTips);
 
         uiManager.noticeEditorScreen.addEventListener('click', () => {
           uiManager.closeModal(uiManager.noticeEditorScreen)
@@ -89,7 +94,6 @@ export class Editor {
         
     update(deltaTime) {
         if (!this.isActive) return;
-
         const currentSongTime = this.currentTime;
 
         if (!this.audio.paused) {
@@ -281,6 +285,12 @@ export class Editor {
 
     exit() {
         this.isActive = false;
+
+        uiManager.sliderOffsetText.textContent = 'Audio offset'
+        uiManager.sliderOffset.disabled = false;
+
+        uiManager.hideElement(uiManager.btnTips);
+
         window.removeEventListener('keydown', this.onKeyDown);
         window.removeEventListener('wheel', this.onWheel);
         window.removeEventListener('mousedown', this.onMouseDown);
@@ -340,7 +350,7 @@ export class Editor {
             console.log(this.currentTime)
         }
 
-        if (e.code === 'BracketRight') {
+        if (e.code === 'Escape') {
             this.exit()
         }
 
