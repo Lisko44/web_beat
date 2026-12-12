@@ -1,8 +1,8 @@
-import { Note } from './classes/Note.js';
+import { Note } from './classes/note.js';
 import { Pool } from './classes/pool.js';
-import { BeatLine } from './classes/BeatLine.js';
+import { BeatLine } from './classes/beatLine.js';
 import { SlideNote } from './classes/slide_note.js';
-import { Editor } from './classes/Editor.js';
+import { Editor } from './classes/editor.js';
 import { SONGS } from './config.js';
 import { DEFAULTS } from './config.js';
 import { AudioManager } from './classes/audioManager.js';

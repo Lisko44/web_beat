@@ -1,6 +1,6 @@
-import { Note } from './Note.js';
+import { Note } from './note.js';
 import { Pool } from './pool.js';
-import { BeatLine } from './BeatLine.js';
+import { BeatLine } from './beatLine.js';
 import { SlideNote } from './slide_note.js';
 import { uiManager } from './uiManager.js';
 
