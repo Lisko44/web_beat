@@ -11,7 +11,7 @@ This is my first coding project so... this is messy. But refactoring is coming i
 ## 🚀 Try it by yourself
 
 ### Play in Browser
-Play the latest build online: **[Play Demo](https://your-username.github.io/repo-name)**
+Play the latest build online: **[Play Demo](https://lisko44.github.io/web_beat/)**
 
 ---
 
