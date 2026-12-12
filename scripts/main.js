@@ -50,7 +50,7 @@ let notePool
 let slidePool
 let beatLinePool
 
-const cyberiaLyr3PATH = '../assets/maps/CyberiaLyr3.json'
+const cyberiaLyr3PATH = './assets/maps/CyberiaLyr3.json'
 
 //cards
 const cyberiaCard = document.getElementById('cyberia-card');
@@ -76,7 +76,7 @@ const prevBtn = document.getElementById('previous-song-btn');
 const nextBtn = document.getElementById('next-song-btn');
 
 let currentCardIndex = 0;
-let cardWidth = 380;
+let cardWidth = 420;
 let cardGap = 100;
 
 const gameField = document.getElementById('game-field');
@@ -143,12 +143,12 @@ const GAMEPLAY_KEYS = {
 };
 
 await Promise.all([
-  audioManager.loadSFX('lvl_change_backward', '../assets/sounds/lvl_change_backward.wav'),
-  audioManager.loadSFX('lvl_change_forward', '../assets/sounds/lvl_change_forward.wav'),
-  audioManager.loadSFX('start_lvl', '../assets/sounds/start_lvl.wav'),
-  audioManager.loadSFX('end_lvl', '../assets/sounds/end_lvl.wav'),
-  audioManager.loadSFX('title_screen', '../assets/sounds/title_screen.wav'),
-  audioManager.loadSFX('hit_sound', '../assets/sounds/hit_sound.wav')
+  audioManager.loadSFX('lvl_change_backward', './assets/sounds/lvl_change_backward.wav'),
+  audioManager.loadSFX('lvl_change_forward', './assets/sounds/lvl_change_forward.wav'),
+  audioManager.loadSFX('start_lvl', './assets/sounds/start_lvl.wav'),
+  audioManager.loadSFX('end_lvl', './assets/sounds/end_lvl.wav'),
+  audioManager.loadSFX('title_screen', './assets/sounds/title_screen.wav'),
+  audioManager.loadSFX('hit_sound', './assets/sounds/hit_sound.wav')
 ]);
 
 updateCarousel()

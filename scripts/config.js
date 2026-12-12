@@ -2,20 +2,20 @@ export const SONGS = {
   cyberialyr3: {
     title: 'CyberiaLyr3',
     artist: 'Sewerslvt',
-    mapPath: '../assets/maps/CyberiaLyr3.json',
-    audioPath: '../assets/music/Sewerslvt-CyberiaLyr3.mp3'
+    mapPath: './assets/maps/CyberiaLyr3.json',
+    audioPath: './assets/music/Sewerslvt-CyberiaLyr3.mp3'
   },
   particlesArt: {
     title: 'Particles Art',
     artist: 'Virtual Self',
-    mapPath: '../assets/maps/ParticlesArt.json',
-    audioPath: '../assets/music/VirtualSelf-ParticlesArt.wav'
+    mapPath: './assets/maps/ParticlesArt.json',
+    audioPath: './assets/music/VirtualSelf-ParticlesArt.wav'
   },
   editorMap: {
     title: 'Editor Map',
     artist: 'Editor',
-    mapPath: '../assets/maps/editorMap.json',
-    audioPath: '../assets/music/Sewerslvt-CyberiaLyr3.mp3'
+    mapPath: './assets/maps/editorMap.json',
+    audioPath: './assets/music/Sewerslvt-CyberiaLyr3.mp3'
   }
 };
 
