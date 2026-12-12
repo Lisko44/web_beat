@@ -2,7 +2,7 @@
 
 web:Rhythm is a simple 2D rhythm game for the browser
 
-![Gameplay Preview](preview.gif)
+![Gameplay Preview](web_beat_preview.gif)
 
 This is my first coding project so... this is messy. But refactoring is coming in 1.0 version
 
