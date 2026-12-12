@@ -275,6 +275,8 @@ restartBtnPause.addEventListener('click', () => {
 });
 exitBtnPause.addEventListener('click', () => {
   setGameState(GameState.SONG_SELECT);
+  audioManager._stopSource()
+  isPlaying = false;
 });
 
 retryBtnDeath.addEventListener('click', () => {
@@ -542,6 +544,7 @@ window.addEventListener('keydown', (event) => {
 
   if (event.code === 'Escape') {
     if (isEditing) return;
+    if (songTime < 0) return;
 
     if (currentGameState === GameState.PLAYING) {
       setGameState(GameState.PAUSED);
@@ -813,7 +816,7 @@ function update(deltaTime) {
   if (songTime <= offsetSec) {
     songTime += safeDelta;
 
-    if (songTime >= offsetSec && !audioManager.isPlaying) {
+    if (songTime >= offsetSec && !audioManager.isPlaying && isPlaying) {
       audioManager.play();
     }
   } else if (audioManager.isPlaying) {
