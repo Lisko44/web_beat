@@ -9,7 +9,7 @@ export const SONGS = {
     title: 'Particles Art',
     artist: 'Virtual Self',
     mapPath: './assets/maps/ParticlesArt.json',
-    audioPath: './assets/music/VirtualSelf-ParticlesArt.wav'
+    audioPath: './assets/music/VirtualSelf-ParticlesArt.mp3'
   },
   editorMap: {
     title: 'Editor Map',
