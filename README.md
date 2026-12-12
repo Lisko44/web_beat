@@ -34,4 +34,4 @@ Play the latest build online: **[Play Demo](https://your-username.github.io/repo
 ## 📄 License
 
 - **Source Code:** Licensed under the [MIT License](LICENSE).
-- **Audio:** Used for non-commercial educational purposes. All rights belong to the original artists.
+- **Audio and font:** Used for non-commercial educational purposes. All rights belong to the original artists.
