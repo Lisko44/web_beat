@@ -17,7 +17,7 @@ Play the latest build online: **[Play Demo](https://your-username.github.io/repo
 
 ## 🎮 Gameplay & Mechanics
 
-- **osu-mania/quaver like gameplay:** Only 4 tracks mode (because I play only 4k). Tap into rhythm of song and you alright
+- **osu-mania/quaver like gameplay:** Only 4 tracks mode (because I play only 4k). Tap into rhythm of song and you be alright
 - **Audio-Visual Synchronization:** Gameplay logic tied strictly to audio timer to avoid desync and millisecond delta-time to make it feels visually smooth
 - **Precision Scoring:** Accuracy-based hit windows (`Perfect`, `Great`, `Good`, `Miss` and etc)
 - **Dynamic Charting:** Beatmaps parsed from custom config files (JSON)
