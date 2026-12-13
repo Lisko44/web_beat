@@ -34,4 +34,4 @@ Play the latest build online: **[Play Demo](https://lisko44.github.io/web_beat/)
 ## 📄 License
 
 - **Source Code:** Licensed under the [MIT License](LICENSE).
-- **Audio and font:** Used for non-commercial educational purposes. All rights belong to the original artists.
+- **Music and font:** Used for non-commercial educational purposes. All rights belong to the original artists.
