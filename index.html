@@ -91,95 +91,95 @@
 
   <div id="notice-editor-screen" class="screen">
     <div class="notice-container">
-      <div class="notice-header">
-        <span class="notice-header-span">Notice!</span>
+      <div class="text-container-modal">
+        <div class="notice-container-text">
+          <span class="notice-header-span">Notice!</span>
+          <span class="notice-text-span">
+            Editor in development. You can't play maps that you create for now... 
+            but you can download them for future and try basic editor functionality.
+            You can open the help menu using the information button located in the top-left corner of the screen.
+          </span>          
+          <span class="notice-close-span">
+            To close that window press anywhere on screen
+          </span>
+        </div>
       </div>
-      <div class="notice-text"> 
-        <span class="notice-text-span">
-          Editor in development. You can't play maps that you create for now... 
-          but you can download them for future and try basic editor functionality.
-          You can open the help menu using the information button located in the top-left corner of the screen.
-        </span>
-      </div>
-      <div class="notice-close"> 
-        <span class="notice-close-span">
-          To close that window press anywhere on screen
-        </span>
-      </div>
+      <img src="./assets/vector/setting-screen-rect.svg" alt="" id="background-rect-notice-editor" class="background-rect"/>
     </div>
-
-    <img src="./assets/vector/setting-screen-rect.svg" alt="" id="background-rect-notice-editor" class="background-rect"/>
   </div>
 
   <div id="tips-screen" class="screen hidden">
     <div class="notice-container">
-      <div class="notice-header">
-        <span class="notice-header-span">Controls</span>
+      <div class="text-container-modal">
+        <div class="controls-editor-container">
+          <span class="notice-header-span">Controls</span>
+          <span>Space - play/stop track</span>
+          <span>LMB - place note</span>
+          <span>Hold LMB and drag to create slide note</span>
+          <span>RMB - delete note</span>
+          <span>Q - download the map</span>
+          <span>◀ / ▶ - beat grid scope</span>
+          <span>S - enable/disable snapping</span>
+          <span>Shift + LMB - select/deselect note</span>
+          <span>Ctrl + C - copy all selected notes</span>
+          <span>Ctrl + V - paste all selected notes</span>
+          <span>Delete - delete all selected notes</span>
+          <span>Alt - deselect all selected notes</span>
+          <span>Escape - exit editor</span>
+        </div>        
       </div>
-      <div class="controls-editor-container">
-        <span>Space - play/stop track</span>
-        <span>LMB - place note</span>
-        <span>Hold LMB and drag to create slide note</span>
-        <span>RMB - delete note</span>
-        <span>Q - download the map</span>
-        <span>◀ / ▶ - beat grid scope</span>
-        <span>S - enable/disable snapping</span>
-        <span>Shift + LMB - select/deselect note</span>
-        <span>Ctrl + C - copy all selected notes</span>
-        <span>Ctrl + V - paste all selected notes</span>
-        <span>Delete - delete all selected notes</span>
-        <span>Alt - deselect all selected notes</span>
-        <span>Escape - exit editor</span>
-      </div>
+
       <img src="./assets/vector/setting-screen-rect.svg" alt="" id="background-rect-notice-editor" class="background-rect"/>
     </div>
   </div>
 
   <div id="setting-screen" class="screen hidden">
     <div id="settings-container">
-      <div class="setting-slider">
-        <div class="slider-header">
-          <span>Hit sound volume</span>
-          <input 
-            type="range" 
-            id="hit-sound-volume-range" 
-            min="0" 
-            max="100" 
-            step="1" 
-            value="80"
-          >
-          <span id="hit-sound-volume">100</span>
+      <div class="slider-container">
+        <div class="setting-slider">
+          <div class="slider-header">
+            <span>Hit sound volume</span>
+            <input 
+              type="range" 
+              id="hit-sound-volume-range" 
+              min="0" 
+              max="100" 
+              step="1" 
+              value="80"
+            >
+            <span id="hit-sound-volume">100</span>
+          </div>
         </div>
-      </div>
 
-      <div class="setting-slider">
-        <div class="slider-header">
-          <span>Music volume</span>
-          <input 
-            type="range" 
-            id="music-volume-range" 
-            min="0" 
-            max="100" 
-            step="1" 
-            value="100"
-          >
-          <span id="music-volume">100</span>
-        </div>
-      </div>    
+        <div class="setting-slider">
+          <div class="slider-header">
+            <span>Music volume</span>
+            <input 
+              type="range" 
+              id="music-volume-range" 
+              min="0" 
+              max="100" 
+              step="1" 
+              value="100"
+            >
+            <span id="music-volume">100</span>
+          </div>
+        </div>    
 
-      <div class="setting-slider">
-        <div class="slider-header">
-          <span id="slider-offset-text">Audio Offset</span>
-          <input 
-            type="range" 
-            id="offset-range" 
-            min="-300" 
-            max="300" 
-            step="5" 
-            value="0"
-          >
-          <span id="offset-value">0 ms</span>
-        </div>
+        <div class="setting-slider">
+          <div class="slider-header">
+            <span id="slider-offset-text">Audio Offset</span>
+            <input 
+              type="range" 
+              id="offset-range" 
+              min="-300" 
+              max="300" 
+              step="5" 
+              value="0"
+            >
+            <span id="offset-value">0 ms</span>
+          </div>
+        </div>        
       </div>
 
       <img src="./assets/vector/setting-screen-rect.svg" alt="" class="background-rect"/>      
@@ -225,7 +225,7 @@
 
   <div id="flash-overlay"></div>
 
-  <div class="game-canvas">  
+  <div class="game-canvas" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">  
     <svg width="0" height="0" style="position:absolute;">
       <defs>
         <clipPath id="hp-svg" clipPathUnits="objectBoundingBox">
@@ -260,16 +260,16 @@
       <g id="grid-layer"></g>
       <g id="score-layer"></g>
       <g id="target-layer">
-        <circle id="track-1-circle" class="target-circle" r="24" cy="500" cx="100"></circle>
-        <circle id="track-2-circle" class="target-circle" r="24" cy="500" cx="200"></circle>
-        <circle id="track-3-circle" class="target-circle" r="24" cy="500" cx="300"></circle>
-        <circle id="track-4-circle" class="target-circle" r="24" cy="500" cx="400"></circle>
+        <circle id="track-1-circle" class="target-circle" r="24" cy="525" cx="100"></circle>
+        <circle id="track-2-circle" class="target-circle" r="24" cy="525" cx="200"></circle>
+        <circle id="track-3-circle" class="target-circle" r="24" cy="525" cx="300"></circle>
+        <circle id="track-4-circle" class="target-circle" r="24" cy="525" cx="400"></circle>
       </g>
       <g id="key-hints">
-          <text x="100" y="500" class="key-hint">D</text>
-          <text x="200" y="500" class="key-hint">F</text>
-          <text x="300" y="500" class="key-hint">J</text>
-          <text x="400" y="500" class="key-hint">K</text>
+          <text x="100" y="525" class="key-hint">D</text>
+          <text x="200" y="525" class="key-hint">F</text>
+          <text x="300" y="525" class="key-hint">J</text>
+          <text x="400" y="525" class="key-hint">K</text>
       </g>
       <g id="notes-layer"></g>
     </svg> 

@@ -22,7 +22,7 @@ let grade = null;
 
 let isFinished = false;
 
-let cheat = false;
+let cheat = true;
 
 let pressedNotes = [];
 
@@ -128,7 +128,7 @@ const trackPositions = {
   'KeyK': 400
 };
 
-const target_Y = 500;
+const target_Y = 525;
 
 const track_1 = 'KeyD';
 const track_2 = 'KeyF';
@@ -1012,7 +1012,6 @@ function update(deltaTime) {
         if (note.x === 300) noteTrack = trackPositions.KeyJ
         if (note.x === 400) noteTrack = trackPositions.KeyK
         notePress(noteTrack)
-        audioManager.playSFX('hit_sound', 2.0)
       }
     });
     slidePool.pool.forEach(slide => {
@@ -1023,8 +1022,9 @@ function update(deltaTime) {
         if (slide.x === 300) slideTrack = trackPositions.KeyJ
         if (slide.x === 400) slideTrack = trackPositions.KeyK
         slidePress(slideTrack)
-        if (slide.state === 'HOLD') return;
-        audioManager.playSFX('hit_sound', 2.0)
+        if (slide.state === 'HOLD' && slide.tailY >= target_Y) {
+          slideRelease(slideTrack);
+        }
       }
     });
   }
