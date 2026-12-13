@@ -11,13 +11,13 @@ This is my first coding project so... this is messy. But refactoring is coming i
 ## 🚀 Try it by yourself
 
 ### Play in Browser
-Play the latest build online: **[Play Demo](https://your-username.github.io/repo-name)**
+Play the latest build online: **[Play Demo](https://lisko44.github.io/web_beat/)**
 
 ---
 
 ## 🎮 Gameplay & Mechanics
 
-- **osu-mania/quaver like gameplay:** Only 4 tracks mode (because I play only 4k). Tap into rhythm of song and you alright
+- **osu-mania/quaver like gameplay:** Only 4 tracks mode (because I play only 4k). Tap into rhythm of song and you be alright
 - **Audio-Visual Synchronization:** Gameplay logic tied strictly to audio timer to avoid desync and millisecond delta-time to make it feels visually smooth
 - **Precision Scoring:** Accuracy-based hit windows (`Perfect`, `Great`, `Good`, `Miss` and etc)
 - **Dynamic Charting:** Beatmaps parsed from custom config files (JSON)
@@ -34,4 +34,4 @@ Play the latest build online: **[Play Demo](https://your-username.github.io/repo
 ## 📄 License
 
 - **Source Code:** Licensed under the [MIT License](LICENSE).
-- **Audio and font:** Used for non-commercial educational purposes. All rights belong to the original artists.
+- **Music and font:** Used for non-commercial educational purposes. All rights belong to the original artists.
