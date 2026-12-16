@@ -10,6 +10,16 @@ import { ScoreManager } from './classes/scoreManager.js';
 import { uiManager } from './classes/uiManager.js';
 import { settings } from './classes/settingsManager.js';
 
+/* 
+
+for refactoring
+
+1. add carousel controller as a dedicated class and move all carousel logic from main to that class
+2. UI things like theme update, hp bar update and etc. should be moved from main to uiManager
+3. add dedicated class for input and move input to that class from main (that may include editor input)
+
+*/
+
 let lastTime = 0;
 let isPlaying = false;
 let currentMap = null;
@@ -22,7 +32,7 @@ let grade = null;
 
 let isFinished = false;
 
-let cheat = true;
+let cheat = false;
 
 let pressedNotes = [];
 
