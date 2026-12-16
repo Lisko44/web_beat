@@ -22,7 +22,7 @@ let grade = null;
 
 let isFinished = false;
 
-let cheat = true;
+let cheat = false;
 
 let pressedNotes = [];
 
